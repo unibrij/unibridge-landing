@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Get started with UniBridge, create your application, issue a pilot API key, and make your first integration request."
+  >
+
+  <title>Quickstart | UniBridge Developers</title>
+
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+
+  <!-- Shared Developer Header -->
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+
+        <a href="/developers/">
+          Overview
+        </a>
+
+        <a
+          href="/developers/guides/"
+          class="active"
+          aria-current="location"
+        >
+          Guides
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-controls="developers-sidebar"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- Documentation Shell -->
+
+  <div class="docs-shell">
+
+    <aside
+      class="docs-sidebar"
+      id="developers-sidebar"
+      aria-label="Guides navigation"
+    >
+
+      <div class="docs-topbar">
+
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-close
+          aria-label="Close developer navigation"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <strong>Navigation</strong>
+
+      </div>
+
+
+      <div class="docs-brand">
+
+        <div class="docs-brand-text">
+
+          <span class="docs-brand-title">
+            UniBridge Guides
+          </span>
+
+          <span class="docs-brand-subtitle">
+            Integration documentation
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Mobile Primary Navigation -->
+
+      <nav
+        aria-label="Developer platform navigation"
+        data-developers-mobile-navigation
+      ></nav>
+
+
+      <a
+        class="docs-back-home"
+        href="/developers/"
+      >
+        &larr; Developers Home
+      </a>
+
+
+      <!-- Shared Navigation Registry -->
+
+      <nav
+        data-developers-navigation
+        aria-label="Guides documentation"
+      >
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Getting Started
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/guides/"
+          >
+            Guides Overview
+          </a>
+
+          <a
+            class="nav-link active"
+            href="/developers/getting-started/quickstart.html"
+            aria-current="page"
+          >
+            Quickstart
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/getting-started/operating-model.html"
+          >
+            Operating Model
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/getting-started/environments.html"
+          >
+            Environments
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Capabilities
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/pis/"
+          >
+            Payment Initiation
+          </a>
+
+        </div>
+
+      </nav>
+
+
+      <!-- Page Navigation -->
+
+      <nav aria-label="On this page">
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a class="nav-link" href="#overview">
+            Overview
+          </a>
+
+          <a class="nav-link" href="#application">
+            Create Your Application
+          </a>
+
+          <a class="nav-link" href="#credentials">
+            Get Your API Key
+          </a>
+
+          <a class="nav-link" href="#first-request">
+            Make Your First Request
+          </a>
+
+          <a class="nav-link" href="#quote">
+            Retrieve a Quote
+          </a>
+
+          <a class="nav-link" href="#next-steps">
+            Next Steps
+          </a>
+
+        </div>
+
+      </nav>
+
+    </aside>
+
+
+    <!-- Mobile Navigation Overlay -->
+
+    <div
+      class="docs-overlay"
+      aria-hidden="true"
+    ></div>
+
+
+    <!-- Main Content -->
+
+    <main
+      class="docs-main"
+      id="main-content"
+      tabindex="-1"
+    >
+
+
+      <!-- Hero -->
+
+      <section class="hero">
+
+        <div class="wrap">
+
+          <div class="eyebrow">
+            Getting Started
+          </div>
+
+          <h1>Quickstart</h1>
+
+          <p>
+            Create your application, get your API key,
+            and make your first request to UniBridge.
+          </p>
+
+          <div class="hero-actions">
+
+            <a
+              class="button button-primary"
+              href="/partner-portal/"
+            >
+              Open Partner Portal
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <div class="docs-content">
+
+
+        <!-- Breadcrumbs -->
+
+        <nav
+          class="breadcrumbs"
+          data-developers-breadcrumbs
+          aria-label="Breadcrumb"
+        >
+
+          <a href="/developers/guides/">
+            Guides
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <span>Getting Started</span>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">
+            Quickstart
+          </span>
+
+        </nav>
+
+
+        <!-- 01 — Overview -->
+
+        <section
+          class="card"
+          id="overview"
+        >
+
+          <h2>Overview</h2>
+
+          <p>
+            This guide walks you through your first
+            integration with the UniBridge Partner
+            Execution API.
+          </p>
+
+          <p>
+            You will configure your application,
+            obtain a pilot API key, register a session,
+            and retrieve a quote.
+          </p>
+
+          <div class="grid grid-3">
+
+            <article class="mini">
+
+              <h3>Configure</h3>
+
+              <p>
+                Set up your organization and
+                application in the Partner Portal.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Authenticate</h3>
+
+              <p>
+                Issue an API key for your
+                enabled pilot environment.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Integrate</h3>
+
+              <p>
+                Make authenticated requests
+                within your approved pilot scope.
+              </p>
+
+            </article>
+
+          </div>
+
+          <div class="note">
+
+            This quickstart covers session registration
+            and quoting. It does not cover settlement
+            creation, funding, or payment execution.
+
+          </div>
+
+        </section>
+
+
+        <!-- 02 — Create Your Application -->
+
+        <section
+          class="card"
+          id="application"
+        >
+
+          <h2>1. Create Your Application</h2>
+
+          <p>
+            Open the Partner Portal to configure
+            your organization and application.
+          </p>
+
+          <ol>
+
+            <li>
+              Sign in to the Partner Portal.
+            </li>
+
+            <li>
+              Create your organization.
+            </li>
+
+            <li>
+              Create an application for
+              your integration.
+            </li>
+
+            <li>
+              Complete and submit the required
+              onboarding information and KYB.
+            </li>
+
+            <li>
+              Request the corridors required
+              for your integration.
+            </li>
+
+          </ol>
+
+          <p>
+            Pilot eligibility requires the applicable
+            onboarding and KYB submissions, together
+            with at least one corridor approved
+            for pilot access.
+          </p>
+
+          <p>
+            Review your application and pilot status
+            in the Partner Portal before continuing.
+          </p>
+
+          <a
+            class="button button-primary"
+            href="/partner-portal/"
+          >
+            Configure Your Application
+          </a>
+
+        </section>
+
+
+        <!-- 03 — Get Your API Key -->
+
+        <section
+          class="card"
+          id="credentials"
+        >
+
+          <h2>2. Get Your API Key</h2>
+
+          <p>
+            Once your application is eligible and
+            its pilot environment is enabled,
+            you can issue an API key directly
+            from the Partner Portal.
+          </p>
+
+          <ol>
+
+            <li>
+              Select your application.
+            </li>
+
+            <li>
+              Open the API Keys section.
+            </li>
+
+            <li>
+              Create a pilot API key.
+            </li>
+
+            <li>
+              Copy and securely store
+              the generated secret.
+            </li>
+
+          </ol>
+
+          <p>
+            Authenticate supported Partner Execution
+            API requests using the Authorization header.
+          </p>
+
+          <pre><code class="language-http">Authorization: Bearer YOUR_PILOT_API_KEY</code></pre>
+
+          <div class="note warning">
+
+            <strong>Keep your API key secure.</strong>
+
+            Store your API key on your server.
+            Do not expose it in browser code,
+            mobile applications, or public repositories.
+
+          </div>
+
+          <p>
+            Your credential is associated with your
+            organization, application, and environment.
+          </p>
+
+          <a
+            class="card-link"
+            href="/developers/getting-started/environments.html"
+          >
+            Learn about environments &rarr;
+          </a>
+
+        </section>
+
+
+        <!-- 04 — Make Your First Request -->
+
+        <section
+          class="card"
+          id="first-request"
+        >
+
+          <h2>3. Make Your First Request</h2>
+
+          <p>
+            The Partner Execution API allows your
+            application to register a session for
+            a supported financial operation.
+          </p>
+
+          <h3>API base URL</h3>
+
+          <pre><code class="language-http">https://unibridge-v2-1066944028362.us-central1.run.app</code></pre>
+
+          <p>
+            Use the API base URL provided for your
+            integration if it differs from this example.
+          </p>
+
+          <h3>Register a session</h3>
+
+          <div class="endpoint">
+
+            <span class="method post">POST</span>
+
+            <code>/v2/integrations/execution/session/register</code>
+
+          </div>
+
+          <p>
+            The following example registers a session
+            for a USD 25 transaction from the
+            United States to Brazil.
+          </p>
+
+          <div class="note">
+
+            This corridor and amount are illustrative.
+            Use a corridor approved for your application
+            and an amount within your configured
+            pilot limits.
+
+          </div>
+
+          <pre><code class="language-curl">curl -X POST \
+  https://unibridge-v2-1066944028362.us-central1.run.app/v2/integrations/execution/session/register \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_PILOT_API_KEY" \
+  -d '{
+    "receiver_country": "BR",
+    "source_country": "US",
+    "source_currency": "USD",
+    "amount": 25,
+    "partner_reference": "demo-session-001"
+  }'</code></pre>
+
+          <p>
+            Replace
+            <code>YOUR_PILOT_API_KEY</code>
+            with your issued credential.
+          </p>
+
+          <p>
+            Save the returned
+            <code>session_id</code>
+            for subsequent requests.
+          </p>
+
+          <h3>Resolve the session</h3>
+
+          <div class="endpoint">
+
+            <span class="method post">POST</span>
+
+            <code>/v2/integrations/execution/session/resolve</code>
+
+          </div>
+
+          <p>
+            Use the registered session to resolve
+            the available transaction context.
+          </p>
+
+          <pre><code class="language-curl">curl -X POST \
+  https://unibridge-v2-1066944028362.us-central1.run.app/v2/integrations/execution/session/resolve \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_PILOT_API_KEY" \
+  -d '{
+    "session_id": "SESSION_ID"
+  }'</code></pre>
+
+          <p>
+            Replace <code>SESSION_ID</code> with
+            the identifier returned by session
+            registration.
+          </p>
+
+        </section>
+
+
+        <!-- 05 — Retrieve a Quote -->
+
+        <section
+          class="card"
+          id="quote"
+        >
+
+          <h2>4. Retrieve a Quote</h2>
+
+          <p>
+            Request a quote using the registered
+            and resolved session.
+          </p>
+
+          <div class="endpoint">
+
+            <span class="method post">POST</span>
+
+            <code>/v2/integrations/execution/session/quote</code>
+
+          </div>
+
+          <pre><code class="language-curl">curl -X POST \
+  https://unibridge-v2-1066944028362.us-central1.run.app/v2/integrations/execution/session/quote \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_PILOT_API_KEY" \
+  -d '{
+    "session_id": "SESSION_ID",
+    "amount": 25
+  }'</code></pre>
+
+          <p>
+            Review the returned quote and save
+            the applicable <code>route_id</code>
+            for subsequent integration steps.
+          </p>
+
+          <div class="note">
+
+            A quote does not represent a completed
+            payment or settlement. Additional steps
+            are required to initiate and complete
+            a financial transaction.
+
+          </div>
+
+        </section>
+
+
+        <!-- 06 — Next Steps -->
+
+        <section
+          class="card"
+          id="next-steps"
+        >
+
+          <h2>Next Steps</h2>
+
+          <p>
+            Once you have successfully registered
+            a session and retrieved a quote,
+            continue with the integration flow
+            applicable to your approved capability.
+          </p>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Operating Model</h3>
+
+              <p>
+                Understand participant responsibilities
+                and the transaction lifecycle.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/getting-started/operating-model.html"
+              >
+                Explore Operating Model &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Environments</h3>
+
+              <p>
+                Review pilot access, API credentials,
+                and production requirements.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/getting-started/environments.html"
+              >
+                Explore Environments &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Financial Capabilities</h3>
+
+              <p>
+                Explore the capabilities and
+                integration models available
+                for your product.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/guides/#capabilities"
+              >
+                Explore Capabilities &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Partner Portal</h3>
+
+              <p>
+                Manage your application, review
+                pilot access, and continue with
+                the integration guide.
+              </p>
+
+              <a
+                class="card-link"
+                href="/partner-portal/"
+              >
+                Open Partner Portal &rarr;
+              </a>
+
+            </article>
+
+          </div>
+
+          <div class="note warning">
+
+            <strong>Before executing transactions:</strong>
+
+            Confirm your approved pilot scope,
+            transaction limits, and whether the
+            operation involves real funds.
+
+          </div>
+
+        </section>
+
+
+        <!-- Shared Page Navigation -->
+
+        <nav
+          class="pager"
+          data-developers-pager
+          aria-label="Previous and next documentation pages"
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!-- Shared Footer -->
+
+  <footer class="developers-footer">
+
+    <div class="wrap footer-inner">
+
+      <span>
+        &copy; <span data-current-year></span>
+        UniBridge · Developer documentation
+      </span>
+
+      <nav
+        class="footer-links"
+        aria-label="Footer navigation"
+      >
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
