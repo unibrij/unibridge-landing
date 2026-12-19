@@ -1,286 +1,61 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore UniBridge bank discovery, payment initiation, fiat collection into partner or infrastructure-provided accounts, and optional stablecoin settlement.">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Explore UniBridge bank discovery, payment initiation, fiat collection into partner or infrastructure-provided accounts, and optional stablecoin settlement."
+  >
+
   <title>Fiat Collection &amp; Payment Initiation | UniBridge</title>
-  <link rel="icon" href="/favicon.png" type="image/png">
 
-  <style>
-    :root {
-      color-scheme: light;
-      --navy: #003366;
-      --ink: #152338;
-      --muted: #5d6d80;
-      --teal: #008f7b;
-      --line: #e2e9ef;
-      --bg: #f7fafc;
-    }
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
 
-    * {
-      box-sizing: border-box;
-    }
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
 
-    body {
-      margin: 0;
-      font: 16px/1.65 Inter, -apple-system, BlinkMacSystemFont,
-        "Segoe UI", sans-serif;
-      color: var(--ink);
-      background: var(--bg);
-    }
-
-    a {
-      color: var(--navy);
-      overflow-wrap: anywhere;
-    }
-
-    a:hover {
-      color: var(--teal);
-    }
-
-    .wrap {
-      max-width: 1020px;
-      margin: auto;
-      padding: 0 24px;
-    }
-
-    header {
-      background: #fff;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 18px 0;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      flex-shrink: 0;
-      text-decoration: none;
-    }
-
-    .brand-logo {
-      display: block;
-      width: auto;
-      height: 32px;
-      max-width: 180px;
-      object-fit: contain;
-    }
-
-    .nav small {
-      color: var(--muted);
-    }
-
-    .hero {
-      padding: 70px 0 52px;
-      background: linear-gradient(120deg, #082f56, #064879);
-      color: #fff;
-    }
-
-    .eyebrow {
-      text-transform: uppercase;
-      letter-spacing: .13em;
-      font-size: 12px;
-      font-weight: 800;
-      color: #7ce5d2;
-    }
-
-    .hero h1 {
-      font-size: clamp(32px, 5vw, 50px);
-      line-height: 1.12;
-      letter-spacing: -1.3px;
-      margin: 15px 0;
-    }
-
-    .hero p {
-      max-width: 720px;
-      color: #e0eaf3;
-      font-size: 18px;
-    }
-
-    .tag {
-      display: inline-block;
-      border: 1px solid #ffffff5c;
-      border-radius: 100px;
-      padding: 5px 12px;
-      font-size: 12px;
-      margin-top: 10px;
-    }
-
-    main {
-      padding: 40px 0 70px;
-    }
-
-    .card {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 28px;
-      margin-bottom: 20px;
-      box-shadow: 0 5px 24px #002b4a08;
-    }
-
-    h2 {
-      font-size: 24px;
-      letter-spacing: -.4px;
-      margin: 0 0 14px;
-    }
-
-    h3 {
-      font-size: 17px;
-      margin: 24px 0 8px;
-    }
-
-    p {
-      margin: 10px 0 14px;
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    .note {
-      border-left: 3px solid var(--teal);
-      background: #eef9f6;
-      padding: 13px 16px;
-      border-radius: 0 8px 8px 0;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .mini {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 17px;
-    }
-
-    .mini h3 {
-      margin: 0 0 8px;
-    }
-
-    .mini p {
-      font-size: 14px;
-      margin: 0;
-    }
-
-    .pill {
-      display: inline-block;
-      background: #e7f4f1;
-      color: #006b5b;
-      padding: 2px 9px;
-      border-radius: 100px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .pill.future {
-      background: #edf1f6;
-      color: #45566a;
-    }
-
-    pre {
-      overflow: auto;
-      background: #10253a;
-      color: #eaf5fc;
-      border-radius: 11px;
-      padding: 17px;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular,
-        Consolas, monospace;
-      font-size: .92em;
-      overflow-wrap: anywhere;
-    }
-
-    .endpoint {
-      background: #f2f6fa;
-      padding: 12px 15px;
-      border-radius: 9px;
-      border: 1px solid var(--line);
-      overflow-wrap: anywhere;
-    }
-
-    .method {
-      color: #007a60;
-      font-weight: 800;
-      margin-right: 8px;
-    }
-
-    .button {
-      display: inline-block;
-      background: var(--navy);
-      color: white;
-      text-decoration: none;
-      border-radius: 8px;
-      padding: 10px 16px;
-      font-weight: 700;
-      margin-top: 6px;
-    }
-
-    .button:hover {
-      background: #06558b;
-      color: #fff;
-    }
-
-    footer {
-      padding: 25px 0;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    @media (max-width: 700px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
-
-      .card {
-        padding: 20px;
-      }
-
-      .hero {
-        padding: 48px 0 38px;
-      }
-
-      .nav {
-        padding: 15px 0;
-      }
-
-      .brand-logo {
-        height: 28px;
-        max-width: 160px;
-      }
-
-      .nav small {
-        display: none;
-      }
-    }
-  </style>
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
 </head>
 
 <body>
 
-  <header>
-    <div class="wrap nav">
+  <a
+    class="skip-link"
+    href="#main-content"
+  >
+    Skip to content
+  </a>
+
+
+  <!-- ==============================================
+       Shared Developer Header
+  =============================================== -->
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
       <a
-        class="brand"
+        class="developers-brand"
         href="/"
         aria-label="UniBridge Home"
       >
+
         <img
           class="brand-logo"
           src="/public/icons/social/unibridge-orbit-lockup-dark.png"
@@ -288,107 +63,374 @@
           width="180"
           height="32"
         >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
       </a>
 
-      <small>Developer documentation · Fiat collection</small>
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+      >
+
+        <a
+          href="/developers/pis/"
+          class="active"
+          aria-current="page"
+        >
+          Payment Initiation
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
     </div>
+
   </header>
 
-  <section class="hero">
-    <div class="wrap">
-      <div class="eyebrow">Developer documentation</div>
 
-      <h1>Fiat Collection &amp; Payment Initiation</h1>
+  <!-- ==============================================
+       Documentation Shell
+  =============================================== -->
 
-      <p>
-        Explore bank connectivity and PIS-powered fiat
-        collection into partner-designated accounts or
-        virtual accounts provisioned through UniBridge's
-        infrastructure partners, with optional settlement
-        capabilities.
-      </p>
+  <div class="docs-shell">
 
-      <span class="tag">Public integration overview</span>
-    </div>
-  </section>
 
-  <main class="wrap">
+    <!-- ============================================
+         Shared Sidebar
+    ============================================= -->
 
-    <section class="card" id="overview">
-      <h2>Integration overview</h2>
+    <aside
+      class="docs-sidebar"
+      id="developers-sidebar"
+      aria-label="Developer navigation"
+    >
 
-      <p>
-        UniBridge connects bank payment initiation with
-        fiat collection infrastructure, enabling partners
-        to collect funds into agreed destination accounts
-        without requiring a single account-provisioning model.
-      </p>
+      <div class="docs-brand">
 
-      <p>
-        Collection accounts may be provided by the partner
-        or provisioned through UniBridge's infrastructure
-        partners, depending on the integration requirements.
-      </p>
+        <div class="docs-brand-text">
 
-      <p>
-        Partners can explore bank connectivity through
-        the public Bank Discovery API and evaluate
-        the collection models described below.
-      </p>
+          <span class="docs-brand-title">
+            UniBridge Developers
+          </span>
 
-      <div class="note">
-        <strong>API availability:</strong>
-        Bank Discovery is publicly accessible without
-        authentication. Payment initiation, account
-        configuration, and settlement integrations require
-        partner-specific authorization and configuration.
-      </div>
-    </section>
+          <span class="docs-brand-subtitle">
+            Integration documentation
+          </span>
 
-    <section class="card" id="bank-discovery">
-      <h2>1. Public Bank Discovery API</h2>
+        </div>
 
-      <p>
-        Retrieve available institutions for a country
-        using its two-letter ISO country code.
-      </p>
-
-      <h3>Base URL</h3>
-
-      <div class="endpoint">
-        <code>https://unibridge-v2-1066944028362.us-central1.run.app</code>
       </div>
 
-      <h3>Endpoint</h3>
 
-      <div class="endpoint">
-        <span class="method">GET</span>
-        <code>/v2/fiat/banks?countryCode=GB</code>
+      <!-- Mobile-only close control -->
+
+      <div class="docs-topbar">
+
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-close
+          aria-label="Close developer navigation"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <strong>Navigation</strong>
+
       </div>
 
-      <h3>Country parameter</h3>
 
-      <p>
-        Use the <code>countryCode</code> parameter
-        to explore different countries.
-        Examples include <code>GB</code> (United Kingdom),
-        <code>DE</code> (Germany),
-        <code>FR</code> (France),
-        and <code>NL</code> (Netherlands).
-      </p>
+      <a
+        class="docs-back-home"
+        href="/"
+      >
+        &larr; Return to UniBridge
+      </a>
 
-      <p class="muted">
-        Country codes are query examples.
-        Actual bank coverage depends on the connectivity provider.
-      </p>
 
-      <h3>Request example</h3>
+      <!-- Shared Navigation Registry -->
 
-      <pre><code>curl 'https://unibridge-v2-1066944028362.us-central1.run.app/v2/fiat/banks?countryCode=GB'</code></pre>
+      <nav
+        data-developers-navigation
+        aria-label="Documentation sections"
+      >
 
-      <h3>Example response</h3>
+        <!-- Static fallback before JavaScript loads -->
 
-      <pre><code>{
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Capabilities
+          </div>
+
+          <a
+            class="nav-link active"
+            href="/developers/pis/"
+            aria-current="page"
+          >
+            Payment Initiation
+          </a>
+
+        </div>
+
+      </nav>
+
+
+      <!-- Page-specific Navigation -->
+
+      <nav aria-label="On this page">
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a
+            class="nav-link"
+            href="#overview"
+          >
+            Integration overview
+          </a>
+
+          <a
+            class="nav-link"
+            href="#bank-discovery"
+          >
+            Bank Discovery API
+          </a>
+
+          <a
+            class="nav-link"
+            href="#pis"
+          >
+            Payment Initiation
+          </a>
+
+          <a
+            class="nav-link"
+            href="#models"
+          >
+            Fiat collection models
+          </a>
+
+          <a
+            class="nav-link"
+            href="#next-steps"
+          >
+            Integration next steps
+          </a>
+
+        </div>
+
+      </nav>
+
+    </aside>
+
+
+    <!-- Mobile Navigation Overlay -->
+
+    <div
+      class="docs-overlay"
+      aria-hidden="true"
+    ></div>
+
+
+    <!-- ============================================
+         Main Documentation
+    ============================================= -->
+
+    <main
+      class="docs-main"
+      id="main-content"
+      tabindex="-1"
+    >
+
+
+      <!-- Mobile Navigation Topbar -->
+
+      <div class="docs-topbar">
+
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-toggle
+          aria-label="Open developer navigation"
+          aria-controls="developers-sidebar"
+          aria-expanded="false"
+        >
+          <span aria-hidden="true">&#9776;</span>
+        </button>
+
+        <strong>Documentation</strong>
+
+      </div>
+
+
+      <!-- ==========================================
+           Product Overview
+      =========================================== -->
+
+      <section class="hero">
+
+        <div class="wrap">
+
+          <div class="eyebrow">
+            Developer documentation
+          </div>
+
+          <h1>
+            Fiat Collection &amp; Payment Initiation
+          </h1>
+
+          <p>
+            Explore bank connectivity and PIS-powered fiat
+            collection into partner-designated accounts or
+            virtual accounts provisioned through UniBridge's
+            infrastructure partners, with optional settlement
+            capabilities.
+          </p>
+
+          <span class="tag">
+            Public integration overview
+          </span>
+
+        </div>
+
+      </section>
+
+
+      <div class="docs-content">
+
+
+        <!-- ========================================
+             Breadcrumbs
+        ========================================= -->
+
+        <nav
+          class="breadcrumbs"
+          data-developers-breadcrumbs
+          aria-label="Breadcrumb"
+        >
+
+          <span>Capabilities</span>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">
+            Payment Initiation
+          </span>
+
+        </nav>
+
+
+        <!-- ========================================
+             Integration Overview
+        ========================================= -->
+
+        <section
+          class="card"
+          id="overview"
+        >
+
+          <h2>Integration overview</h2>
+
+          <p>
+            UniBridge connects bank payment initiation with
+            fiat collection infrastructure, enabling partners
+            to collect funds into agreed destination accounts
+            without requiring a single account-provisioning model.
+          </p>
+
+          <p>
+            Collection accounts may be provided by the partner
+            or provisioned through UniBridge's infrastructure
+            partners, depending on the integration requirements.
+          </p>
+
+          <p>
+            Partners can explore bank connectivity through
+            the public Bank Discovery API and evaluate
+            the collection models described below.
+          </p>
+
+          <div class="note">
+
+            <strong>API availability:</strong>
+
+            Bank Discovery is publicly accessible without
+            authentication. Payment initiation, account
+            configuration, and settlement integrations require
+            partner-specific authorization and configuration.
+
+          </div>
+
+        </section>
+
+
+        <!-- ========================================
+             Public Bank Discovery API
+        ========================================= -->
+
+        <section
+          class="card"
+          id="bank-discovery"
+        >
+
+          <h2>1. Public Bank Discovery API</h2>
+
+          <p>
+            Retrieve available institutions for a country
+            using its two-letter ISO country code.
+          </p>
+
+          <h3>Base URL</h3>
+
+          <div class="endpoint">
+
+            <code>https://unibridge-v2-1066944028362.us-central1.run.app</code>
+
+          </div>
+
+          <h3>Endpoint</h3>
+
+          <div class="endpoint">
+
+            <span class="method get">GET</span>
+
+            <code>/v2/fiat/banks?countryCode=GB</code>
+
+          </div>
+
+          <h3>Country parameter</h3>
+
+          <p>
+            Use the <code>countryCode</code> parameter
+            to explore different countries.
+            Examples include <code>GB</code> (United Kingdom),
+            <code>DE</code> (Germany),
+            <code>FR</code> (France),
+            and <code>NL</code> (Netherlands).
+          </p>
+
+          <p class="muted">
+            Country codes are query examples.
+            Actual bank coverage depends on the connectivity provider.
+          </p>
+
+          <h3>Request example</h3>
+
+          <pre><code class="language-curl">curl 'https://unibridge-v2-1066944028362.us-central1.run.app/v2/fiat/banks?countryCode=GB'</code></pre>
+
+          <h3>Example response</h3>
+
+          <pre><code class="language-json">{
   "ok": true,
   "countryCode": "GB",
   "banks": [
@@ -403,182 +445,256 @@
   ]
 }</code></pre>
 
-      <p class="muted">
-        Abridged example from a successful UK query.
-        The live response may include additional institutions.
-      </p>
+          <p class="muted">
+            Abridged example from a successful UK query.
+            The live response may include additional institutions.
+          </p>
 
-      <h3>Response fields</h3>
-
-      <p>
-        <code>ok</code> — Indicates request success.
-      </p>
-
-      <p>
-        <code>countryCode</code> — Requested country.
-      </p>
-
-      <p>
-        <code>banks</code> — Array of institutions containing
-        <code>connectorId</code> and <code>name</code>.
-      </p>
-
-      <p>
-        Invalid country codes return an error response.
-        Temporary provider failures may also result in an error.
-        Bank discovery does not initiate a payment.
-      </p>
-
-      <a
-        class="button"
-        href="https://unibridge-v2-1066944028362.us-central1.run.app/v2/fiat/banks?countryCode=GB"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Explore Live Bank Discovery
-      </a>
-    </section>
-
-    <section class="card" id="pis">
-      <h2>2. Payment Initiation (PIS)</h2>
-
-      <p>
-        Payment initiation is a component of the UniBridge
-        fiat collection flow. It enables eligible customers
-        to authorize bank payments toward an agreed
-        collection destination.
-      </p>
-
-      <h3>Integration flow</h3>
-
-      <p>
-        <strong>1. Bank selection:</strong>
-        The customer selects an available financial institution.
-      </p>
-
-      <p>
-        <strong>2. Payment initiation:</strong>
-        A payment request is prepared for the selected
-        institution and configured collection destination.
-      </p>
-
-      <p>
-        <strong>3. Bank authorization:</strong>
-        The customer completes the required authorization
-        through the supported bank flow.
-      </p>
-
-      <p>
-        <strong>4. Payment status:</strong>
-        The integration tracks the payment initiation
-        outcome and the available downstream status.
-      </p>
-
-      <h3>Partner integration</h3>
-
-      <p>
-        Partner API specifications, authentication
-        requirements, destination account configuration,
-        and payment status handling are shared as part
-        of the integration process.
-      </p>
-
-      <p class="muted">
-        Bank authorization does not by itself guarantee
-        successful settlement or receipt of funds.
-      </p>
-    </section>
-
-    <section class="card" id="models">
-      <h2>3. Fiat collection models</h2>
-
-      <p>
-        UniBridge supports two collection approaches,
-        depending on who provides the destination account.
-        Both use payment initiation as part of the
-        collection flow.
-      </p>
-
-      <div class="grid">
-
-        <div class="mini">
-          <h3>Partner-Provided Accounts</h3>
-
-          <span class="pill">Collection model</span>
+          <h3>Response fields</h3>
 
           <p>
-            Fiat collection into an agreed account
-            designated by the partner, including
-            eligible existing virtual accounts,
-            subject to destination account support
-            and integration requirements.
+            <code>ok</code> — Indicates request success.
           </p>
-        </div>
-
-        <div class="mini">
-          <h3>UniBridge-Provided Virtual Accounts</h3>
-
-          <span class="pill future">Partner configuration</span>
 
           <p>
-            Fiat collection into virtual accounts
-            provisioned through UniBridge's
-            infrastructure partners, subject to
-            account availability, onboarding,
-            and compliance requirements.
+            <code>countryCode</code> — Requested country.
           </p>
-        </div>
+
+          <p>
+            <code>banks</code> — Array of institutions containing
+            <code>connectorId</code> and <code>name</code>.
+          </p>
+
+          <p>
+            Invalid country codes return an error response.
+            Temporary provider failures may also result in an error.
+            Bank discovery does not initiate a payment.
+          </p>
+
+          <a
+            class="button-primary"
+            href="https://unibridge-v2-1066944028362.us-central1.run.app/v2/fiat/banks?countryCode=GB"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Explore Live Bank Discovery
+          </a>
+
+        </section>
+
+
+        <!-- ========================================
+             Payment Initiation
+        ========================================= -->
+
+        <section
+          class="card"
+          id="pis"
+        >
+
+          <h2>2. Payment Initiation (PIS)</h2>
+
+          <p>
+            Payment initiation is a component of the UniBridge
+            fiat collection flow. It enables eligible customers
+            to authorize bank payments toward an agreed
+            collection destination.
+          </p>
+
+          <h3>Integration flow</h3>
+
+          <p>
+            <strong>1. Bank selection:</strong>
+            The customer selects an available financial institution.
+          </p>
+
+          <p>
+            <strong>2. Payment initiation:</strong>
+            A payment request is prepared for the selected
+            institution and configured collection destination.
+          </p>
+
+          <p>
+            <strong>3. Bank authorization:</strong>
+            The customer completes the required authorization
+            through the supported bank flow.
+          </p>
+
+          <p>
+            <strong>4. Payment status:</strong>
+            The integration tracks the payment initiation
+            outcome and the available downstream status.
+          </p>
+
+          <h3>Partner integration</h3>
+
+          <p>
+            Partner API specifications, authentication
+            requirements, destination account configuration,
+            and payment status handling are shared as part
+            of the integration process.
+          </p>
+
+          <p class="muted">
+            Bank authorization does not by itself guarantee
+            successful settlement or receipt of funds.
+          </p>
+
+        </section>
+
+
+        <!-- ========================================
+             Fiat Collection Models
+        ========================================= -->
+
+        <section
+          class="card"
+          id="models"
+        >
+
+          <h2>3. Fiat collection models</h2>
+
+          <p>
+            UniBridge supports two collection approaches,
+            depending on who provides the destination account.
+            Both use payment initiation as part of the
+            collection flow.
+          </p>
+
+          <div class="grid">
+
+            <div class="mini">
+
+              <h3>Partner-Provided Accounts</h3>
+
+              <span class="pill">
+                Collection model
+              </span>
+
+              <p>
+                Fiat collection into an agreed account
+                designated by the partner, including
+                eligible existing virtual accounts,
+                subject to destination account support
+                and integration requirements.
+              </p>
+
+            </div>
+
+            <div class="mini">
+
+              <h3>UniBridge-Provided Virtual Accounts</h3>
+
+              <span class="pill future">
+                Partner configuration
+              </span>
+
+              <p>
+                Fiat collection into virtual accounts
+                provisioned through UniBridge's
+                infrastructure partners, subject to
+                account availability, onboarding,
+                and compliance requirements.
+              </p>
+
+            </div>
+
+          </div>
+
+          <h3>Optional stablecoin settlement</h3>
+
+          <p>
+            Depending on the selected collection model
+            and supported infrastructure, collected fiat
+            may be converted into stablecoins and settled
+            to a wallet designated by the partner.
+          </p>
+
+          <p class="muted">
+            Collection and settlement availability depends
+            on supported jurisdictions, banking connectivity,
+            infrastructure capabilities, compliance requirements,
+            and commercial arrangements. Stablecoin settlement
+            is not implied by bank payment authorization alone.
+          </p>
+
+        </section>
+
+
+        <!-- ========================================
+             Integration Next Steps
+        ========================================= -->
+
+        <section
+          class="card"
+          id="next-steps"
+        >
+
+          <h2>4. Integration next steps</h2>
+
+          <p>
+            Partners can begin by exploring the public
+            Bank Discovery API to review available institutions.
+          </p>
+
+          <p>
+            The next step is to identify the preferred
+            collection destination: an eligible account
+            provided by the partner or a virtual account
+            provisioned through UniBridge's infrastructure.
+          </p>
+
+          <p>
+            UniBridge can then coordinate the relevant
+            integration specifications, payment initiation
+            requirements, account configuration, and
+            optional settlement arrangements.
+          </p>
+
+        </section>
+
+
+        <!-- ========================================
+             Shared Previous / Next Navigation
+        ========================================= -->
+
+        <nav
+          class="pager"
+          data-developers-pager
+          aria-label="Documentation pagination"
+          hidden
+        ></nav>
 
       </div>
 
-      <h3>Optional stablecoin settlement</h3>
+    </main>
 
-      <p>
-        Depending on the selected collection model
-        and supported infrastructure, collected fiat
-        may be converted into stablecoins and settled
-        to a wallet designated by the partner.
-      </p>
+  </div>
 
-      <p class="muted">
-        Collection and settlement availability depends
-        on supported jurisdictions, banking connectivity,
-        infrastructure capabilities, compliance requirements,
-        and commercial arrangements. Stablecoin settlement
-        is not implied by bank payment authorization alone.
-      </p>
-    </section>
 
-    <section class="card" id="next-steps">
-      <h2>4. Integration next steps</h2>
+  <!-- ==============================================
+       Shared Footer
+  =============================================== -->
 
-      <p>
-        Partners can begin by exploring the public
-        Bank Discovery API to review available institutions.
-      </p>
+  <footer class="developers-footer">
 
-      <p>
-        The next step is to identify the preferred
-        collection destination: an eligible account
-        provided by the partner or a virtual account
-        provisioned through UniBridge's infrastructure.
-      </p>
+    <div class="wrap footer-inner">
 
-      <p>
-        UniBridge can then coordinate the relevant
-        integration specifications, payment initiation
-        requirements, account configuration, and
-        optional settlement arrangements.
-      </p>
-    </section>
+      <span>
+        &copy; <span data-current-year></span>
+        UniBridge · Developer documentation
+      </span>
 
-  </main>
+      <div class="footer-links">
 
-  <footer>
-    <div class="wrap">
-      © UniBridge · Developer documentation ·
-      <a href="/">Return to UniBridge</a>
+        <a href="/">
+          Return to UniBridge
+        </a>
+
+      </div>
+
     </div>
+
   </footer>
 
 </body>
