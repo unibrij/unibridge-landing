@@ -40,7 +40,7 @@ const navigation = [
         id: "overview",
         title: "Overview",
         path: "/",
-        published: false
+        published: true
       },
       {
         id: "quickstart",
