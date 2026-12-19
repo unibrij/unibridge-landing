@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Explore UniBridge integration environments, manage pilot access and API credentials, and prepare for production."
+  >
+
+  <title>Environments | UniBridge Developers</title>
+
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+
+  <!-- Shared Developer Header -->
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+
+        <a href="/developers/">
+          Overview
+        </a>
+
+        <a
+          href="/developers/guides/"
+          class="active"
+          aria-current="location"
+        >
+          Guides
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-controls="developers-sidebar"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- Documentation Shell -->
+
+  <div class="docs-shell">
+
+    <aside
+      class="docs-sidebar"
+      id="developers-sidebar"
+      aria-label="Guides navigation"
+    >
+
+      <div class="docs-topbar">
+
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-close
+          aria-label="Close developer navigation"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <strong>Navigation</strong>
+
+      </div>
+
+
+      <div class="docs-brand">
+
+        <div class="docs-brand-text">
+
+          <span class="docs-brand-title">
+            UniBridge Guides
+          </span>
+
+          <span class="docs-brand-subtitle">
+            Integration documentation
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Mobile Primary Navigation -->
+
+      <nav
+        aria-label="Developer platform navigation"
+        data-developers-mobile-navigation
+      ></nav>
+
+
+      <a
+        class="docs-back-home"
+        href="/developers/"
+      >
+        &larr; Developers Home
+      </a>
+
+
+      <!-- Shared Navigation Registry -->
+
+      <nav
+        data-developers-navigation
+        aria-label="Guides documentation"
+      >
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Getting Started
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/guides/"
+          >
+            Guides Overview
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/getting-started/operating-model.html"
+          >
+            Operating Model
+          </a>
+
+          <a
+            class="nav-link active"
+            href="/developers/getting-started/environments.html"
+            aria-current="page"
+          >
+            Environments
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Capabilities
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/pis/"
+          >
+            Payment Initiation
+          </a>
+
+        </div>
+
+      </nav>
+
+
+      <!-- Page Navigation -->
+
+      <nav aria-label="On this page">
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a class="nav-link" href="#overview">
+            Environment Overview
+          </a>
+
+          <a class="nav-link" href="#pilot">
+            Pilot Environment
+          </a>
+
+          <a class="nav-link" href="#credentials">
+            API Credentials
+          </a>
+
+          <a class="nav-link" href="#production">
+            Production Access
+          </a>
+
+        </div>
+
+      </nav>
+
+    </aside>
+
+
+    <!-- Mobile Navigation Overlay -->
+
+    <div
+      class="docs-overlay"
+      aria-hidden="true"
+    ></div>
+
+
+    <!-- Main Content -->
+
+    <main
+      class="docs-main"
+      id="main-content"
+      tabindex="-1"
+    >
+
+
+      <!-- Hero -->
+
+      <section class="hero">
+
+        <div class="wrap">
+
+          <div class="eyebrow">
+            Getting Started
+          </div>
+
+          <h1>Environments</h1>
+
+          <p>
+            Configure your application, issue your API
+            credentials, and validate your integration
+            within an approved environment.
+          </p>
+
+          <div class="hero-actions">
+
+            <a
+              class="button button-primary"
+              href="/partner-portal/"
+            >
+              Open Partner Portal
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <div class="docs-content">
+
+
+        <!-- Breadcrumbs -->
+
+        <nav
+          class="breadcrumbs"
+          data-developers-breadcrumbs
+          aria-label="Breadcrumb"
+        >
+
+          <a href="/developers/guides/">
+            Guides
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <span>Getting Started</span>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">
+            Environments
+          </span>
+
+        </nav>
+
+
+        <!-- 01 — Environment Overview -->
+
+        <section
+          class="card"
+          id="overview"
+        >
+
+          <h2>Environment Overview</h2>
+
+          <p>
+            UniBridge organizes partner integrations
+            around organizations, applications,
+            and their assigned environments.
+          </p>
+
+          <p>
+            The Partner Portal provides access to
+            application configuration, pilot eligibility,
+            approved corridors, and API credentials.
+          </p>
+
+          <div class="grid grid-3">
+
+            <article class="mini">
+
+              <h3>Organization</h3>
+
+              <p>
+                Your business identity and
+                partner onboarding context.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Application</h3>
+
+              <p>
+                The product or integration
+                you connect to UniBridge.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Environment</h3>
+
+              <p>
+                The assigned context in which
+                your application is authorized
+                to operate.
+              </p>
+
+            </article>
+
+          </div>
+
+          <div class="note">
+
+            Public documentation and supported public
+            interfaces can be explored without
+            an assigned partner environment.
+
+          </div>
+
+        </section>
+
+
+        <!-- 02 — Pilot Environment -->
+
+        <section
+          class="card"
+          id="pilot"
+        >
+
+          <h2>Pilot Environment</h2>
+
+          <p>
+            The pilot environment allows eligible
+            partners to integrate and test supported
+            financial operations within approved
+            corridors and configured limits.
+          </p>
+
+          <h3>Getting pilot access</h3>
+
+          <ol>
+
+            <li>
+              Create your organization in the
+              Partner Portal.
+            </li>
+
+            <li>
+              Create an application for your
+              integration.
+            </li>
+
+            <li>
+              Complete the required onboarding
+              information and submit KYB.
+            </li>
+
+            <li>
+              Obtain pilot enablement and
+              the required corridor approval.
+            </li>
+
+            <li>
+              Issue a pilot API key directly
+              from the Partner Portal.
+            </li>
+
+            <li>
+              Integrate and test within your
+              approved pilot scope.
+            </li>
+
+          </ol>
+
+          <h3>Pilot configuration</h3>
+
+          <p>
+            The Pilot Access section of the Partner
+            Portal displays your assigned environment,
+            approved corridors, API key eligibility,
+            and configured limits.
+          </p>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Approved Corridors</h3>
+
+              <p>
+                Use only the corridors approved
+                for your pilot integration.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Transaction Limits</h3>
+
+              <p>
+                Review configured daily and
+                monthly transaction limits.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Volume Limits</h3>
+
+              <p>
+                Review configured daily and
+                monthly transaction volume limits.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Environment Status</h3>
+
+              <p>
+                Confirm your environment status
+                and API key eligibility before
+                initiating operations.
+              </p>
+
+            </article>
+
+          </div>
+
+          <div class="note warning">
+
+            <strong>Important:</strong>
+
+            A pilot environment is not necessarily
+            a simulated environment. Confirm whether
+            an operation involves real funds before
+            initiating a financial transaction.
+
+          </div>
+
+          <a
+            class="button button-primary"
+            href="/partner-portal/"
+          >
+            Access Pilot Environment
+          </a>
+
+        </section>
+
+
+        <!-- 03 — API Credentials -->
+
+        <section
+          class="card"
+          id="credentials"
+        >
+
+          <h2>API Credentials</h2>
+
+          <p>
+            Eligible partners can issue pilot API keys
+            directly from the Partner Portal and use
+            them to authenticate supported integration
+            requests.
+          </p>
+
+          <p>
+            Each API credential is associated with
+            a specific organization, application,
+            and environment.
+          </p>
+
+          <h3>Issue an API key</h3>
+
+          <ol>
+
+            <li>
+              Select your application in the
+              Partner Portal.
+            </li>
+
+            <li>
+              Open API Keys or Pilot Access.
+            </li>
+
+            <li>
+              Issue a pilot API key when
+              your application is eligible.
+            </li>
+
+            <li>
+              Copy and securely store the
+              generated secret.
+            </li>
+
+          </ol>
+
+          <h3>Authenticate your integration</h3>
+
+          <p>
+            For supported Partner Execution API
+            requests, use your issued API key
+            as a Bearer credential.
+          </p>
+
+          <pre><code class="language-http">Authorization: Bearer YOUR_PILOT_API_KEY</code></pre>
+
+          <div class="note">
+
+            API credentials do not grant unrestricted
+            access. Requests remain subject to the
+            associated environment, approved corridors,
+            and applicable permissions.
+
+          </div>
+
+          <div class="note warning">
+
+            <strong>Keep your API key secure.</strong>
+
+            The secret is provided when the credential
+            is issued and is not displayed again.
+            Store it securely on your server and
+            never expose it in client-side code
+            or public repositories.
+
+          </div>
+
+        </section>
+
+
+        <!-- 04 — Production Access -->
+
+        <section
+          class="card"
+          id="production"
+        >
+
+          <h2>Production Access</h2>
+
+          <p>
+            Production access is intended for live
+            financial operations within an approved
+            production integration scope.
+          </p>
+
+          <p>
+            Production enablement is subject to
+            applicable technical, operational,
+            compliance, and commercial requirements.
+          </p>
+
+          <h3>Before going live</h3>
+
+          <ul>
+
+            <li>
+              Validate the required integration flows.
+            </li>
+
+            <li>
+              Confirm transaction status and
+              exception handling.
+            </li>
+
+            <li>
+              Confirm supported capabilities,
+              corridors, and applicable limits.
+            </li>
+
+            <li>
+              Obtain the required production
+              authorization and configuration.
+            </li>
+
+          </ul>
+
+          <div class="note">
+
+            Pilot access and successful pilot testing
+            do not automatically establish production
+            authorization.
+
+            Use only the environment and credentials
+            assigned to your approved integration.
+
+          </div>
+
+          <a
+            class="button button-primary"
+            href="/partner-portal/"
+          >
+            Open Partner Portal
+          </a>
+
+        </section>
+
+
+        <!-- Shared Page Navigation -->
+
+        <nav
+          class="pager"
+          data-developers-pager
+          aria-label="Previous and next documentation pages"
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!-- Shared Footer -->
+
+  <footer class="developers-footer">
+
+    <div class="wrap footer-inner">
+
+      <span>
+        &copy; <span data-current-year></span>
+        UniBridge · Developer documentation
+      </span>
+
+      <nav
+        class="footer-links"
+        aria-label="Footer navigation"
+      >
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
