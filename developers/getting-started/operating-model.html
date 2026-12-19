@@ -48,7 +48,7 @@
       <a
         class="developers-brand"
         href="/developers/"
-        aria-label="UniBridge Developers"
+        aria-label="UniBridge Developers Home"
       >
 
         <img
@@ -68,14 +68,19 @@
       <nav
         class="header-links"
         aria-label="Primary navigation"
+        data-developers-primary-navigation
       >
 
         <a href="/developers/">
           Overview
         </a>
 
-        <a href="/developers/pis/">
-          Documentation
+        <a
+          href="/developers/guides/"
+          class="active"
+          aria-current="location"
+        >
+          Guides
         </a>
 
         <a href="/">
@@ -83,6 +88,17 @@
         </a>
 
       </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-controls="developers-sidebar"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        <span aria-hidden="true">&#9776;</span>
+      </button>
 
     </div>
 
@@ -96,39 +112,51 @@
     <aside
       class="docs-sidebar"
       id="developers-sidebar"
-      aria-label="Developer documentation navigation"
+      aria-label="Guides navigation"
     >
 
-      <div class="docs-brand">
-
-        <div class="docs-brand-text">
-
-          <div class="docs-brand-title">
-            UniBridge Developers
-          </div>
-
-          <div class="docs-brand-subtitle">
-            Integration documentation
-          </div>
-
-        </div>
-
-      </div>
+      <!-- Mobile-only close control -->
 
       <div class="docs-topbar">
-
-        <strong>Navigation</strong>
 
         <button
           type="button"
           class="menu-button"
           data-developers-menu-close
-          aria-label="Close navigation"
+          aria-label="Close developer navigation"
         >
-          &times;
+          <span aria-hidden="true">&times;</span>
         </button>
 
+        <strong>Navigation</strong>
+
       </div>
+
+
+      <div class="docs-brand">
+
+        <div class="docs-brand-text">
+
+          <span class="docs-brand-title">
+            UniBridge Guides
+          </span>
+
+          <span class="docs-brand-subtitle">
+            Integration documentation
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Mobile Primary Navigation -->
+
+      <nav
+        aria-label="Developer platform navigation"
+        data-developers-mobile-navigation
+      ></nav>
+
 
       <a
         class="docs-back-home"
@@ -137,9 +165,12 @@
         &larr; Developers Home
       </a>
 
+
+      <!-- Shared Navigation Registry -->
+
       <nav
         data-developers-navigation
-        aria-label="Documentation sections"
+        aria-label="Guides documentation"
       >
 
         <div class="nav-group">
@@ -150,9 +181,9 @@
 
           <a
             class="nav-link"
-            href="/developers/"
+            href="/developers/guides/"
           >
-            Overview
+            Guides Overview
           </a>
 
           <a
@@ -215,6 +246,9 @@
 
     </aside>
 
+
+    <!-- Mobile Navigation Overlay -->
+
     <div
       class="docs-overlay"
       aria-hidden="true"
@@ -228,23 +262,6 @@
       id="main-content"
       tabindex="-1"
     >
-
-      <div class="docs-topbar">
-
-        <button
-          type="button"
-          class="menu-button"
-          data-developers-menu-toggle
-          aria-label="Open documentation navigation"
-          aria-controls="developers-sidebar"
-          aria-expanded="false"
-        >
-          &#9776;
-        </button>
-
-        <strong>UniBridge Developers</strong>
-
-      </div>
 
 
       <!-- Hero -->
@@ -275,12 +292,29 @@
 
       <div class="docs-content">
 
+
+        <!-- Breadcrumbs -->
+
         <nav
           class="breadcrumbs"
           data-developers-breadcrumbs
           aria-label="Breadcrumb"
         >
-          Getting Started / Operating Model
+
+          <a href="/developers/guides/">
+            Guides
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <span>Getting Started</span>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">
+            Operating Model
+          </span>
+
         </nav>
 
 
@@ -539,7 +573,7 @@
 
           <a
             class="button button-primary"
-            href="/developers/"
+            href="/developers/guides/#capabilities"
           >
             Explore Capabilities
           </a>
@@ -550,6 +584,7 @@
         <!-- Shared Page Navigation -->
 
         <nav
+          class="pager"
           data-developers-pager
           aria-label="Previous and next documentation pages"
           hidden
@@ -580,6 +615,10 @@
 
         <a href="/developers/">
           Developers
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
         </a>
 
         <a href="/">
