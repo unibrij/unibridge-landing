@@ -10,7 +10,7 @@
 
   <meta
     name="description"
-    content="Understand the UniBridge operating model, financial capabilities, integration boundaries, and participant responsibilities."
+    content="Understand the UniBridge operating model, participant responsibilities, and transaction lifecycle."
   >
 
   <title>Operating Model | UniBridge Developers</title>
@@ -39,9 +39,7 @@
   </a>
 
 
-  <!-- ==============================================
-       Shared Developer Header
-  =============================================== -->
+  <!-- Shared Developer Header -->
 
   <header class="developers-header">
 
@@ -91,16 +89,9 @@
   </header>
 
 
-  <!-- ==============================================
-       Documentation Shell
-  =============================================== -->
+  <!-- Documentation Shell -->
 
   <div class="docs-shell">
-
-
-    <!-- ============================================
-         Sidebar
-    ============================================= -->
 
     <aside
       class="docs-sidebar"
@@ -203,31 +194,19 @@
           </div>
 
           <a class="nav-link" href="#overview">
-            Overview
+            How UniBridge Works
           </a>
 
           <a class="nav-link" href="#responsibilities">
-            Operating Boundaries
-          </a>
-
-          <a class="nav-link" href="#providers">
-            Participant Responsibilities
-          </a>
-
-          <a class="nav-link" href="#capabilities">
-            Independent Capabilities
+            Roles &amp; Responsibilities
           </a>
 
           <a class="nav-link" href="#lifecycle">
             Transaction Lifecycle
           </a>
 
-          <a class="nav-link" href="#completion">
-            Transaction Completion
-          </a>
-
-          <a class="nav-link" href="#validation">
-            Integration Validation
+          <a class="nav-link" href="#getting-connected">
+            Getting Connected
           </a>
 
         </div>
@@ -242,9 +221,7 @@
     ></div>
 
 
-    <!-- ============================================
-         Main Content
-    ============================================= -->
+    <!-- Main Content -->
 
     <main
       class="docs-main"
@@ -270,9 +247,7 @@
       </div>
 
 
-      <!-- ==========================================
-           Hero
-      =========================================== -->
+      <!-- Hero -->
 
       <section class="hero">
 
@@ -287,13 +262,6 @@
           <p>
             One coordination layer.
             Clear responsibilities at every step.
-          </p>
-
-          <p>
-            Understand how UniBridge connects
-            supported financial capabilities
-            through a non-custodial
-            integration model.
           </p>
 
           <span class="tag">
@@ -316,175 +284,53 @@
         </nav>
 
 
-        <!-- ========================================
-             Overview
-        ========================================= -->
+        <!-- 01 — How UniBridge Works -->
 
         <section
           class="card"
           id="overview"
         >
 
-          <h2>Overview</h2>
+          <h2>How UniBridge Works</h2>
 
           <p>
-            UniBridge operates as a non-custodial
-            financial coordination layer.
+            UniBridge is a non-custodial financial
+            coordination layer that connects applications
+            and platforms with supported collection,
+            settlement, and local payout capabilities.
           </p>
 
           <p>
-            Applications, wallets, and platforms
-            can integrate supported financial
-            capabilities through a common
-            integration boundary.
-          </p>
-
-          <p>
-            UniBridge enables partners to connect
-            their products with supported funding,
-            collection, settlement, and local
-            payout capabilities without maintaining
-            separate integrations with every
+            Partners integrate the capabilities they need
+            through a common integration model, without
+            maintaining separate integrations with every
             underlying infrastructure provider.
           </p>
 
           <div class="note">
 
-            <strong>Core principle:</strong>
-
-            Partners integrate the financial
-            capabilities relevant to their products,
-            while UniBridge coordinates the
-            supported financial operations.
+            Each financial capability can be integrated
+            independently. Partners do not need to adopt
+            unrelated financial workflows.
 
           </div>
 
         </section>
 
 
-        <!-- ========================================
-             Operating Boundaries
-        ========================================= -->
+        <!-- 02 — Roles & Responsibilities -->
 
         <section
           class="card"
           id="responsibilities"
         >
 
-          <h2>Operating Boundaries</h2>
+          <h2>Roles &amp; Responsibilities</h2>
 
           <p>
-            The UniBridge operating model
-            distinguishes financial coordination
-            from the regulated activities
-            performed by the responsible
-            financial participants.
-          </p>
-
-          <div class="grid">
-
-            <article class="mini">
-
-              <h3>UniBridge provides</h3>
-
-              <ul>
-
-                <li>
-                  Access to supported financial
-                  capabilities
-                </li>
-
-                <li>
-                  Partner-facing integration
-                  interfaces
-                </li>
-
-                <li>
-                  Applicable payment and
-                  funding instructions
-                </li>
-
-                <li>
-                  Financial operation coordination
-                </li>
-
-                <li>
-                  Transaction status information
-                </li>
-
-                <li>
-                  Integration and operational
-                  support
-                </li>
-
-              </ul>
-
-            </article>
-
-            <article class="mini">
-
-              <h3>Operating boundaries</h3>
-
-              <ul>
-
-                <li>
-                  Non-custodial coordination model
-                </li>
-
-                <li>
-                  No customer balance accounts
-                  maintained directly by UniBridge
-                </li>
-
-                <li>
-                  Payment processing through
-                  responsible financial participants
-                </li>
-
-                <li>
-                  Local payout through supported
-                  financial infrastructure
-                </li>
-
-                <li>
-                  Capability-specific regulatory
-                  and operational responsibilities
-                </li>
-
-              </ul>
-
-            </article>
-
-          </div>
-
-          <div class="note">
-
-            The integration model does not
-            replace the applicable legal,
-            regulatory, or contractual
-            obligations of any participant.
-
-          </div>
-
-        </section>
-
-
-        <!-- ========================================
-             Participant Responsibilities
-        ========================================= -->
-
-        <section
-          class="card"
-          id="providers"
-        >
-
-          <h2>Participant Responsibilities</h2>
-
-          <p>
-            Responsibilities are determined by
-            the selected financial capability,
-            integration arrangement, and
-            applicable requirements.
+            UniBridge coordinates financial operations
+            without maintaining customer balances
+            or taking custody of customer funds.
           </p>
 
           <div class="table-wrap">
@@ -494,8 +340,8 @@
               <thead>
 
                 <tr>
-                  <th>Function</th>
-                  <th>General responsibility</th>
+                  <th>Participant</th>
+                  <th>Role</th>
                 </tr>
 
               </thead>
@@ -504,92 +350,37 @@
 
                 <tr>
 
-                  <td>
-                    Financial coordination
-                  </td>
+                  <td>UniBridge</td>
 
                   <td>
-                    UniBridge
-                  </td>
-
-                </tr>
-
-                <tr>
-
-                  <td>
-                    Customer-facing integration
-                  </td>
-
-                  <td>
-                    According to the selected
-                    integration model
+                    Integration interfaces,
+                    financial coordination,
+                    transaction status information,
+                    and integration support.
                   </td>
 
                 </tr>
 
                 <tr>
 
-                  <td>
-                    Payment processing
-                  </td>
+                  <td>Partner</td>
 
                   <td>
-                    Responsible financial
-                    participant
-                  </td>
-
-                </tr>
-
-                <tr>
-
-                  <td>
-                    Custody, where applicable
-                  </td>
-
-                  <td>
-                    Responsible financial
-                    participant
+                    Product integration and
+                    customer-facing responsibilities
+                    under the agreed integration model.
                   </td>
 
                 </tr>
 
                 <tr>
 
-                  <td>
-                    Identity verification
-                    and compliance
-                  </td>
+                  <td>Financial participants</td>
 
                   <td>
-                    According to applicable
-                    requirements and agreed
-                    responsibilities
-                  </td>
-
-                </tr>
-
-                <tr>
-
-                  <td>
-                    Local payout execution
-                  </td>
-
-                  <td>
-                    Responsible financial
-                    participant
-                  </td>
-
-                </tr>
-
-                <tr>
-
-                  <td>
-                    Transaction status information
-                  </td>
-
-                  <td>
-                    UniBridge integration interface,
-                    where supported
+                    Payment processing, custody where
+                    required, and financial execution
+                    within their respective roles.
                   </td>
 
                 </tr>
@@ -602,124 +393,20 @@
 
           <div class="note">
 
-            This overview describes general
-            operating boundaries.
-
-            Specific responsibilities are
-            established through the applicable
-            integration and contractual
-            arrangements.
+            Identity verification, compliance, and
+            other regulatory responsibilities depend
+            on the financial capability, applicable
+            requirements, and contractual arrangements.
 
             Each participant remains responsible
-            for its own applicable obligations.
+            for its own obligations.
 
           </div>
 
         </section>
 
 
-        <!-- ========================================
-             Independent Capabilities
-        ========================================= -->
-
-        <section
-          class="card"
-          id="capabilities"
-        >
-
-          <h2>Independent Financial Capabilities</h2>
-
-          <p>
-            UniBridge provides a shared integration
-            model across distinct financial
-            capabilities.
-          </p>
-
-          <p>
-            Partners can integrate the capabilities
-            relevant to their products without
-            adopting unrelated financial workflows.
-          </p>
-
-          <div class="grid">
-
-            <article class="mini">
-
-              <h3>Payment Initiation</h3>
-
-              <p>
-                Enables supported bank payment
-                initiation toward agreed
-                collection accounts.
-              </p>
-
-              <a
-                class="card-link"
-                href="/developers/pis/"
-              >
-                Explore Payment Initiation &rarr;
-              </a>
-
-            </article>
-
-            <article class="mini">
-
-              <h3>Fiat On-ramp</h3>
-
-              <p>
-                Connects supported fiat payment
-                methods with digital asset funding
-                and settlement arrangements.
-              </p>
-
-            </article>
-
-            <article class="mini">
-
-              <h3>Receive</h3>
-
-              <p>
-                Enables international payment
-                collection through supported
-                receive experiences and
-                settlement arrangements.
-              </p>
-
-            </article>
-
-            <article class="mini">
-
-              <h3>Global Payouts</h3>
-
-              <p>
-                Connects supported stablecoin-funded
-                payment flows with local
-                payout capabilities.
-              </p>
-
-            </article>
-
-          </div>
-
-          <div class="note">
-
-            Availability depends on the
-            applicable market, financial
-            capability, integration model,
-            and partner configuration.
-
-            Not every financial operation
-            requires both fiat collection
-            and local payout.
-
-          </div>
-
-        </section>
-
-
-        <!-- ========================================
-             Transaction Lifecycle
-        ========================================= -->
+        <!-- 03 — Transaction Lifecycle -->
 
         <section
           class="card"
@@ -729,28 +416,20 @@
           <h2>Transaction Lifecycle</h2>
 
           <p>
-            Each financial capability has
-            its own integration requirements
-            and transaction lifecycle.
-          </p>
-
-          <p>
-            Depending on the selected capability,
-            a partner integration may involve
-            the following customer-facing
-            or partner-facing activities.
+            Each financial capability follows its own
+            transaction lifecycle. From the partner's
+            perspective, a financial operation generally
+            involves the following activities.
           </p>
 
           <ol>
 
             <li>
-              Provide the information required
-              for the financial operation.
+              Provide the required transaction information.
             </li>
 
             <li>
-              Review applicable payment
-              terms and requirements.
+              Review the payment terms and requirements.
             </li>
 
             <li>
@@ -759,62 +438,23 @@
             </li>
 
             <li>
-              Retrieve available transaction
-              status information.
-            </li>
-
-            <li>
-              Receive the final outcome
-              through the supported
-              integration interface.
+              Track the transaction status
+              and final outcome.
             </li>
 
           </ol>
 
-          <div class="note">
-
-            The applicable product documentation
-            defines the supported operations,
-            required inputs, and transaction
-            status contract.
-
-            This overview does not define
-            API status values or a universal
-            transaction lifecycle.
-
-          </div>
-
-        </section>
-
-
-        <!-- ========================================
-             Transaction Completion
-        ========================================= -->
-
-        <section
-          class="card"
-          id="completion"
-        >
-
-          <h2>Transaction Completion</h2>
-
-          <p>
-            Payment authorization, funding
-            confirmation, and final financial
-            completion may represent distinct
-            events.
-          </p>
+          <h3>Understanding completion</h3>
 
           <div class="grid">
 
             <article class="mini">
 
-              <h3>Payment authorization</h3>
+              <h3>Authorization</h3>
 
               <p>
-                Indicates that the applicable
-                authorization action has
-                been completed.
+                The required payment authorization
+                has been completed.
               </p>
 
             </article>
@@ -824,8 +464,8 @@
               <h3>Funding confirmation</h3>
 
               <p>
-                Indicates confirmation of
-                the applicable funding event.
+                The relevant funding event
+                has been confirmed.
               </p>
 
             </article>
@@ -835,9 +475,8 @@
               <h3>Final outcome</h3>
 
               <p>
-                Represents the final outcome
-                reported for the relevant
-                financial operation.
+                The final result of the financial
+                operation has been reported.
               </p>
 
             </article>
@@ -847,11 +486,8 @@
               <h3>Exceptions and returns</h3>
 
               <p>
-                Applicable exception and
-                return handling is defined
-                by the relevant financial
-                capability and integration
-                arrangement.
+                Handling depends on the financial
+                capability and integration arrangement.
               </p>
 
             </article>
@@ -862,76 +498,43 @@
 
             <strong>Important:</strong>
 
-            Payment authorization or funding
-            confirmation alone does not
-            necessarily represent final
-            financial completion.
+            Authorization or funding confirmation
+            alone does not establish final financial
+            completion.
 
-            Integrations should rely on the
-            completion conditions defined
-            in the applicable product
-            documentation.
+            Refer to the relevant product documentation
+            for completion conditions and status definitions.
 
           </div>
+
+          <p class="muted">
+            These concepts describe the partner-facing
+            lifecycle, not API status values.
+          </p>
 
         </section>
 
 
-        <!-- ========================================
-             Integration Validation
-        ========================================= -->
+        <!-- 04 — Getting Connected -->
 
         <section
           class="card"
-          id="validation"
+          id="getting-connected"
         >
 
-          <h2>Integration Validation</h2>
+          <h2>Getting Connected</h2>
 
           <p>
-            Partners should evaluate the
-            financial capabilities, markets,
-            and integration models relevant
-            to their intended use cases.
+            Choose the financial capability and
+            integration model that fit your product.
+            Review its requirements before proceeding
+            with integration and testing.
           </p>
 
-          <div class="grid">
-
-            <article class="mini">
-
-              <h3>Review requirements</h3>
-
-              <p>
-                Understand the supported
-                financial operation, required
-                information, and applicable
-                integration responsibilities.
-              </p>
-
-            </article>
-
-            <article class="mini">
-
-              <h3>Validate the integration</h3>
-
-              <p>
-                Review supported transaction
-                behavior, status handling,
-                and final outcomes through
-                the applicable testing
-                arrangements.
-              </p>
-
-            </article>
-
-          </div>
-
           <p>
-            Integration and production access
-            depend on the applicable capability,
-            partner configuration, operational
-            requirements, and compliance
-            arrangements.
+            Availability and production access depend
+            on supported markets, partner configuration,
+            and operational and compliance requirements.
           </p>
 
           <a
@@ -959,9 +562,7 @@
   </div>
 
 
-  <!-- ==============================================
-       Shared Footer
-  =============================================== -->
+  <!-- Shared Footer -->
 
   <footer class="developers-footer">
 
