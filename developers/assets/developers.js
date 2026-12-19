@@ -1,7 +1,8 @@
 // developers/assets/developers.js
 
 import {
-  getPublishedNavigation,
+  getPrimaryNavigation,
+  getSidebarNavigation,
   getCurrentPage,
   getAdjacentPages
 } from "./navigation.js";
@@ -55,7 +56,151 @@ function createLink(
 
 /*
 --------------------------------------------------
-Sidebar Navigation
+Primary Navigation
+--------------------------------------------------
+*/
+
+function createPrimaryNavigationItem(
+  item,
+  mobile = false
+) {
+
+  const className = mobile
+    ? "nav-link"
+    : "primary-nav-link";
+
+  if (!item.published || !item.href) {
+
+    const unavailable = createElement(
+      "span",
+      `${className} unavailable`,
+      item.title
+    );
+
+    unavailable.setAttribute(
+      "aria-disabled",
+      "true"
+    );
+
+    unavailable.title =
+      "Documentation forthcoming";
+
+    return unavailable;
+
+  }
+
+  const link = createLink(
+    item.href,
+    item.title,
+    className
+  );
+
+  if (item.active) {
+
+    link.classList.add("active");
+
+    link.setAttribute(
+      "aria-current",
+      "location"
+    );
+
+  }
+
+  return link;
+
+}
+
+
+function renderPrimaryNavigation() {
+
+  const containers = document.querySelectorAll(
+    "[data-developers-primary-navigation]"
+  );
+
+  if (!containers.length) {
+    return;
+  }
+
+  const items = getPrimaryNavigation();
+
+  for (const container of containers) {
+
+    const fragment =
+      document.createDocumentFragment();
+
+    for (const item of items) {
+
+      fragment.appendChild(
+
+        createPrimaryNavigationItem(item)
+
+      );
+
+    }
+
+    container.replaceChildren(fragment);
+
+  }
+
+}
+
+
+/*
+--------------------------------------------------
+Mobile Primary Navigation
+--------------------------------------------------
+*/
+
+function renderMobilePrimaryNavigation() {
+
+  const containers = document.querySelectorAll(
+    "[data-developers-mobile-navigation]"
+  );
+
+  if (!containers.length) {
+    return;
+  }
+
+  const items = getPrimaryNavigation();
+
+  for (const container of containers) {
+
+    const group = createElement(
+      "div",
+      "nav-group"
+    );
+
+    const heading = createElement(
+      "div",
+      "nav-group-title",
+      "Developer Platform"
+    );
+
+    group.appendChild(heading);
+
+    for (const item of items) {
+
+      group.appendChild(
+
+        createPrimaryNavigationItem(
+          item,
+          true
+        )
+
+      );
+
+    }
+
+    container.replaceChildren(group);
+
+  }
+
+}
+
+
+/*
+--------------------------------------------------
+Contextual Sidebar Navigation
 --------------------------------------------------
 */
 
@@ -69,7 +214,7 @@ function renderNavigation() {
     return;
   }
 
-  const groups = getPublishedNavigation();
+  const groups = getSidebarNavigation();
 
   const currentPage = getCurrentPage();
 
@@ -122,6 +267,8 @@ function renderNavigation() {
 
     container.replaceChildren(fragment);
 
+    container.hidden = groups.length === 0;
+
   }
 
 }
@@ -145,27 +292,91 @@ function renderBreadcrumbs() {
     return;
   }
 
+  const primaryItem = getPrimaryNavigation().find(
+    item => item.section === page.section
+  );
+
   for (const container of containers) {
 
     const fragment =
       document.createDocumentFragment();
 
-    const group = createElement(
-      "span",
-      "",
+    /*
+    --------------------------------------------------
+    Section
+    --------------------------------------------------
+    */
+
+    if (
+      primaryItem?.published
+      && primaryItem.href
+      && primaryItem.id !== "overview"
+    ) {
+
+      const section = createLink(
+        primaryItem.href,
+        primaryItem.title
+      );
+
+      const separator = createElement(
+        "span",
+        "",
+        "/"
+      );
+
+      separator.setAttribute(
+        "aria-hidden",
+        "true"
+      );
+
+      fragment.append(
+        section,
+        separator
+      );
+
+    }
+
+    /*
+    --------------------------------------------------
+    Group
+    --------------------------------------------------
+    */
+
+    if (
       page.groupTitle
-    );
+      && page.groupTitle !== page.title
+      && page.groupTitle !== primaryItem?.title
+    ) {
 
-    const separator = createElement(
-      "span",
-      "",
-      "/"
-    );
+      const group = createElement(
+        "span",
+        "",
+        page.groupTitle
+      );
 
-    separator.setAttribute(
-      "aria-hidden",
-      "true"
-    );
+      const separator = createElement(
+        "span",
+        "",
+        "/"
+      );
+
+      separator.setAttribute(
+        "aria-hidden",
+        "true"
+      );
+
+      fragment.append(
+        group,
+        separator
+      );
+
+    }
+
+    /*
+    --------------------------------------------------
+    Current Page
+    --------------------------------------------------
+    */
 
     const current = createElement(
       "span",
@@ -178,11 +389,7 @@ function renderBreadcrumbs() {
       "page"
     );
 
-    fragment.append(
-      group,
-      separator,
-      current
-    );
+    fragment.appendChild(current);
 
     container.replaceChildren(fragment);
 
@@ -1381,6 +1588,10 @@ function initializeDevelopers() {
   }
 
   initialized = true;
+
+  renderPrimaryNavigation();
+
+  renderMobilePrimaryNavigation();
 
   renderNavigation();
 
