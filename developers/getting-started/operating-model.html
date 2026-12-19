@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Understand the UniBridge operating model, financial coordination layer, execution lifecycle, and provider responsibilities."
+  >
+
+  <title>Operating Model | UniBridge Developers</title>
+
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+
+  <!-- ==============================================
+       Shared Developer Header
+  =============================================== -->
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers"
+      >
+
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+      >
+
+        <a href="/developers/">
+          Overview
+        </a>
+
+        <a href="/developers/pis/">
+          Documentation
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+
+  <!-- ==============================================
+       Documentation Shell
+  =============================================== -->
+
+  <div class="docs-shell">
+
+
+    <!-- ============================================
+         Sidebar
+    ============================================= -->
+
+    <aside
+      class="docs-sidebar"
+      id="developers-sidebar"
+      aria-label="Developer documentation navigation"
+    >
+
+      <div class="docs-brand">
+
+        <div class="docs-brand-text">
+
+          <div class="docs-brand-title">
+            UniBridge Developers
+          </div>
+
+          <div class="docs-brand-subtitle">
+            Integration documentation
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="docs-topbar">
+
+        <strong>Navigation</strong>
+
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-close
+          aria-label="Close navigation"
+        >
+          &times;
+        </button>
+
+      </div>
+
+      <a
+        class="docs-back-home"
+        href="/developers/"
+      >
+        &larr; Developers Home
+      </a>
+
+      <nav
+        data-developers-navigation
+        aria-label="Documentation sections"
+      >
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Getting Started
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/"
+          >
+            Overview
+          </a>
+
+          <a
+            class="nav-link active"
+            href="/developers/getting-started/operating-model.html"
+            aria-current="page"
+          >
+            Operating Model
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Capabilities
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/pis/"
+          >
+            Payment Initiation
+          </a>
+
+        </div>
+
+      </nav>
+
+
+      <!-- Page Navigation -->
+
+      <nav aria-label="On this page">
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a class="nav-link" href="#overview">
+            Overview
+          </a>
+
+          <a class="nav-link" href="#responsibilities">
+            Operating Boundaries
+          </a>
+
+          <a class="nav-link" href="#providers">
+            Provider Responsibilities
+          </a>
+
+          <a class="nav-link" href="#capabilities">
+            Independent Capabilities
+          </a>
+
+          <a class="nav-link" href="#lifecycle">
+            Execution Lifecycle
+          </a>
+
+          <a class="nav-link" href="#completion">
+            Transaction Completion
+          </a>
+
+          <a class="nav-link" href="#validation">
+            Integration Validation
+          </a>
+
+        </div>
+
+      </nav>
+
+    </aside>
+
+    <div
+      class="docs-overlay"
+      aria-hidden="true"
+    ></div>
+
+
+    <!-- ============================================
+         Main Content
+    ============================================= -->
+
+    <main
+      class="docs-main"
+      id="main-content"
+      tabindex="-1"
+    >
+
+      <div class="docs-topbar">
+
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-toggle
+          aria-label="Open documentation navigation"
+          aria-controls="developers-sidebar"
+          aria-expanded="false"
+        >
+          &#9776;
+        </button>
+
+        <strong>UniBridge Developers</strong>
+
+      </div>
+
+
+      <!-- ==========================================
+           Hero
+      =========================================== -->
+
+      <section class="hero">
+
+        <div class="wrap">
+
+          <div class="eyebrow">
+            Getting Started
+          </div>
+
+          <h1>Operating Model</h1>
+
+          <p>
+            One coordination layer.
+            Clear responsibilities at every step.
+          </p>
+
+          <p>
+            Understand how UniBridge connects
+            funding, settlement, and local payout
+            without taking custody of customer funds.
+          </p>
+
+          <span class="tag">
+            Non-custodial infrastructure
+          </span>
+
+        </div>
+
+      </section>
+
+
+      <div class="docs-content">
+
+        <nav
+          class="breadcrumbs"
+          data-developers-breadcrumbs
+          aria-label="Breadcrumb"
+        >
+          Getting Started / Operating Model
+        </nav>
+
+
+        <!-- ========================================
+             Overview
+        ========================================= -->
+
+        <section
+          class="card"
+          id="overview"
+        >
+
+          <h2>Overview</h2>
+
+          <p>
+            UniBridge operates as a non-custodial
+            financial execution coordination layer.
+          </p>
+
+          <p>
+            UniBridge connects funding, settlement,
+            and payout across the infrastructure
+            responsible for each supported financial
+            operation.
+          </p>
+
+          <p>
+            Applications, wallets, and platforms
+            can integrate supported financial
+            capabilities through a coordinated
+            integration boundary without maintaining
+            separate integrations with every
+            underlying provider.
+          </p>
+
+          <div class="note">
+
+            <strong>Core principle:</strong>
+
+            UniBridge coordinates the financial
+            operation without becoming the
+            custodian of customer funds or
+            replacing the providers responsible
+            for regulated activities.
+
+          </div>
+
+        </section>
+
+
+        <!-- ========================================
+             Operating Boundaries
+        ========================================= -->
+
+        <section
+          class="card"
+          id="responsibilities"
+        >
+
+          <h2>Operating Boundaries</h2>
+
+          <p>
+            UniBridge separates financial
+            coordination from custody, payment
+            processing, and regulated execution.
+          </p>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>UniBridge coordinates</h3>
+
+              <ul>
+
+                <li>
+                  Execution path preparation
+                </li>
+
+                <li>
+                  Funding instructions and observation
+                </li>
+
+                <li>
+                  Funding confirmation coordination
+                </li>
+
+                <li>
+                  Settlement execution coordination
+                </li>
+
+                <li>
+                  Transaction status tracking
+                </li>
+
+                <li>
+                  Execution and completion tracking
+                </li>
+
+              </ul>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>UniBridge does not</h3>
+
+              <ul>
+
+                <li>
+                  Take custody of customer funds
+                </li>
+
+                <li>
+                  Hold customer balances
+                </li>
+
+                <li>
+                  Directly process card payments
+                </li>
+
+                <li>
+                  Collect card payment details
+                </li>
+
+                <li>
+                  Operate local payout rails directly
+                </li>
+
+                <li>
+                  Replace regulated providers
+                </li>
+
+                <li>
+                  Assume provider-side compliance
+                  obligations
+                </li>
+
+              </ul>
+
+            </article>
+
+          </div>
+
+        </section>
+
+
+        <!-- ========================================
+             Provider Responsibilities
+        ========================================= -->
+
+        <section
+          class="card"
+          id="providers"
+        >
+
+          <h2>Provider Responsibilities</h2>
+
+          <p>
+            Financial operations are performed
+            through the infrastructure and
+            regulated participants responsible
+            for the relevant activity.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th>Function</th>
+                  <th>Operating responsibility</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td>Financial coordination</td>
+                  <td>UniBridge</td>
+                </tr>
+
+                <tr>
+                  <td>Payment processing</td>
+                  <td>
+                    Relevant payment provider
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Custody of funds</td>
+                  <td>
+                    Responsible provider or
+                    financial participant
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Provider-side KYC and AML</td>
+                  <td>
+                    Relevant provider or regulated
+                    participant, where applicable
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Regulated execution</td>
+                  <td>
+                    Responsible execution provider
+                    or regulated participant
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Local payout execution</td>
+                  <td>
+                    Responsible local payout
+                    infrastructure
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Transaction coordination status</td>
+                  <td>UniBridge</td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="note">
+
+            Responsibilities depend on the
+            applicable financial capability,
+            integration configuration, and
+            contractual arrangements.
+
+            Each participant remains responsible
+            for its own applicable obligations.
+
+          </div>
+
+        </section>
+
+
+        <!-- ========================================
+             Independent Capabilities
+        ========================================= -->
+
+        <section
+          class="card"
+          id="capabilities"
+        >
+
+          <h2>Independent Financial Capabilities</h2>
+
+          <p>
+            UniBridge provides a shared coordination
+            model across distinct financial
+            capabilities.
+          </p>
+
+          <p>
+            Each capability follows the lifecycle
+            required for its own financial operation.
+          </p>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Payment Initiation</h3>
+
+              <p>
+                Coordinates supported bank payment
+                initiation toward agreed collection
+                accounts.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/pis/"
+              >
+                Explore Payment Initiation &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Fiat On-ramp</h3>
+
+              <p>
+                Connects supported fiat funding
+                methods with digital asset funding
+                and settlement arrangements.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Receive</h3>
+
+              <p>
+                Coordinates international payment
+                collection through supported receive
+                experiences and settlement
+                arrangements.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Global Payouts</h3>
+
+              <p>
+                Coordinates supported stablecoin-funded
+                payment flows toward local payout
+                destinations.
+              </p>
+
+            </article>
+
+          </div>
+
+          <div class="note">
+
+            Not every financial operation requires
+            both fiat collection and local payout.
+
+            Funding methods, settlement arrangements,
+            execution stages, and completion
+            conditions depend on the capability
+            being integrated.
+
+          </div>
+
+        </section>
+
+
+        <!-- ========================================
+             Execution Lifecycle
+        ========================================= -->
+
+        <section
+          class="card"
+          id="lifecycle"
+        >
+
+          <h2>Execution Lifecycle</h2>
+
+          <p>
+            Financial operations are coordinated
+            through defined stages appropriate
+            to the selected capability.
+          </p>
+
+          <h3>End-to-end transfer example</h3>
+
+          <p>
+            A supported cross-border transfer
+            involving funding and local payout
+            may follow the stages below.
+          </p>
+
+          <ol>
+
+            <li>
+              Define the source, destination,
+              and transfer amount.
+            </li>
+
+            <li>
+              Determine the available transfer
+              options.
+            </li>
+
+            <li>
+              Generate a quote for review.
+            </li>
+
+            <li>
+              Provide the required destination
+              details.
+            </li>
+
+            <li>
+              Present the applicable funding
+              instructions.
+            </li>
+
+            <li>
+              Observe and confirm funding.
+            </li>
+
+            <li>
+              Coordinate settlement execution.
+            </li>
+
+            <li>
+              Track execution progress.
+            </li>
+
+            <li>
+              Confirm the final transaction outcome.
+            </li>
+
+          </ol>
+
+          <h3>Route preparation</h3>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Defined</h3>
+
+              <p>
+                The intended financial operation
+                and its requirements are established.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Validated</h3>
+
+              <p>
+                The available execution path and
+                applicable requirements are evaluated.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Committed</h3>
+
+              <p>
+                The selected execution arrangement
+                is prepared for funding and execution.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Triggered</h3>
+
+              <p>
+                Execution is initiated when the
+                applicable funding conditions are met.
+              </p>
+
+            </article>
+
+          </div>
+
+          <p class="muted">
+
+            These stages describe the conceptual
+            operating model. They are not API status
+            values or a universal lifecycle contract
+            for every financial capability.
+
+          </p>
+
+        </section>
+
+
+        <!-- ========================================
+             Transaction Completion
+        ========================================= -->
+
+        <section
+          class="card"
+          id="completion"
+        >
+
+          <h2>Transaction Completion</h2>
+
+          <p>
+            Funding confirmation and financial
+            execution completion are distinct events.
+          </p>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Funding confirmation</h3>
+
+              <p>
+                Indicates that the applicable
+                funding conditions have been met.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Execution progress</h3>
+
+              <p>
+                Represents the progress of the
+                coordinated financial operation.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Final completion</h3>
+
+              <p>
+                Represents the confirmed final
+                outcome of the relevant financial
+                operation.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Return handling</h3>
+
+              <p>
+                Where applicable, return handling
+                depends on the execution outcome
+                and the responsible infrastructure.
+              </p>
+
+            </article>
+
+          </div>
+
+          <div class="note">
+
+            <strong>Important:</strong>
+
+            Funding confirmation alone does not
+            represent final payout completion.
+
+            Integrations should rely on the final
+            outcome defined by the applicable
+            capability-specific integration contract.
+
+          </div>
+
+        </section>
+
+
+        <!-- ========================================
+             Integration Validation
+        ========================================= -->
+
+        <section
+          class="card"
+          id="validation"
+        >
+
+          <h2>Integration Validation</h2>
+
+          <p>
+            Integrations should be evaluated
+            against the financial capabilities,
+            markets, and execution arrangements
+            relevant to the intended use case.
+          </p>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Review the integration</h3>
+
+              <p>
+                Understand the supported operation,
+                funding requirements, destination
+                requirements, and participant
+                responsibilities.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Validate execution</h3>
+
+              <p>
+                Review transaction behavior,
+                funding confirmation, execution
+                progress, and final outcomes
+                through applicable test arrangements.
+              </p>
+
+            </article>
+
+          </div>
+
+          <p>
+
+            Integration and production access
+            depend on the applicable capability,
+            partner configuration, operational
+            requirements, and compliance arrangements.
+
+          </p>
+
+          <a
+            class="button button-primary"
+            href="/developers/"
+          >
+            Explore Capabilities
+          </a>
+
+        </section>
+
+
+        <!-- Shared Page Navigation -->
+
+        <nav
+          data-developers-pager
+          aria-label="Previous and next documentation pages"
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!-- ==============================================
+       Shared Footer
+  =============================================== -->
+
+  <footer class="developers-footer">
+
+    <div class="wrap footer-inner">
+
+      <span>
+        &copy; <span data-current-year></span>
+        UniBridge · Developer documentation
+      </span>
+
+      <nav
+        class="footer-links"
+        aria-label="Footer navigation"
+      >
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
