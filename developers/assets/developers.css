@@ -95,7 +95,9 @@ a:hover {
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-select:focus-visible {
+select:focus-visible,
+textarea:focus-visible,
+[tabindex="0"]:focus-visible {
   outline: 3px solid var(--teal);
   outline-offset: 3px;
 }
@@ -268,7 +270,8 @@ header,
   color: var(--muted);
 }
 
-.header-links {
+.header-links,
+[data-developers-primary-navigation] {
   display: flex;
   align-items: center;
   gap: 24px;
@@ -293,7 +296,65 @@ header,
 
 
 /* ==================================================
-   05. Product Overview Layout
+   05. Primary Navigation
+================================================== */
+
+.primary-nav-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+
+  padding: 8px 0;
+
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+
+  transition: color 0.15s ease;
+}
+
+.primary-nav-link:hover {
+  color: var(--navy);
+}
+
+.primary-nav-link.active,
+.primary-nav-link[aria-current="location"] {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.primary-nav-link.active::after,
+.primary-nav-link[aria-current="location"]::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 2px;
+
+  background: var(--teal);
+  border-radius: 2px;
+}
+
+.primary-nav-link.unavailable,
+.primary-nav-link.unavailable:hover {
+  color: var(--muted);
+  opacity: 0.65;
+  cursor: default;
+}
+
+[data-developers-mobile-navigation] {
+  display: none;
+}
+
+
+/* ==================================================
+   06. Product Overview Layout
 ================================================== */
 
 .hero {
@@ -368,7 +429,7 @@ main {
 
 
 /* ==================================================
-   06. Technical Documentation Layout
+   07. Technical Documentation Layout
 ================================================== */
 
 .docs-shell {
@@ -439,7 +500,7 @@ main {
 
 
 /* ==================================================
-   07. Documentation Navigation
+   08. Documentation Navigation
 ================================================== */
 
 .docs-brand {
@@ -523,10 +584,19 @@ main {
 }
 
 .nav-link.active,
-.nav-link[aria-current="page"] {
+.nav-link[aria-current="page"],
+.nav-link[aria-current="location"] {
   background: var(--teal-soft);
   color: var(--navy);
   font-weight: 700;
+}
+
+.nav-link.unavailable,
+.nav-link.unavailable:hover {
+  color: var(--muted);
+  background: transparent;
+  opacity: 0.65;
+  cursor: default;
 }
 
 .nav-link.endpoint::after {
@@ -562,9 +632,13 @@ main {
   font-size: 22px;
 }
 
+.developers-menu-toggle {
+  display: none;
+}
+
 
 /* ==================================================
-   08. Breadcrumbs & Page Metadata
+   09. Breadcrumbs & Page Metadata
 ================================================== */
 
 .breadcrumbs {
@@ -610,7 +684,7 @@ main {
 
 
 /* ==================================================
-   09. Cards & Grids
+   10. Cards & Grids
 ================================================== */
 
 .grid {
@@ -714,7 +788,7 @@ main {
 
 
 /* ==================================================
-   10. Callouts & Notes
+   11. Callouts & Notes
 ================================================== */
 
 .note,
@@ -759,7 +833,7 @@ main {
 
 
 /* ==================================================
-   11. Capability Status
+   12. Capability Status
 ================================================== */
 
 .pill {
@@ -797,7 +871,7 @@ main {
 
 
 /* ==================================================
-   12. Tables
+   13. Tables
 ================================================== */
 
 .table-wrap {
@@ -845,7 +919,7 @@ tr:last-child td {
 
 
 /* ==================================================
-   13. API Endpoints
+   14. API Endpoints
 ================================================== */
 
 .endpoint {
@@ -928,7 +1002,7 @@ tr:last-child td {
 
 
 /* ==================================================
-   14. Inline Code
+   15. Inline Code
 ================================================== */
 
 code {
@@ -947,7 +1021,7 @@ code {
 
 
 /* ==================================================
-   15. Code Blocks
+   16. Code Blocks
 ================================================== */
 
 pre {
@@ -1040,7 +1114,7 @@ pre code {
 
 
 /* ==================================================
-   16. Syntax Highlighting
+   17. Syntax Highlighting
 ================================================== */
 
 pre .code-key {
@@ -1090,7 +1164,7 @@ pre .code-punctuation {
 
 
 /* ==================================================
-   17. Buttons
+   18. Buttons
 ================================================== */
 
 .button,
@@ -1167,7 +1241,7 @@ button:disabled,
 
 
 /* ==================================================
-   18. Page Navigation
+   19. Page Navigation
 ================================================== */
 
 .pager {
@@ -1216,7 +1290,7 @@ button:disabled,
 
 
 /* ==================================================
-   19. Footer
+   20. Footer
 ================================================== */
 
 footer,
@@ -1254,7 +1328,7 @@ footer,
 
 
 /* ==================================================
-   20. Accessibility
+   21. Accessibility
 ================================================== */
 
 .skip-link {
@@ -1289,7 +1363,7 @@ footer,
 
 
 /* ==================================================
-   21. Responsive — Tablet
+   22. Responsive — Tablet
 ================================================== */
 
 @media (max-width: 1100px) {
@@ -1303,20 +1377,38 @@ footer,
       repeat(2, minmax(0, 1fr));
   }
 
-  .header-links {
+  .header-links,
+  [data-developers-primary-navigation] {
     gap: 16px;
   }
+
 }
 
 
 /* ==================================================
-   22. Responsive — Mobile Navigation
+   23. Responsive — Mobile Navigation
 ================================================== */
 
 @media (max-width: 900px) {
 
   :root {
     --header-height: 64px;
+  }
+
+  .developers-header-inner {
+    min-height: var(--header-height);
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .header-links,
+  [data-developers-primary-navigation] {
+    display: none;
+  }
+
+  .developers-menu-toggle {
+    display: inline-flex;
+    flex-shrink: 0;
   }
 
   .docs-shell {
@@ -1359,6 +1451,19 @@ footer,
     overflow: hidden;
   }
 
+  [data-developers-mobile-navigation] {
+    display: block;
+
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+
+    border-bottom: 1px solid var(--line);
+  }
+
+  [data-developers-mobile-navigation] .nav-group {
+    margin: 0;
+  }
+
   .docs-topbar {
     display: flex;
     align-items: center;
@@ -1379,23 +1484,31 @@ footer,
     top: var(--header-height);
   }
 
-  .docs-content {
-    padding: 32px 24px 56px;
+  .docs-sidebar .docs-topbar {
+    position: static;
+    min-height: 48px;
+    padding: 0 0 12px;
+    margin-bottom: 12px;
   }
 
-  .header-links {
-    display: none;
+  .docs-sidebar .docs-topbar .menu-button {
+    flex-shrink: 0;
+  }
+
+  .docs-content {
+    padding: 32px 24px 56px;
   }
 
   .grid-3 {
     grid-template-columns:
       repeat(2, minmax(0, 1fr));
   }
+
 }
 
 
 /* ==================================================
-   23. Responsive — Small Screens
+   24. Responsive — Small Screens
 ================================================== */
 
 @media (max-width: 700px) {
@@ -1486,7 +1599,9 @@ footer,
     align-items: flex-start;
     flex-direction: column;
   }
+
 }
+
 
 @media (max-width: 420px) {
 
@@ -1509,11 +1624,12 @@ footer,
     padding-left: 16px;
     padding-right: 16px;
   }
+
 }
 
 
 /* ==================================================
-   24. Reduced Motion
+   25. Reduced Motion
 ================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1528,4 +1644,5 @@ footer,
     transition: none !important;
     animation: none !important;
   }
+
 }
