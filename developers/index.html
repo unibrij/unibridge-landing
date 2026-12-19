@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
+
+  <meta charset="UTF-8">
 
   <meta
     name="viewport"
@@ -10,15 +12,14 @@
 
   <meta
     name="description"
-    content="Build with UniBridge. Explore fiat collection, payment initiation, international receive capabilities, global payouts, and partner integration models."
+    content="Explore UniBridge integration guides, operating models, financial capabilities, and integration requirements."
   >
 
-  <title>Developers | UniBridge</title>
+  <title>Guides | UniBridge Developers</title>
 
   <link
     rel="icon"
     href="/favicon.png"
-    type="image/png"
   >
 
   <link
@@ -30,6 +31,7 @@
     type="module"
     src="/developers/assets/developers.js"
   ></script>
+
 </head>
 
 <body>
@@ -42,9 +44,11 @@
   </a>
 
 
-  <!-- ==============================================
-       Shared Developer Header
-  =============================================== -->
+  <!--
+  ==================================================
+  Shared Header
+  ==================================================
+  -->
 
   <header class="developers-header">
 
@@ -53,7 +57,6 @@
       <a
         class="developers-brand"
         href="/developers/"
-        aria-label="UniBridge Developers"
       >
 
         <img
@@ -73,17 +76,19 @@
       <nav
         class="header-links"
         aria-label="Primary navigation"
+        data-developers-primary-navigation
       >
 
-        <a
-          href="/developers/"
-          aria-current="page"
-        >
+        <a href="/developers/">
           Overview
         </a>
 
-        <a href="/developers/pis/">
-          Documentation
+        <a
+          href="/developers/guides/"
+          class="active"
+          aria-current="location"
+        >
+          Guides
         </a>
 
         <a href="/">
@@ -91,682 +96,606 @@
         </a>
 
       </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-controls="developers-sidebar"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        ☰
+      </button>
 
     </div>
 
   </header>
 
 
-  <!-- ==============================================
-       Developer Platform
-  =============================================== -->
+  <!--
+  ==================================================
+  Documentation Shell
+  ==================================================
+  -->
 
-  <main
-    id="main-content"
-    tabindex="-1"
-  >
+  <div class="docs-shell">
 
 
-    <!-- ============================================
-         Hero
-    ============================================= -->
+    <!--
+    ==================================================
+    Guides Sidebar
+    ==================================================
+    -->
 
-    <section class="hero">
+    <aside
+      class="docs-sidebar"
+      id="developers-sidebar"
+      aria-label="Guides navigation"
+    >
 
-      <div class="wrap">
+      <div class="docs-topbar">
 
-        <div class="eyebrow">
-          UniBridge Developer Platform
-        </div>
+        <button
+          class="menu-button"
+          type="button"
+          aria-label="Close developer navigation"
+          data-developers-menu-close
+        >
+          ×
+        </button>
 
-        <h1>
-          Build with UniBridge.
-        </h1>
+        <strong>Navigation</strong>
 
-        <p>
-          Collect globally. Pay locally.
-          Your brand. Your customers.
-          Our infrastructure.
-        </p>
+      </div>
 
-        <p>
-          Explore payment capabilities and integration
-          models designed to connect your product
-          with cross-border financial infrastructure.
-        </p>
+      <div class="docs-brand">
 
-        <div class="hero-actions">
+        <div class="docs-brand-text">
 
-          <a
-            class="button button-primary"
-            href="#capabilities"
-          >
-            Explore Capabilities
-          </a>
+          <span class="docs-brand-title">
+            UniBridge Guides
+          </span>
 
-          <a
-            class="button button-secondary"
-            href="/developers/pis/"
-          >
-            View Documentation
-          </a>
+          <span class="docs-brand-subtitle">
+            Integration documentation
+          </span>
 
         </div>
 
       </div>
 
-    </section>
+      <nav
+        aria-label="Developer platform navigation"
+        data-developers-mobile-navigation
+      ></nav>
 
+      <a
+        class="docs-back-home"
+        href="/developers/"
+      >
+        ← Developers Home
+      </a>
 
-    <div class="wrap product-content">
-
-
-      <!-- ==========================================
-           Financial Capabilities
-      =========================================== -->
-
-      <section
-        class="product-section"
-        id="capabilities"
+      <nav
+        aria-label="Guides documentation"
+        data-developers-navigation
       >
 
-        <div class="section-heading">
+        <div class="nav-group">
 
-          <div class="eyebrow">
+          <div class="nav-group-title">
+            Getting Started
+          </div>
+
+          <a
+            class="nav-link active"
+            href="/developers/guides/"
+            aria-current="page"
+          >
+            Guides Overview
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/getting-started/operating-model.html"
+          >
+            Operating Model
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
             Capabilities
           </div>
 
-          <h2>
-            What would you like to build?
-          </h2>
-
-          <p class="lead">
-            Explore the financial capabilities that
-            fit your product and integration requirements.
-          </p>
+          <a
+            class="nav-link"
+            href="/developers/pis/"
+          >
+            Payment Initiation
+          </a>
 
         </div>
 
+      </nav>
 
-        <!-- ========================================
-             Fiat Collection
-        ========================================= -->
+      <nav aria-label="On this page">
 
-        <h3>Fiat Collection</h3>
+        <div class="nav-group">
 
-        <p class="muted">
-          Connect your customers to fiat payment
-          and collection infrastructure.
-        </p>
+          <div class="nav-group-title">
+            On this page
+          </div>
 
-        <div class="grid-3">
+          <a
+            class="nav-link"
+            href="#getting-started"
+          >
+            Getting Started
+          </a>
 
+          <a
+            class="nav-link"
+            href="#capabilities"
+          >
+            Capabilities
+          </a>
 
-          <!-- Payment Initiation -->
+          <a
+            class="nav-link"
+            href="#integration-models"
+          >
+            Integration Models
+          </a>
 
-          <article class="card capability-card">
-
-            <div class="eyebrow">
-              Bank payments
-            </div>
-
-            <h3>Payment Initiation</h3>
-
-            <p>
-              Enable customers to authorize bank
-              payments toward agreed collection
-              accounts through supported banking
-              connectivity.
-            </p>
-
-            <p>
-              Explore partner-provided accounts,
-              infrastructure-provided virtual accounts,
-              and optional stablecoin settlement.
-            </p>
-
-            <p>
-              <span class="pill">
-                Documentation available
-              </span>
-            </p>
-
-            <a
-              class="card-link"
-              href="/developers/pis/"
-            >
-              Explore Payment Initiation &rarr;
-            </a>
-
-          </article>
-
-
-          <!-- Fiat On-ramp -->
-
-          <article class="card capability-card">
-
-            <div class="eyebrow">
-              Fiat to stablecoin
-            </div>
-
-            <h3>Fiat On-ramp</h3>
-
-            <p>
-              Connect supported fiat payment methods
-              with digital asset funding and
-              stablecoin settlement capabilities.
-            </p>
-
-            <p>
-              Explore fiat funding flows for
-              products that require access to
-              on-chain financial infrastructure.
-            </p>
-
-            <p>
-              <span class="pill future">
-                Documentation forthcoming
-              </span>
-            </p>
-
-          </article>
-
-
-          <!-- Receive -->
-
-          <article class="card capability-card">
-
-            <div class="eyebrow">
-              International payments
-            </div>
-
-            <h3>Receive</h3>
-
-            <p>
-              Enable customers to receive
-              international fiat payments through
-              payment links or Receive Codes.
-            </p>
-
-            <p>
-              Explore partner-branded receive
-              experiences and supported
-              settlement arrangements.
-            </p>
-
-            <p>
-              <span class="pill future">
-                Documentation forthcoming
-              </span>
-            </p>
-
-          </article>
+          <a
+            class="nav-link"
+            href="#testing"
+          >
+            Testing &amp; Go-live
+          </a>
 
         </div>
 
+      </nav>
 
-        <!-- ========================================
-             Global Payouts
-        ========================================= -->
+    </aside>
 
-        <h3>Global Payouts</h3>
+    <div
+      class="docs-overlay"
+      aria-hidden="true"
+    ></div>
 
-        <p class="muted">
-          Extend your product into supported
-          local payout markets.
-        </p>
 
-        <article class="card capability-card">
+    <!--
+    ==================================================
+    Main Content
+    ==================================================
+    -->
+
+    <main
+      class="docs-main"
+      id="main-content"
+      tabindex="-1"
+    >
+
+
+      <!--
+      ==================================================
+      Hero
+      ==================================================
+      -->
+
+      <section class="hero">
+
+        <div class="wrap">
 
           <div class="eyebrow">
-            Stablecoin to local fiat
+            Developer Documentation
           </div>
+
+          <h1>Integration Guides</h1>
+
+          <p>
+            Understand how UniBridge works, choose the
+            capabilities your product needs, and prepare
+            your integration for production.
+          </p>
+
+          <div class="hero-actions">
+
+            <a
+              class="button-primary"
+              href="/developers/getting-started/operating-model.html"
+            >
+              Getting Started
+            </a>
+
+            <a
+              class="button-secondary"
+              href="#capabilities"
+            >
+              Explore Capabilities
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <div class="docs-content">
+
+
+        <!--
+        ==================================================
+        Breadcrumbs
+        ==================================================
+        -->
+
+        <nav
+          class="breadcrumbs"
+          aria-label="Breadcrumb"
+          data-developers-breadcrumbs
+        >
+
+          <span>Guides</span>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">
+            Guides Overview
+          </span>
+
+        </nav>
+
+
+        <!--
+        ==================================================
+        Getting Started
+        ==================================================
+        -->
+
+        <section
+          class="card"
+          id="getting-started"
+        >
+
+          <h2>Getting Started</h2>
+
+          <p class="muted">
+            Understand the platform, participant
+            responsibilities, and integration requirements
+            before connecting a financial capability.
+          </p>
+
+          <div class="grid">
+
+            <a
+              class="mini capability-card"
+              href="/developers/getting-started/operating-model.html"
+            >
+
+              <h3>Operating Model</h3>
+
+              <p>
+                Understand how UniBridge coordinates
+                transactions, the responsibilities of each
+                participant, and the transaction lifecycle.
+              </p>
+
+              <span class="card-link">
+                Read guide →
+              </span>
+
+            </a>
+
+            <div class="mini">
+
+              <h3>Environments</h3>
+
+              <p>
+                Understand integration environments,
+                testing requirements, and production
+                access.
+              </p>
+
+              <span class="pill planned">
+                Documentation forthcoming
+              </span>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!--
+        ==================================================
+        Financial Capabilities
+        ==================================================
+        -->
+
+        <section
+          class="card"
+          id="capabilities"
+        >
+
+          <h2>Capabilities</h2>
+
+          <p class="muted">
+            Choose the financial capabilities that match
+            your product and transaction requirements.
+          </p>
+
+
+          <h3>Fiat Collection</h3>
+
+          <div class="grid grid-3">
+
+            <a
+              class="mini capability-card"
+              href="/developers/pis/"
+            >
+
+              <h3>Payment Initiation</h3>
+
+              <p>
+                Initiate bank payments through supported
+                banking connections and collection models.
+              </p>
+
+              <span class="card-link">
+                Read guide →
+              </span>
+
+            </a>
+
+            <div class="mini">
+
+              <h3>Fiat On-ramp</h3>
+
+              <p>
+                Enable supported fiat payment methods
+                for digital asset funding.
+              </p>
+
+              <span class="pill planned">
+                Documentation forthcoming
+              </span>
+
+            </div>
+
+            <div class="mini">
+
+              <h3>Receive</h3>
+
+              <p>
+                Integrate payment collection experiences
+                for recipients and businesses.
+              </p>
+
+              <span class="pill planned">
+                Documentation forthcoming
+              </span>
+
+            </div>
+
+          </div>
+
 
           <h3>Global Payouts</h3>
 
-          <p>
-            Connect stablecoin-funded payment flows
-            with supported local payout infrastructure.
-          </p>
+          <div class="mini">
 
-          <p>
-            Integrate local delivery capabilities
-            into your own product without building
-            a separate integration for every
-            underlying payout provider.
-          </p>
-
-          <p>
-            Explore destination requirements,
-            funding instructions, transaction
-            tracking, and local payout arrangements.
-          </p>
-
-          <p>
-            <span class="pill future">
-              Documentation forthcoming
-            </span>
-          </p>
-
-        </article>
-
-        <div class="note">
-
-          <strong>Capability availability:</strong>
-
-          Integration availability depends on
-          supported markets, payment methods,
-          infrastructure capabilities, compliance
-          requirements, and partner configuration.
-
-          Documentation availability does not
-          imply unrestricted production access.
-
-        </div>
-
-      </section>
-
-
-      <!-- ==========================================
-           Integration Models
-      =========================================== -->
-
-      <section
-        class="product-section"
-        id="integrations"
-      >
-
-        <div class="section-heading">
-
-          <div class="eyebrow">
-            Integration models
-          </div>
-
-          <h2>
-            Integrate your way.
-          </h2>
-
-          <p class="lead">
-            Choose the integration approach that
-            fits your product, customer experience,
-            and technical requirements.
-          </p>
-
-        </div>
-
-        <div class="grid-3">
-
-
-          <!-- Hosted -->
-
-          <article class="card">
-
-            <h3>Hosted</h3>
+            <h3>Stablecoin-funded Payouts</h3>
 
             <p>
-              Direct customers to a supported
-              hosted payment experience while
-              UniBridge coordinates the
-              underlying payment flow.
+              Fund supported local payouts using
+              supported stablecoins and destination
+              payment methods.
             </p>
 
-            <p class="muted">
-              For integrations that prioritize
-              a simpler implementation.
-            </p>
-
-          </article>
-
-
-          <!-- Embedded -->
-
-          <article class="card">
-
-            <h3>Embedded</h3>
-
-            <p>
-              Incorporate supported payment
-              experiences into your existing
-              product interface.
-            </p>
-
-            <p class="muted">
-              For integrations that prioritize
-              continuity of the customer experience.
-            </p>
-
-          </article>
-
-
-          <!-- Direct API -->
-
-          <article class="card">
-
-            <h3>Direct API</h3>
-
-            <p>
-              Connect your backend to supported
-              UniBridge API capabilities and
-              manage the customer-facing experience
-              within your own application.
-            </p>
-
-            <p class="muted">
-              For integrations that require
-              greater control over product behavior.
-            </p>
-
-          </article>
-
-        </div>
-
-        <p class="muted">
-          Supported integration models vary by
-          capability and partner configuration.
-          Not every capability is available
-          through every integration model.
-        </p>
-
-      </section>
-
-
-      <!-- ==========================================
-           Shared Infrastructure
-      =========================================== -->
-
-      <section
-        class="product-section"
-        id="infrastructure"
-      >
-
-        <div class="section-heading">
-
-          <div class="eyebrow">
-            Shared infrastructure
-          </div>
-
-          <h2>
-            Build your product.
-            Connect to our infrastructure.
-          </h2>
-
-          <p class="lead">
-            UniBridge is designed to provide
-            a consistent integration boundary
-            across supported financial capabilities.
-          </p>
-
-        </div>
-
-        <div class="grid">
-
-
-          <article class="card">
-
-            <h3>Your customers</h3>
-
-            <p>
-              Integrate financial capabilities
-              into your existing customer
-              relationships and product experience.
-            </p>
-
-          </article>
-
-
-          <article class="card">
-
-            <h3>Your brand</h3>
-
-            <p>
-              Explore partner-branded experiences
-              where supported, subject to applicable
-              operational and disclosure requirements.
-            </p>
-
-          </article>
-
-
-          <article class="card">
-
-            <h3>Shared integration boundary</h3>
-
-            <p>
-              Work with UniBridge-facing integration
-              contracts rather than maintaining
-              separate integrations with each
-              underlying infrastructure provider.
-            </p>
-
-          </article>
-
-
-          <article class="card">
-
-            <h3>Independent capabilities</h3>
-
-            <p>
-              Integrate the capabilities your
-              product requires without adopting
-              unrelated financial workflows.
-            </p>
-
-          </article>
-
-        </div>
-
-      </section>
-
-
-      <!-- ==========================================
-           Developer Resources
-      =========================================== -->
-
-      <section
-        class="product-section"
-        id="documentation"
-      >
-
-        <div class="section-heading">
-
-          <div class="eyebrow">
-            Developer resources
-          </div>
-
-          <h2>
-            From exploration to integration.
-          </h2>
-
-          <p class="lead">
-            Start with the available documentation
-            and explore additional resources as
-            they are published.
-          </p>
-
-        </div>
-
-        <div class="grid">
-
-
-          <!-- Available Documentation -->
-
-          <article class="card">
-
-            <h3>Product Documentation</h3>
-
-            <p>
-              Explore financial capabilities,
-              integration flows, requirements,
-              and available API examples.
-            </p>
-
-            <a
-              class="card-link"
-              href="/developers/pis/"
-            >
-              View available documentation &rarr;
-            </a>
-
-          </article>
-
-
-          <!-- API Reference -->
-
-          <article class="card">
-
-            <h3>API Reference</h3>
-
-            <p>
-              Explore the public Bank Discovery API,
-              including request parameters,
-              example responses, and available
-              institution information.
-            </p>
-
-            <a
-              class="card-link"
-              href="/developers/pis/#bank-discovery"
-            >
-              Explore Bank Discovery API &rarr;
-            </a>
-
-          </article>
-
-
-          <!-- Integration Guides -->
-
-          <article class="card">
-
-            <h3>Integration Guides</h3>
-
-            <p>
-              Capability-specific integration
-              instructions, authentication,
-              customer identity, and supported
-              integration models.
-            </p>
-
-            <span class="pill future">
+            <span class="pill planned">
               Documentation forthcoming
             </span>
 
-          </article>
-
-
-          <!-- Testing & Go-live -->
-
-          <article class="card">
-
-            <h3>Testing &amp; Go-live</h3>
-
-            <p>
-              Integration validation, test scenarios,
-              pilot requirements, and production
-              access procedures.
-            </p>
-
-            <span class="pill future">
-              Documentation forthcoming
-            </span>
-
-          </article>
-
-        </div>
-
-      </section>
-
-
-      <!-- ==========================================
-           Getting Started
-      =========================================== -->
-
-      <section
-        class="product-section"
-        id="getting-started"
-      >
-
-        <article class="card">
-
-          <div class="eyebrow">
-            Getting started
           </div>
 
-          <h2>
-            Start building with UniBridge.
-          </h2>
+          <div class="note">
 
-          <p>
-            Explore the available documentation,
-            identify the capabilities that fit
-            your product, and review the relevant
-            integration requirements.
+            Capability availability depends on supported
+            markets, integration configuration, and
+            applicable requirements.
+
+          </div>
+
+        </section>
+
+
+        <!--
+        ==================================================
+        Integration Models
+        ==================================================
+        -->
+
+        <section
+          class="card"
+          id="integration-models"
+        >
+
+          <h2>Integration Models</h2>
+
+          <p class="muted">
+            Choose an integration approach based on your
+            product experience, technical requirements,
+            and the capabilities you intend to use.
           </p>
 
-          <p>
-            Public Bank Discovery is available
-            without authentication. Additional
-            financial capabilities require
-            partner-specific access and configuration.
+          <div class="grid grid-3">
+
+            <div class="mini">
+
+              <h3>Hosted</h3>
+
+              <p>
+                Use a hosted transaction experience
+                without building the entire payment
+                interface yourself.
+              </p>
+
+            </div>
+
+            <div class="mini">
+
+              <h3>Embedded</h3>
+
+              <p>
+                Integrate supported transaction
+                experiences within your existing
+                application.
+              </p>
+
+            </div>
+
+            <div class="mini">
+
+              <h3>Direct API</h3>
+
+              <p>
+                Build your own transaction experience
+                using supported UniBridge API interfaces.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="note info">
+
+            Supported integration models vary by
+            capability. Detailed implementation guides
+            will be published as the corresponding
+            integration interfaces are documented.
+
+          </div>
+
+        </section>
+
+
+        <!--
+        ==================================================
+        Testing & Go-live
+        ==================================================
+        -->
+
+        <section
+          class="card"
+          id="testing"
+        >
+
+          <h2>Testing &amp; Go-live</h2>
+
+          <p class="muted">
+            Prepare your integration for controlled
+            testing and production operation.
           </p>
 
-          <a
-            class="button button-primary"
-            href="/developers/pis/"
-          >
-            Explore Documentation
-          </a>
+          <div class="grid">
 
-          <a
-            class="button button-secondary"
-            href="/"
-          >
-            Visit UniBridge
-          </a>
+            <div class="mini">
 
-        </article>
+              <h3>Integration Testing</h3>
 
-      </section>
+              <p>
+                Validate transaction flows, status
+                handling, and expected outcomes.
+              </p>
 
-    </div>
+            </div>
 
-  </main>
+            <div class="mini">
+
+              <h3>Production Readiness</h3>
+
+              <p>
+                Review operational, technical, and
+                applicable compliance requirements
+                before production use.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="note info">
+
+            Detailed testing and go-live documentation
+            is forthcoming.
+
+          </div>
+
+        </section>
 
 
-  <!-- ==============================================
-       Shared Footer
-  =============================================== -->
+        <!--
+        ==================================================
+        Previous / Next
+        ==================================================
+        -->
+
+        <nav
+          class="pager"
+          aria-label="Documentation pagination"
+          data-developers-pager
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!--
+  ==================================================
+  Shared Footer
+  ==================================================
+  -->
 
   <footer class="developers-footer">
 
     <div class="wrap footer-inner">
 
       <span>
-        &copy; <span data-current-year></span>
+
+        © <span data-current-year></span>
         UniBridge · Developer documentation
+
       </span>
 
-      <nav
-        class="footer-links"
-        aria-label="Footer navigation"
-      >
+      <div class="footer-links">
 
         <a href="/developers/">
           Developers
-        </a>
-
-        <a href="/developers/pis/">
-          Documentation
         </a>
 
         <a href="/">
           UniBridge
         </a>
 
-      </nav>
+      </div>
 
     </div>
 
   </footer>
 
 </body>
+
 </html>
