@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Authenticate UniBridge Partner Execution API requests using environment-scoped API credentials."
+  >
+
+  <title>Authentication | UniBridge API Reference</title>
+
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+
+  <!-- Shared Developer Header -->
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+
+        <a href="/developers/">
+          Overview
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a
+          href="/developers/api-reference/authentication.html"
+          class="active"
+          aria-current="location"
+        >
+          API Reference
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-controls="developers-sidebar"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- Documentation Shell -->
+
+  <div class="docs-shell">
+
+    <aside
+      class="docs-sidebar"
+      id="developers-sidebar"
+      aria-label="API Reference navigation"
+    >
+
+      <div class="docs-topbar">
+
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-close
+          aria-label="Close developer navigation"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <strong>Navigation</strong>
+
+      </div>
+
+
+      <div class="docs-brand">
+
+        <div class="docs-brand-text">
+
+          <span class="docs-brand-title">
+            UniBridge API Reference
+          </span>
+
+          <span class="docs-brand-subtitle">
+            Technical documentation
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Mobile Primary Navigation -->
+
+      <nav
+        aria-label="Developer platform navigation"
+        data-developers-mobile-navigation
+      ></nav>
+
+
+      <a
+        class="docs-back-home"
+        href="/developers/"
+      >
+        &larr; Developers Home
+      </a>
+
+
+      <!-- Shared Navigation Registry -->
+
+      <nav
+        data-developers-navigation
+        aria-label="API Reference documentation"
+      >
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            API Reference
+          </div>
+
+          <a
+            class="nav-link active"
+            href="/developers/api-reference/authentication.html"
+            aria-current="page"
+          >
+            Authentication
+          </a>
+
+        </div>
+
+      </nav>
+
+
+      <!-- Page Navigation -->
+
+      <nav aria-label="On this page">
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a class="nav-link" href="#overview">
+            Overview
+          </a>
+
+          <a class="nav-link" href="#authentication">
+            Authenticate Requests
+          </a>
+
+          <a class="nav-link" href="#scope">
+            Credential Scope
+          </a>
+
+          <a class="nav-link" href="#errors">
+            Authentication Errors
+          </a>
+
+          <a class="nav-link" href="#security">
+            Credential Security
+          </a>
+
+        </div>
+
+      </nav>
+
+    </aside>
+
+
+    <!-- Mobile Navigation Overlay -->
+
+    <div
+      class="docs-overlay"
+      aria-hidden="true"
+    ></div>
+
+
+    <!-- Main Content -->
+
+    <main
+      class="docs-main"
+      id="main-content"
+      tabindex="-1"
+    >
+
+
+      <!-- Hero -->
+
+      <section class="hero">
+
+        <div class="wrap">
+
+          <div class="eyebrow">
+            API Reference
+          </div>
+
+          <h1>Authentication</h1>
+
+          <p>
+            Authenticate your integration using
+            API credentials issued for your
+            application and environment.
+          </p>
+
+          <span class="tag">
+            Bearer API Key
+          </span>
+
+        </div>
+
+      </section>
+
+
+      <div class="docs-content">
+
+
+        <!-- Breadcrumbs -->
+
+        <nav
+          class="breadcrumbs"
+          data-developers-breadcrumbs
+          aria-label="Breadcrumb"
+        >
+
+          <span>API Reference</span>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">
+            Authentication
+          </span>
+
+        </nav>
+
+
+        <!-- 01 — Overview -->
+
+        <section
+          class="card"
+          id="overview"
+        >
+
+          <h2>Overview</h2>
+
+          <p>
+            The UniBridge Partner Execution API
+            authenticates requests using API keys
+            associated with an organization,
+            application, and environment.
+          </p>
+
+          <p>
+            Eligible partners can issue pilot API keys
+            directly from the Partner Portal.
+          </p>
+
+          <p>
+            Include your API key in the Authorization
+            header of each authenticated Partner
+            Execution API request.
+          </p>
+
+          <div class="note">
+
+            This authentication method applies to
+            the Partner Execution API.
+
+            Other UniBridge interfaces may have
+            different authentication requirements
+            or provide public access.
+
+          </div>
+
+          <div class="hero-actions">
+
+            <a
+              class="button button-primary"
+              href="/partner-portal/"
+            >
+              Manage API Keys
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="/developers/getting-started/quickstart.html"
+            >
+              Quickstart
+            </a>
+
+          </div>
+
+        </section>
+
+
+        <!-- 02 — Authenticate Requests -->
+
+        <section
+          class="card"
+          id="authentication"
+        >
+
+          <h2>Authenticate Requests</h2>
+
+          <p>
+            Send your issued API key as a Bearer
+            credential in the Authorization header.
+          </p>
+
+          <pre><code class="language-http">Authorization: Bearer YOUR_API_KEY</code></pre>
+
+          <h3>Request Headers</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Header</th>
+                  <th scope="col">Value</th>
+                  <th scope="col">Requirement</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    <code>Authorization</code>
+                  </td>
+
+                  <td>
+                    <code>Bearer YOUR_API_KEY</code>
+                  </td>
+
+                  <td>Required</td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>Content-Type</code>
+                  </td>
+
+                  <td>
+                    <code>application/json</code>
+                  </td>
+
+                  <td>
+                    Required for JSON request bodies
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Request Example</h3>
+
+          <p>
+            The following example authenticates
+            a session resolution request using
+            an issued pilot API key.
+          </p>
+
+          <div class="endpoint">
+
+            <span class="method post">POST</span>
+
+            <code>/v2/integrations/execution/session/resolve</code>
+
+          </div>
+
+          <pre><code class="language-curl">curl -X POST \
+  https://unibridge-v2-1066944028362.us-central1.run.app/v2/integrations/execution/session/resolve \
+  -H "Authorization: Bearer YOUR_PILOT_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "session_id": "SESSION_ID"
+  }'</code></pre>
+
+          <p>
+            Replace <code>YOUR_PILOT_API_KEY</code>
+            with your issued credential and
+            <code>SESSION_ID</code> with an existing
+            session accessible to your integration.
+          </p>
+
+          <p>
+            Use the API base URL assigned to
+            your integration if it differs
+            from this example.
+          </p>
+
+          <div class="note">
+
+            Partner Execution API requests
+            authenticated with Bearer credentials
+            do not require an additional
+            HMAC request signature.
+
+          </div>
+
+        </section>
+
+
+        <!-- 03 — Credential Scope -->
+
+        <section
+          class="card"
+          id="scope"
+        >
+
+          <h2>Credential Scope</h2>
+
+          <p>
+            An API key identifies the integration
+            context associated with the credential.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Scope</th>
+                  <th scope="col">Description</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Organization</td>
+
+                  <td>
+                    The organization associated
+                    with the credential.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Application</td>
+
+                  <td>
+                    The application for which
+                    the credential was issued.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Environment</td>
+
+                  <td>
+                    The environment associated
+                    with the credential.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Credential Status</td>
+
+                  <td>
+                    The credential must be active
+                    to authenticate requests.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Authentication and Authorization</h3>
+
+          <p>
+            A valid API key authenticates your
+            integration but does not grant
+            unrestricted access to financial operations.
+          </p>
+
+          <p>
+            Requests remain subject to applicable
+            environment permissions, corridor approvals,
+            operational limits, and capability-specific
+            requirements.
+          </p>
+
+          <div class="note">
+
+            A pilot API key does not authorize
+            production operations.
+
+            Use credentials issued for the
+            environment assigned to your integration.
+
+          </div>
+
+          <a
+            class="card-link"
+            href="/developers/getting-started/environments.html"
+          >
+            Learn about environments &rarr;
+          </a>
+
+        </section>
+
+
+        <!-- 04 — Authentication Errors -->
+
+        <section
+          class="card"
+          id="errors"
+        >
+
+          <h2>Authentication Errors</h2>
+
+          <p>
+            Authentication or access validation
+            may fail when a credential is missing,
+            invalid, inactive, or associated with
+            an integration that is not authorized
+            to perform the requested operation.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Error Code</th>
+                  <th scope="col">Description</th>
+                  <th scope="col">Recommended Action</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    <code>invalid_api_key</code>
+                  </td>
+
+                  <td>
+                    The API key is missing
+                    or invalid.
+                  </td>
+
+                  <td>
+                    Verify the Authorization header
+                    and the issued credential.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>credential_not_active</code>
+                  </td>
+
+                  <td>
+                    The credential is not active.
+                  </td>
+
+                  <td>
+                    Review the credential status
+                    in the Partner Portal.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>environment_not_enabled</code>
+                  </td>
+
+                  <td>
+                    The associated environment
+                    is not enabled.
+                  </td>
+
+                  <td>
+                    Review your environment
+                    configuration and access.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>pilot_not_enabled</code>
+                  </td>
+
+                  <td>
+                    Pilot access is not enabled.
+                  </td>
+
+                  <td>
+                    Review your pilot eligibility
+                    and application status.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>forbidden</code>
+                  </td>
+
+                  <td>
+                    The requested operation
+                    is not authorized.
+                  </td>
+
+                  <td>
+                    Verify your integration scope
+                    and applicable permissions.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="note">
+
+            Correct the underlying authentication
+            or access issue before retrying
+            the request.
+
+            Issuing a new API key does not
+            bypass environment or corridor
+            restrictions.
+
+          </div>
+
+        </section>
+
+
+        <!-- 05 — Credential Security -->
+
+        <section
+          class="card"
+          id="security"
+        >
+
+          <h2>Credential Security</h2>
+
+          <p>
+            API keys are confidential credentials
+            intended for server-side integrations.
+          </p>
+
+          <ul>
+
+            <li>
+              Store API keys securely on your server.
+            </li>
+
+            <li>
+              Use HTTPS for authenticated requests.
+            </li>
+
+            <li>
+              Never expose API keys in browser code
+              or distributed mobile applications.
+            </li>
+
+            <li>
+              Do not commit API keys to source
+              code repositories.
+            </li>
+
+            <li>
+              Exclude API keys from application logs,
+              analytics, and error reports.
+            </li>
+
+            <li>
+              Use credentials only within their
+              assigned integration environment.
+            </li>
+
+          </ul>
+
+          <div class="note warning">
+
+            <strong>Important:</strong>
+
+            The credential secret is provided
+            when the API key is issued and
+            is not displayed again.
+
+            Store it securely before leaving
+            the credential creation flow.
+
+          </div>
+
+          <h3>Compromised Credentials</h3>
+
+          <p>
+            If you suspect that an API key has
+            been exposed, stop using the affected
+            credential and arrange for its revocation
+            and replacement.
+          </p>
+
+          <p>
+            Review your credentials and integration
+            access through the Partner Portal.
+          </p>
+
+          <a
+            class="button button-primary"
+            href="/partner-portal/"
+          >
+            Manage API Credentials
+          </a>
+
+        </section>
+
+
+        <!-- Shared Page Navigation -->
+
+        <nav
+          class="pager"
+          data-developers-pager"
+          aria-label="Previous and next documentation pages"
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!-- Shared Footer -->
+
+  <footer class="developers-footer">
+
+    <div class="wrap footer-inner">
+
+      <span>
+        &copy; <span data-current-year></span>
+        UniBridge · Developer documentation
+      </span>
+
+      <nav
+        class="footer-links"
+        aria-label="Footer navigation"
+      >
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
