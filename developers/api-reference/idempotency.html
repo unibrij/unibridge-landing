@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Understand UniBridge idempotency, duplicate prevention, safe retries, and transaction recovery."
+  >
+
+  <title>Idempotency | UniBridge API Reference</title>
+
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+
+  <!-- Shared Developer Header -->
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+
+        <a href="/developers/">
+          Overview
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a
+          href="/developers/api-reference/"
+          class="active"
+          aria-current="location"
+        >
+          API Reference
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-controls="developers-sidebar"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- Documentation Shell -->
+
+  <div class="docs-shell">
+
+    <aside
+      class="docs-sidebar"
+      id="developers-sidebar"
+      aria-label="API Reference navigation"
+    >
+
+      <div class="docs-topbar">
+
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-close
+          aria-label="Close developer navigation"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <strong>Navigation</strong>
+
+      </div>
+
+
+      <div class="docs-brand">
+
+        <div class="docs-brand-text">
+
+          <span class="docs-brand-title">
+            UniBridge API Reference
+          </span>
+
+          <span class="docs-brand-subtitle">
+            Technical documentation
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Mobile Primary Navigation -->
+
+      <nav
+        aria-label="Developer platform navigation"
+        data-developers-mobile-navigation
+      ></nav>
+
+
+      <a
+        class="docs-back-home"
+        href="/developers/"
+      >
+        &larr; Developers Home
+      </a>
+
+
+      <!-- Shared Navigation Registry -->
+
+      <nav
+        data-developers-navigation
+        aria-label="API Reference documentation"
+      >
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            API Reference
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/"
+          >
+            API Overview
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/authentication.html"
+          >
+            Authentication
+          </a>
+
+          <a
+            class="nav-link active"
+            href="/developers/api-reference/idempotency.html"
+            aria-current="page"
+          >
+            Idempotency
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/errors.html"
+          >
+            Errors
+          </a>
+
+        </div>
+
+      </nav>
+
+
+      <!-- Page Navigation -->
+
+      <nav aria-label="On this page">
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a class="nav-link" href="#overview">
+            Overview
+          </a>
+
+          <a class="nav-link" href="#request-behavior">
+            Request Behavior
+          </a>
+
+          <a class="nav-link" href="#identifiers">
+            Resource Identifiers
+          </a>
+
+          <a class="nav-link" href="#duplicate-prevention">
+            Duplicate Prevention
+          </a>
+
+          <a class="nav-link" href="#safe-retries">
+            Safe Retries
+          </a>
+
+          <a class="nav-link" href="#recovery">
+            Transaction Recovery
+          </a>
+
+        </div>
+
+      </nav>
+
+    </aside>
+
+
+    <!-- Mobile Navigation Overlay -->
+
+    <div
+      class="docs-overlay"
+      aria-hidden="true"
+    ></div>
+
+
+    <!-- Main Content -->
+
+    <main
+      class="docs-main"
+      id="main-content"
+      tabindex="-1"
+    >
+
+
+      <!-- Hero -->
+
+      <section class="hero">
+
+        <div class="wrap">
+
+          <div class="eyebrow">
+            API Reference
+          </div>
+
+          <h1>Idempotency</h1>
+
+          <p>
+            Prevent duplicate financial operations,
+            preserve transaction identity,
+            and recover safely from interrupted requests.
+          </p>
+
+          <span class="tag">
+            Transaction integrity
+          </span>
+
+        </div>
+
+      </section>
+
+
+      <div class="docs-content">
+
+
+        <!-- Breadcrumbs -->
+
+        <nav
+          class="breadcrumbs"
+          data-developers-breadcrumbs
+          aria-label="Breadcrumb"
+        >
+
+          <a href="/developers/api-reference/">
+            API Reference
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">
+            Idempotency
+          </span>
+
+        </nav>
+
+
+        <!-- 01 — Overview -->
+
+        <section
+          class="card"
+          id="overview"
+        >
+
+          <h2>Overview</h2>
+
+          <p>
+            Idempotency describes the property
+            of an operation whose intended effect
+            remains the same when an equivalent
+            request is repeated.
+          </p>
+
+          <p>
+            In financial integrations, duplicate
+            prevention is particularly important
+            when requests create transactions,
+            initiate funding, or trigger execution.
+          </p>
+
+          <p>
+            UniBridge integrations should preserve
+            the identity of existing financial
+            operations throughout their lifecycle
+            and use the applicable recovery
+            procedures when an outcome is uncertain.
+          </p>
+
+          <div class="note warning">
+
+            Do not assume that repeating
+            an API request is safe solely
+            because the request contains
+            the same parameters.
+
+            Retry behavior depends on
+            the specific operation.
+
+          </div>
+
+        </section>
+
+
+        <!-- 02 — Request Behavior -->
+
+        <section
+          class="card"
+          id="request-behavior"
+        >
+
+          <h2>Request Behavior</h2>
+
+          <p>
+            API operations have different
+            effects on financial resources.
+            Integrations should distinguish
+            read-only requests from requests
+            that create or modify resources.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Operation</th>
+                  <th scope="col">Behavior</th>
+                  <th scope="col">Retry Guidance</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    Status retrieval
+                  </td>
+
+                  <td>
+                    Reads the recorded state
+                    of an existing transaction.
+                  </td>
+
+                  <td>
+                    Repeat using controlled
+                    polling intervals.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    Session registration
+                  </td>
+
+                  <td>
+                    Establishes a session
+                    for a financial operation.
+                  </td>
+
+                  <td>
+                    Preserve the returned
+                    session identifier.
+                    Do not assume that repeated
+                    registration reuses a session.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    Settlement creation
+                  </td>
+
+                  <td>
+                    Requests creation of
+                    a settlement resource.
+                  </td>
+
+                  <td>
+                    Verify the existing
+                    operation before repeating
+                    the creation request.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    Funding creation
+                  </td>
+
+                  <td>
+                    Establishes or retrieves
+                    funding information
+                    for an operation.
+                  </td>
+
+                  <td>
+                    Follow the documented
+                    funding recovery procedure.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    Settlement confirmation
+                  </td>
+
+                  <td>
+                    Requests progression of
+                    an existing settlement.
+                  </td>
+
+                  <td>
+                    Verify the settlement
+                    state before repeating
+                    the request.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Idempotency Headers</h3>
+
+          <p>
+            A universal client-supplied
+            idempotency header is not part
+            of the current documented
+            Partner Execution API contract.
+          </p>
+
+          <p>
+            Only rely on idempotency keys
+            or request replay guarantees
+            when explicitly documented
+            for the relevant endpoint.
+          </p>
+
+          <div class="note">
+
+            The presence of internal duplicate
+            prevention mechanisms does not
+            establish a general guarantee
+            that every API request can
+            be safely repeated.
+
+          </div>
+
+        </section>
+
+
+        <!-- 03 — Resource Identifiers -->
+
+        <section
+          class="card"
+          id="identifiers"
+        >
+
+          <h2>Resource Identifiers</h2>
+
+          <p>
+            Preserve the identifiers returned
+            by UniBridge and associate them
+            with the corresponding operation
+            in your application.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Identifier</th>
+                  <th scope="col">Purpose</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    <code>session_id</code>
+                  </td>
+
+                  <td>
+                    Identifies the session
+                    associated with an operation.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>route_id</code>
+                  </td>
+
+                  <td>
+                    Identifies a selected
+                    transaction route where
+                    applicable.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>settlement_id</code>
+                  </td>
+
+                  <td>
+                    Identifies an existing
+                    settlement resource.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p>
+            The identifiers required for
+            subsequent requests depend on
+            the capability and operation.
+          </p>
+
+          <h3>Application References</h3>
+
+          <p>
+            Maintain a stable internal reference
+            for each financial operation
+            initiated by your application.
+          </p>
+
+          <p>
+            Associate this reference with
+            the UniBridge resource identifiers
+            as they become available.
+          </p>
+
+          <div class="note">
+
+            An application reference or
+            resource identifier is not
+            automatically an idempotency key.
+
+            Do not assume that submitting
+            the same reference prevents
+            duplicate resource creation.
+
+          </div>
+
+        </section>
+
+
+        <!-- 04 — Duplicate Prevention -->
+
+        <section
+          class="card"
+          id="duplicate-prevention"
+        >
+
+          <h2>Duplicate Prevention</h2>
+
+          <p>
+            Integrations should implement
+            application-level safeguards
+            against unintended duplicate
+            financial requests.
+          </p>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Stable Operation Identity</h3>
+
+              <p>
+                Maintain a consistent internal
+                reference for each intended
+                financial operation.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Concurrent Request Control</h3>
+
+              <p>
+                Prevent multiple workers
+                or user actions from
+                independently initiating
+                the same financial operation.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Persistent Identifiers</h3>
+
+              <p>
+                Store returned resource
+                identifiers so that an
+                existing transaction can
+                be recovered after an
+                interruption.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Status Verification</h3>
+
+              <p>
+                Retrieve the existing
+                transaction state before
+                repeating an operation
+                with an uncertain outcome.
+              </p>
+
+            </article>
+
+          </div>
+
+          <h3>Recommended Application Flow</h3>
+
+          <ol>
+
+            <li>
+              Create a persistent internal
+              operation record before
+              submitting a financial request.
+            </li>
+
+            <li>
+              Prevent concurrent submissions
+              for the same intended operation.
+            </li>
+
+            <li>
+              Submit the applicable API request.
+            </li>
+
+            <li>
+              Persist the returned resource
+              identifiers and response.
+            </li>
+
+            <li>
+              Continue using the existing
+              resource identifiers throughout
+              the transaction lifecycle.
+            </li>
+
+            <li>
+              If the outcome is uncertain,
+              enter a recovery state rather
+              than automatically creating
+              a replacement transaction.
+            </li>
+
+          </ol>
+
+          <div class="note">
+
+            Application-level duplicate
+            prevention complements
+            UniBridge transaction controls.
+
+            It does not replace the
+            recovery requirements of
+            individual API operations.
+
+          </div>
+
+        </section>
+
+
+        <!-- 05 — Safe Retries -->
+
+        <section
+          class="card"
+          id="safe-retries"
+        >
+
+          <h2>Safe Retries</h2>
+
+          <p>
+            A retry decision should consider
+            whether the original request
+            may already have changed
+            the state of a financial resource.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Condition</th>
+                  <th scope="col">Recommended Action</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    Validation error
+                  </td>
+
+                  <td>
+                    Correct the invalid input
+                    and follow the applicable
+                    operation requirements.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    Authentication or access error
+                  </td>
+
+                  <td>
+                    Resolve credentials
+                    or permission issues
+                    before retrying.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    Rate limit exceeded
+                  </td>
+
+                  <td>
+                    Respect the returned
+                    retry interval and
+                    reduce request frequency.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    Read-only request interrupted
+                  </td>
+
+                  <td>
+                    Retry using controlled
+                    intervals and backoff.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    Financial request timed out
+                  </td>
+
+                  <td>
+                    Treat the outcome as uncertain.
+                    Verify the existing operation
+                    before resubmitting.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    Server or connection error
+                  </td>
+
+                  <td>
+                    Determine whether the
+                    operation may have completed
+                    before attempting recovery.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="note warning">
+
+            A timeout or HTTP 5xx response
+            does not prove that a financial
+            operation was rejected or
+            never executed.
+
+            Do not automatically repeat
+            a state-changing financial request.
+
+          </div>
+
+          <a
+            class="card-link"
+            href="/developers/api-reference/errors.html"
+          >
+            Error handling and rate limits &rarr;
+          </a>
+
+        </section>
+
+
+        <!-- 06 — Transaction Recovery -->
+
+        <section
+          class="card"
+          id="recovery"
+        >
+
+          <h2>Transaction Recovery</h2>
+
+          <p>
+            When an operation is interrupted,
+            recover the existing transaction
+            whenever possible rather than
+            initiating a new one.
+          </p>
+
+          <h3>When Resource Identifiers Are Available</h3>
+
+          <ol>
+
+            <li>
+              Retrieve the existing operation
+              using the applicable Status Endpoint
+              or documented recovery interface.
+            </li>
+
+            <li>
+              Evaluate the returned state
+              and any required next action.
+            </li>
+
+            <li>
+              Continue the existing operation
+              only as permitted by its
+              documented lifecycle.
+            </li>
+
+            <li>
+              Avoid creating a replacement
+              while the original outcome
+              remains uncertain.
+            </li>
+
+          </ol>
+
+          <h3>When Resource Identifiers Are Unavailable</h3>
+
+          <p>
+            If a creation request was interrupted
+            before its response was received,
+            the corresponding resource identifier
+            may not be available to your application.
+          </p>
+
+          <p>
+            Preserve your internal operation
+            reference, request timestamp,
+            and relevant non-sensitive
+            diagnostic information.
+          </p>
+
+          <p>
+            Use an applicable documented
+            recovery mechanism or contact
+            integration support before
+            repeating the financial operation.
+          </p>
+
+          <div class="note warning">
+
+            The absence of a resource identifier
+            in your application does not establish
+            that the resource was never created.
+
+          </div>
+
+          <h3>Transaction Completion</h3>
+
+          <p>
+            Determine completion using the
+            documented transaction state
+            for the relevant capability.
+          </p>
+
+          <p>
+            Do not interpret a successful
+            API response alone as confirmation
+            that the underlying financial
+            transaction has completed.
+          </p>
+
+          <div class="hero-actions">
+
+            <a
+              class="button button-primary"
+              href="/partner-portal/"
+            >
+              Open Partner Portal
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="/developers/api-reference/errors.html"
+            >
+              Error Handling
+            </a>
+
+          </div>
+
+        </section>
+
+
+        <!-- Shared Page Navigation -->
+
+        <nav
+          class="pager"
+          data-developers-pager"
+          aria-label="Previous and next documentation pages"
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!-- Shared Footer -->
+
+  <footer class="developers-footer">
+
+    <div class="wrap footer-inner">
+
+      <span>
+        &copy; <span data-current-year></span>
+        UniBridge · Developer documentation
+      </span>
+
+      <nav
+        class="footer-links"
+        aria-label="Footer navigation"
+      >
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
