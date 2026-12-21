@@ -11,7 +11,7 @@
 
   <meta
     name="description"
-    content="Explore the UniBridge API Reference, authentication requirements, API conventions, and financial capability interfaces."
+    content="Explore the UniBridge API Reference, authentication requirements, API conventions, transaction monitoring, and financial capability interfaces."
   >
 
   <title>API Reference | UniBridge Developers</title>
@@ -198,6 +198,27 @@
             Authentication
           </a>
 
+          <a
+            class="nav-link"
+            href="/developers/api-reference/idempotency.html"
+          >
+            Idempotency
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/errors.html"
+          >
+            Errors
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/status.html"
+          >
+            Status &amp; Polling
+          </a>
+
         </div>
 
       </nav>
@@ -229,8 +250,8 @@
             API Resources
           </a>
 
-          <a class="nav-link" href="#events">
-            Events &amp; Webhooks
+          <a class="nav-link" href="#status">
+            Status &amp; Polling
           </a>
 
           <a class="nav-link" href="#next-steps">
@@ -437,7 +458,7 @@
 
               <p>
                 Credential format, request headers,
-                scope, and authentication errors.
+                scope, and authentication requirements.
               </p>
 
               <a
@@ -597,9 +618,12 @@
                 and appropriate recovery actions.
               </p>
 
-              <span class="pill">
-                Documentation forthcoming
-              </span>
+              <a
+                class="card-link"
+                href="/developers/api-reference/errors.html"
+              >
+                Error Reference &rarr;
+              </a>
 
             </article>
 
@@ -608,13 +632,16 @@
               <h3>Idempotency</h3>
 
               <p>
-                Duplicate request handling and
-                endpoint-specific retry requirements.
+                Duplicate prevention, transaction
+                identity, and safe retry behavior.
               </p>
 
-              <span class="pill">
-                Documentation forthcoming
-              </span>
+              <a
+                class="card-link"
+                href="/developers/api-reference/idempotency.html"
+              >
+                Idempotency Reference &rarr;
+              </a>
 
             </article>
 
@@ -736,51 +763,106 @@
         </section>
 
 
-        <!-- 05 — Events & Webhooks -->
+        <!-- 05 — Status & Polling -->
 
         <section
           class="card"
-          id="events"
+          id="status"
         >
 
-          <h2>Events &amp; Webhooks</h2>
+          <h2>Status &amp; Polling</h2>
 
           <p>
-            Event-based integrations should follow
-            the delivery, authentication, and
-            event-handling requirements documented
-            for their supported interfaces.
+            Monitor transaction progress by
+            retrieving the recorded transaction
+            state through the applicable
+            status interface.
+          </p>
+
+          <p>
+            The Partner Execution API supports
+            settlement status retrieval,
+            allowing applications to monitor
+            financial operations through
+            controlled polling.
           </p>
 
           <div class="grid">
 
             <article class="mini">
 
-              <h3>Webhooks</h3>
+              <h3>Status Retrieval</h3>
 
               <p>
-                Event delivery and integration
-                handling requirements.
+                Retrieve the recorded settlement
+                state using the applicable
+                transaction identifiers.
               </p>
 
-              <span class="pill">
-                Documentation forthcoming
-              </span>
+              <a
+                class="card-link"
+                href="/developers/api-reference/status.html#endpoint"
+              >
+                Status Endpoint &rarr;
+              </a>
 
             </article>
 
             <article class="mini">
 
-              <h3>Event Types</h3>
+              <h3>Transaction States</h3>
 
               <p>
-                Event definitions and
-                capability-specific payloads.
+                Interpret recorded states
+                and distinguish ongoing
+                operations from final outcomes.
               </p>
 
-              <span class="pill">
-                Documentation forthcoming
-              </span>
+              <a
+                class="card-link"
+                href="/developers/api-reference/status.html#statuses"
+              >
+                Transaction States &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Controlled Polling</h3>
+
+              <p>
+                Manage request frequency,
+                avoid overlapping requests,
+                and respect applicable
+                rate limits.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/status.html#polling"
+              >
+                Polling Guidelines &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Completion &amp; Recovery</h3>
+
+              <p>
+                Determine recorded financial
+                outcomes and handle interrupted
+                or uncertain operations safely.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/status.html#completion"
+              >
+                Completion &amp; Recovery &rarr;
+              </a>
 
             </article>
 
@@ -788,9 +870,43 @@
 
           <div class="note">
 
-            Use only event interfaces and
-            notification mechanisms supported
-            by your integration.
+            Transaction monitoring should follow
+            the status interface and lifecycle
+            documented for the selected capability.
+
+            Outbound webhook delivery is not
+            required for the documented
+            Partner Execution API polling flow.
+
+          </div>
+
+          <div class="note warning">
+
+            A successful API response
+            does not necessarily indicate
+            a completed financial operation.
+
+            Determine completion using
+            the applicable recorded
+            transaction state.
+
+          </div>
+
+          <div class="hero-actions">
+
+            <a
+              class="button button-primary"
+              href="/developers/api-reference/status.html"
+            >
+              Status &amp; Polling Reference
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="/developers/api-reference/errors.html"
+            >
+              Error Handling
+            </a>
 
           </div>
 
@@ -848,6 +964,44 @@
                 href="/partner-portal/"
               >
                 Open Partner Portal &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Security</h3>
+
+              <p>
+                Protect integration credentials,
+                customer information, and
+                financial operations.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/resources/security.html"
+              >
+                Security Guidelines &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Go-live Checklist</h3>
+
+              <p>
+                Validate your integration,
+                complete pilot testing, and
+                prepare for production access.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/testing/go-live.html"
+              >
+                Go-live Checklist &rarr;
               </a>
 
             </article>
