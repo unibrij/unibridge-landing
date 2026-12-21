@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Explore the UniBridge API Reference, authentication requirements, API conventions, and financial capability interfaces."
+  >
+
+  <title>API Reference | UniBridge Developers</title>
+
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+
+  <!-- Shared Developer Header -->
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+
+        <a href="/developers/">
+          Overview
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a
+          href="/developers/api-reference/"
+          class="active"
+          aria-current="location"
+        >
+          API Reference
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-controls="developers-sidebar"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- Documentation Shell -->
+
+  <div class="docs-shell">
+
+    <aside
+      class="docs-sidebar"
+      id="developers-sidebar"
+      aria-label="API Reference navigation"
+    >
+
+      <div class="docs-topbar">
+
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-close
+          aria-label="Close developer navigation"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <strong>Navigation</strong>
+
+      </div>
+
+
+      <div class="docs-brand">
+
+        <div class="docs-brand-text">
+
+          <span class="docs-brand-title">
+            UniBridge API Reference
+          </span>
+
+          <span class="docs-brand-subtitle">
+            Technical documentation
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Mobile Primary Navigation -->
+
+      <nav
+        aria-label="Developer platform navigation"
+        data-developers-mobile-navigation
+      ></nav>
+
+
+      <a
+        class="docs-back-home"
+        href="/developers/"
+      >
+        &larr; Developers Home
+      </a>
+
+
+      <!-- Shared Navigation Registry -->
+
+      <nav
+        data-developers-navigation
+        aria-label="API Reference documentation"
+      >
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            API Reference
+          </div>
+
+          <a
+            class="nav-link active"
+            href="/developers/api-reference/"
+            aria-current="page"
+          >
+            API Overview
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/authentication.html"
+          >
+            Authentication
+          </a>
+
+        </div>
+
+      </nav>
+
+
+      <!-- Page Navigation -->
+
+      <nav aria-label="On this page">
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a class="nav-link" href="#overview">
+            Overview
+          </a>
+
+          <a class="nav-link" href="#api-access">
+            API Access
+          </a>
+
+          <a class="nav-link" href="#conventions">
+            API Conventions
+          </a>
+
+          <a class="nav-link" href="#resources">
+            API Resources
+          </a>
+
+          <a class="nav-link" href="#events">
+            Events &amp; Webhooks
+          </a>
+
+          <a class="nav-link" href="#next-steps">
+            Next Steps
+          </a>
+
+        </div>
+
+      </nav>
+
+    </aside>
+
+
+    <!-- Mobile Navigation Overlay -->
+
+    <div
+      class="docs-overlay"
+      aria-hidden="true"
+    ></div>
+
+
+    <!-- Main Content -->
+
+    <main
+      class="docs-main"
+      id="main-content"
+      tabindex="-1"
+    >
+
+
+      <!-- Hero -->
+
+      <section class="hero">
+
+        <div class="wrap">
+
+          <div class="eyebrow">
+            Developer Platform
+          </div>
+
+          <h1>API Reference</h1>
+
+          <p>
+            Technical contracts for integrating
+            UniBridge financial capabilities
+            into your applications.
+          </p>
+
+          <div class="hero-actions">
+
+            <a
+              class="button button-primary"
+              href="/developers/api-reference/authentication.html"
+            >
+              Authentication
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="/developers/getting-started/quickstart.html"
+            >
+              Quickstart
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <div class="docs-content">
+
+
+        <!-- Breadcrumbs -->
+
+        <nav
+          class="breadcrumbs"
+          data-developers-breadcrumbs
+          aria-label="Breadcrumb"
+        >
+
+          <span aria-current="page">
+            API Reference
+          </span>
+
+        </nav>
+
+
+        <!-- 01 — Overview -->
+
+        <section
+          class="card"
+          id="overview"
+        >
+
+          <h2>Overview</h2>
+
+          <p>
+            The UniBridge API Reference describes
+            the interfaces, request requirements,
+            and response contracts available
+            to integrations.
+          </p>
+
+          <p>
+            Financial capabilities are documented
+            independently according to their
+            supported operations and requirements.
+          </p>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Integration Guides</h3>
+
+              <p>
+                Learn how to configure and integrate
+                UniBridge into your product.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/guides/"
+              >
+                Explore Guides &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>API Reference</h3>
+
+              <p>
+                Find technical requirements,
+                endpoint contracts, and
+                authentication instructions.
+              </p>
+
+              <a
+                class="card-link"
+                href="#resources"
+              >
+                Explore API Resources &rarr;
+              </a>
+
+            </article>
+
+          </div>
+
+        </section>
+
+
+        <!-- 02 — API Access -->
+
+        <section
+          class="card"
+          id="api-access"
+        >
+
+          <h2>API Access</h2>
+
+          <h3>Base URL</h3>
+
+          <p>
+            The following base URL is used
+            in the Partner Execution API examples.
+          </p>
+
+          <pre><code class="language-http">https://unibridge-v2-1066944028362.us-central1.run.app</code></pre>
+
+          <p>
+            Use the API base URL assigned to
+            your integration if it differs
+            from this example.
+          </p>
+
+          <h3>Authentication</h3>
+
+          <p>
+            Authenticated Partner Execution API
+            requests use API credentials issued
+            for your application and environment.
+          </p>
+
+          <pre><code class="language-http">Authorization: Bearer YOUR_API_KEY</code></pre>
+
+          <div class="note">
+
+            Authentication requirements depend
+            on the interface being accessed.
+            Public endpoints may not require
+            an API credential.
+
+          </div>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Authentication</h3>
+
+              <p>
+                Credential format, request headers,
+                scope, and authentication errors.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/authentication.html"
+              >
+                Authentication Reference &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Environments</h3>
+
+              <p>
+                Pilot access, application credentials,
+                and production requirements.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/getting-started/environments.html"
+              >
+                Environment Guide &rarr;
+              </a>
+
+            </article>
+
+          </div>
+
+        </section>
+
+
+        <!-- 03 — API Conventions -->
+
+        <section
+          class="card"
+          id="conventions"
+        >
+
+          <h2>API Conventions</h2>
+
+          <p>
+            Follow the documented requirements
+            of each endpoint when constructing
+            requests and processing responses.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Convention</th>
+                  <th scope="col">Description</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Transport</td>
+
+                  <td>
+                    Use HTTPS for API requests.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Request Method</td>
+
+                  <td>
+                    Use the HTTP method specified
+                    by the endpoint.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Request Format</td>
+
+                  <td>
+                    Use application/json when
+                    submitting JSON request bodies.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Authentication</td>
+
+                  <td>
+                    Follow the authentication
+                    requirements of the interface.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Identifiers</td>
+
+                  <td>
+                    Preserve returned identifiers
+                    required by subsequent operations.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Amounts &amp; Currencies</td>
+
+                  <td>
+                    Follow the amount representation
+                    and currency requirements
+                    documented for each endpoint.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Transaction Status</td>
+
+                  <td>
+                    Interpret transaction status
+                    according to the lifecycle
+                    of the relevant capability.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Errors</h3>
+
+              <p>
+                Error responses, validation failures,
+                and appropriate recovery actions.
+              </p>
+
+              <span class="pill">
+                Documentation forthcoming
+              </span>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Idempotency</h3>
+
+              <p>
+                Duplicate request handling and
+                endpoint-specific retry requirements.
+              </p>
+
+              <span class="pill">
+                Documentation forthcoming
+              </span>
+
+            </article>
+
+          </div>
+
+          <div class="note warning">
+
+            Do not automatically repeat an operation
+            that may create or execute a financial
+            transaction unless its documented retry
+            requirements permit it.
+
+          </div>
+
+        </section>
+
+
+        <!-- 04 — API Resources -->
+
+        <section
+          class="card"
+          id="resources"
+        >
+
+          <h2>API Resources</h2>
+
+          <p>
+            Explore API interfaces by financial
+            capability. Each capability has its
+            own integration requirements and
+            transaction lifecycle.
+          </p>
+
+          <h3>Fiat Collection</h3>
+
+          <div class="grid grid-3">
+
+            <article class="mini capability-card">
+
+              <h3>Payment Initiation</h3>
+
+              <p>
+                Discover supported banks and
+                explore bank-based payment
+                initiation integrations.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/pis/#bank-discovery"
+              >
+                Bank Discovery API &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini capability-card">
+
+              <h3>Fiat On-ramp</h3>
+
+              <p>
+                Interfaces for supported
+                fiat-funded operations.
+              </p>
+
+              <span class="pill">
+                Reference forthcoming
+              </span>
+
+            </article>
+
+            <article class="mini capability-card">
+
+              <h3>Receive</h3>
+
+              <p>
+                Interfaces for integrating
+                payment collection experiences.
+              </p>
+
+              <span class="pill">
+                Reference forthcoming
+              </span>
+
+            </article>
+
+          </div>
+
+          <h3>Global Payouts</h3>
+
+          <div class="grid">
+
+            <article class="mini capability-card">
+
+              <h3>Payouts</h3>
+
+              <p>
+                Interfaces for supported
+                local payout operations.
+              </p>
+
+              <span class="pill">
+                Reference forthcoming
+              </span>
+
+            </article>
+
+          </div>
+
+          <div class="note">
+
+            Capability availability depends on
+            supported markets, application
+            configuration, environment permissions,
+            and applicable operational requirements.
+
+          </div>
+
+        </section>
+
+
+        <!-- 05 — Events & Webhooks -->
+
+        <section
+          class="card"
+          id="events"
+        >
+
+          <h2>Events &amp; Webhooks</h2>
+
+          <p>
+            Event-based integrations should follow
+            the delivery, authentication, and
+            event-handling requirements documented
+            for their supported interfaces.
+          </p>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Webhooks</h3>
+
+              <p>
+                Event delivery and integration
+                handling requirements.
+              </p>
+
+              <span class="pill">
+                Documentation forthcoming
+              </span>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Event Types</h3>
+
+              <p>
+                Event definitions and
+                capability-specific payloads.
+              </p>
+
+              <span class="pill">
+                Documentation forthcoming
+              </span>
+
+            </article>
+
+          </div>
+
+          <div class="note">
+
+            Use only event interfaces and
+            notification mechanisms supported
+            by your integration.
+
+          </div>
+
+        </section>
+
+
+        <!-- 06 — Next Steps -->
+
+        <section
+          class="card"
+          id="next-steps"
+        >
+
+          <h2>Next Steps</h2>
+
+          <p>
+            Configure your application, obtain
+            the required credentials, and follow
+            the documented integration flow
+            for your selected capability.
+          </p>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Quickstart</h3>
+
+              <p>
+                Configure your application and
+                make your first authenticated
+                Partner Execution API request.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/getting-started/quickstart.html"
+              >
+                Start Integrating &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Partner Portal</h3>
+
+              <p>
+                Manage applications, API credentials,
+                and integration access.
+              </p>
+
+              <a
+                class="card-link"
+                href="/partner-portal/"
+              >
+                Open Partner Portal &rarr;
+              </a>
+
+            </article>
+
+          </div>
+
+        </section>
+
+
+        <!-- Shared Page Navigation -->
+
+        <nav
+          class="pager"
+          data-developers-pager
+          aria-label="Previous and next documentation pages"
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!-- Shared Footer -->
+
+  <footer class="developers-footer">
+
+    <div class="wrap footer-inner">
+
+      <span>
+        &copy; <span data-current-year></span>
+        UniBridge · Developer documentation
+      </span>
+
+      <nav
+        class="footer-links"
+        aria-label="Footer navigation"
+      >
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
