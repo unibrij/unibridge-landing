@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Explore UniBridge integration guides, financial capabilities, integration models, security requirements, and production readiness."
+  >
+
+  <title>Integration Guides | UniBridge Developers</title>
+
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+
+  <!-- Shared Developer Header -->
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+
+        <a href="/developers/">
+          Overview
+        </a>
+
+        <a
+          href="/developers/guides/"
+          class="active"
+          aria-current="location"
+        >
+          Guides
+        </a>
+
+        <a href="/developers/api-reference/">
+          API Reference
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-controls="developers-sidebar"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- Documentation Shell -->
+
+  <div class="docs-shell">
+
+    <aside
+      class="docs-sidebar"
+      id="developers-sidebar"
+      aria-label="Guides navigation"
+    >
+
+      <div class="docs-topbar">
+
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-close
+          aria-label="Close developer navigation"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <strong>Navigation</strong>
+
+      </div>
+
+
+      <div class="docs-brand">
+
+        <div class="docs-brand-text">
+
+          <span class="docs-brand-title">
+            UniBridge Guides
+          </span>
+
+          <span class="docs-brand-subtitle">
+            Integration documentation
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Mobile Primary Navigation -->
+
+      <nav
+        aria-label="Developer platform navigation"
+        data-developers-mobile-navigation
+      ></nav>
+
+
+      <a
+        class="docs-back-home"
+        href="/developers/"
+      >
+        &larr; Developers Home
+      </a>
+
+
+      <!-- Shared Navigation Registry -->
+
+      <nav
+        data-developers-navigation
+        aria-label="Integration guides"
+      >
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Getting Started
+          </div>
+
+          <a
+            class="nav-link active"
+            href="/developers/guides/"
+            aria-current="page"
+          >
+            Guides Overview
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/getting-started/quickstart.html"
+          >
+            Quickstart
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/getting-started/operating-model.html"
+          >
+            Operating Model
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/getting-started/environments.html"
+          >
+            Environments
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Capabilities
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/pis/"
+          >
+            Payment Initiation
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Testing &amp; Go-live
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/testing/go-live.html"
+          >
+            Go-live Checklist
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Resources
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/resources/security.html"
+          >
+            Security
+          </a>
+
+        </div>
+
+      </nav>
+
+
+      <!-- Page Navigation -->
+
+      <nav aria-label="On this page">
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a class="nav-link" href="#overview">
+            Overview
+          </a>
+
+          <a class="nav-link" href="#getting-started">
+            Getting Started
+          </a>
+
+          <a class="nav-link" href="#capabilities">
+            Capabilities
+          </a>
+
+          <a class="nav-link" href="#integrations">
+            Integration Guides
+          </a>
+
+          <a class="nav-link" href="#coverage">
+            Coverage
+          </a>
+
+          <a class="nav-link" href="#testing">
+            Testing &amp; Go-live
+          </a>
+
+          <a class="nav-link" href="#resources">
+            Resources
+          </a>
+
+          <a class="nav-link" href="#next-steps">
+            Next Steps
+          </a>
+
+        </div>
+
+      </nav>
+
+    </aside>
+
+
+    <!-- Mobile Navigation Overlay -->
+
+    <div
+      class="docs-overlay"
+      aria-hidden="true"
+    ></div>
+
+
+    <!-- Main Content -->
+
+    <main
+      class="docs-main"
+      id="main-content"
+      tabindex="-1"
+    >
+
+
+      <!-- Hero -->
+
+      <section class="hero">
+
+        <div class="wrap">
+
+          <div class="eyebrow">
+            Developer Platform
+          </div>
+
+          <h1>Integration Guides</h1>
+
+          <p>
+            Learn how to integrate UniBridge
+            financial capabilities into your product,
+            configure your application,
+            and prepare for production.
+          </p>
+
+          <div class="hero-actions">
+
+            <a
+              class="button button-primary"
+              href="/developers/getting-started/quickstart.html"
+            >
+              Quickstart
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="#capabilities"
+            >
+              Explore Capabilities
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <div class="docs-content">
+
+
+        <!-- Breadcrumbs -->
+
+        <nav
+          class="breadcrumbs"
+          data-developers-breadcrumbs
+          aria-label="Breadcrumb"
+        >
+
+          <span aria-current="page">
+            Guides
+          </span>
+
+        </nav>
+
+
+        <!-- 01 — Overview -->
+
+        <section
+          class="card"
+          id="overview"
+        >
+
+          <h2>Overview</h2>
+
+          <p>
+            UniBridge provides a shared integration
+            layer for supported financial collection,
+            settlement, and local payout capabilities.
+          </p>
+
+          <p>
+            Use these guides to understand the
+            operating model, select the capabilities
+            required by your product, and implement
+            the appropriate integration flows.
+          </p>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Integration Guides</h3>
+
+              <p>
+                Understand how to configure,
+                integrate, test, and operate
+                UniBridge financial capabilities
+                within your application.
+              </p>
+
+              <a
+                class="card-link"
+                href="#getting-started"
+              >
+                Getting Started &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>API Reference</h3>
+
+              <p>
+                Explore technical contracts,
+                authentication requirements,
+                request formats, and response handling.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/"
+              >
+                Explore API Reference &rarr;
+              </a>
+
+            </article>
+
+          </div>
+
+          <div class="note">
+
+            Financial capabilities are integrated
+            independently according to their
+            supported operations and requirements.
+
+            Select only the capabilities needed
+            by your application.
+
+          </div>
+
+        </section>
+
+
+        <!-- 02 — Getting Started -->
+
+        <section
+          class="card"
+          id="getting-started"
+        >
+
+          <h2>Getting Started</h2>
+
+          <p>
+            Understand the integration model,
+            configure your application,
+            and establish the access required
+            for your intended use case.
+          </p>
+
+          <div class="grid grid-3">
+
+            <article class="mini">
+
+              <h3>Quickstart</h3>
+
+              <p>
+                Configure your application,
+                obtain API credentials,
+                and make your first authenticated
+                Partner Execution API request.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/getting-started/quickstart.html"
+              >
+                Quickstart Guide &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Operating Model</h3>
+
+              <p>
+                Understand how UniBridge coordinates
+                financial operations, how responsibilities
+                are distributed, and how transaction
+                lifecycles are organized.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/getting-started/operating-model.html"
+              >
+                Operating Model &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Environments</h3>
+
+              <p>
+                Understand pilot access,
+                application credentials,
+                approved operating scope,
+                and production requirements.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/getting-started/environments.html"
+              >
+                Environment Guide &rarr;
+              </a>
+
+            </article>
+
+          </div>
+
+          <div class="hero-actions">
+
+            <a
+              class="button button-primary"
+              href="/partner-portal/"
+            >
+              Open Partner Portal
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="/developers/api-reference/authentication.html"
+            >
+              API Authentication
+            </a>
+
+          </div>
+
+        </section>
+
+
+        <!-- 03 — Capabilities -->
+
+        <section
+          class="card"
+          id="capabilities"
+        >
+
+          <h2>Capabilities</h2>
+
+          <p>
+            Integrate the financial capabilities
+            required by your product through
+            their applicable integration models
+            and supported interfaces.
+          </p>
+
+
+          <h3>Fiat Collection</h3>
+
+          <p>
+            Enable supported fiat payment
+            and collection experiences
+            within your application.
+          </p>
+
+          <div class="grid grid-3">
+
+            <article class="mini capability-card">
+
+              <h3>Payment Initiation</h3>
+
+              <p>
+                Discover supported banks
+                and integrate bank-based
+                payment initiation and
+                collection experiences.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/pis/"
+              >
+                Payment Initiation Guide &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini capability-card">
+
+              <h3>Fiat On-ramp</h3>
+
+              <p>
+                Integrate supported fiat-funded
+                operations according to applicable
+                funding, authorization,
+                and settlement requirements.
+              </p>
+
+              <span class="pill">
+                Guide forthcoming
+              </span>
+
+            </article>
+
+            <article class="mini capability-card">
+
+              <h3>Receive</h3>
+
+              <p>
+                Integrate payment collection
+                experiences into your product
+                using supported collection
+                and settlement models.
+              </p>
+
+              <span class="pill">
+                Guide forthcoming
+              </span>
+
+            </article>
+
+          </div>
+
+
+          <h3>Global Payouts</h3>
+
+          <p>
+            Integrate supported local payout
+            operations using eligible
+            settlement assets and
+            destination payment methods.
+          </p>
+
+          <div class="grid">
+
+            <article class="mini capability-card">
+
+              <h3>Global Payouts</h3>
+
+              <p>
+                Deliver funds through supported
+                local payout rails using the
+                applicable funding, execution,
+                and transaction monitoring interfaces.
+              </p>
+
+              <span class="pill">
+                Guide forthcoming
+              </span>
+
+            </article>
+
+          </div>
+
+          <div class="note">
+
+            Capability availability depends on
+            supported markets, integration models,
+            application configuration,
+            environment permissions,
+            and applicable operational requirements.
+
+          </div>
+
+          <div class="note">
+
+            Each financial capability has
+            its own integration requirements
+            and transaction lifecycle.
+
+            A collection operation does not
+            necessarily require a local payout,
+            and a payout does not necessarily
+            require a separate fiat collection operation.
+
+          </div>
+
+        </section>
+
+
+        <!-- 04 — Integration Guides -->
+
+        <section
+          class="card"
+          id="integrations"
+        >
+
+          <h2>Integration Guides</h2>
+
+          <p>
+            Select an integration model
+            according to the customer experience
+            and technical requirements
+            of your application.
+          </p>
+
+          <div class="grid grid-3">
+
+            <article class="mini">
+
+              <h3>Hosted</h3>
+
+              <p>
+                Use supported hosted experiences
+                for applicable customer-facing
+                financial operations.
+              </p>
+
+              <span class="pill">
+                Guide forthcoming
+              </span>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Embedded</h3>
+
+              <p>
+                Incorporate supported financial
+                experiences into your existing
+                application interface.
+              </p>
+
+              <span class="pill">
+                Guide forthcoming
+              </span>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Direct API</h3>
+
+              <p>
+                Implement supported financial
+                operations through documented
+                API interfaces and application-side
+                integration logic.
+              </p>
+
+              <span class="pill">
+                Guide forthcoming
+              </span>
+
+            </article>
+
+          </div>
+
+
+          <h3>Integration Configuration</h3>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Branding</h3>
+
+              <p>
+                Understand applicable branding
+                configuration, customer-facing
+                presentation, and required disclosures.
+              </p>
+
+              <span class="pill">
+                Guide forthcoming
+              </span>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Customer Identity</h3>
+
+              <p>
+                Understand customer identification,
+                application references, and
+                applicable customer information
+                requirements.
+              </p>
+
+              <span class="pill">
+                Guide forthcoming
+              </span>
+
+            </article>
+
+          </div>
+
+          <div class="note">
+
+            Integration models are subject to
+            capability-specific availability.
+
+            Do not assume that every capability
+            supports every integration model
+            or configuration option.
+
+          </div>
+
+          <a
+            class="card-link"
+            href="/developers/api-reference/"
+          >
+            Explore Available API Documentation &rarr;
+          </a>
+
+        </section>
+
+
+        <!-- 05 — Coverage -->
+
+        <section
+          class="card"
+          id="coverage"
+        >
+
+          <h2>Coverage</h2>
+
+          <p>
+            Integration coverage depends on
+            the selected financial capability,
+            supported markets, currencies,
+            payment methods, and approved
+            application configuration.
+          </p>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Supported Markets</h3>
+
+              <p>
+                Market and corridor availability
+                for supported financial capabilities.
+              </p>
+
+              <span class="pill">
+                Reference forthcoming
+              </span>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Currencies</h3>
+
+              <p>
+                Applicable source, destination,
+                and transaction currencies.
+              </p>
+
+              <span class="pill">
+                Reference forthcoming
+              </span>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Payment Methods</h3>
+
+              <p>
+                Supported collection and
+                local payout payment methods.
+              </p>
+
+              <span class="pill">
+                Reference forthcoming
+              </span>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Settlement Assets</h3>
+
+              <p>
+                Applicable settlement assets
+                and supported network requirements.
+              </p>
+
+              <span class="pill">
+                Reference forthcoming
+              </span>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Transaction Limits</h3>
+
+              <p>
+                Applicable transaction,
+                volume, and operating limits.
+              </p>
+
+              <span class="pill">
+                Reference forthcoming
+              </span>
+
+            </article>
+
+          </div>
+
+          <div class="note">
+
+            General capability availability
+            does not establish authorization
+            for a specific application or corridor.
+
+            Confirm the enabled operating scope
+            and applicable limits before initiating
+            financial operations.
+
+          </div>
+
+          <div class="hero-actions">
+
+            <a
+              class="button button-primary"
+              href="/partner-portal/"
+            >
+              Review Integration Access
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="/developers/getting-started/environments.html"
+            >
+              Environment Requirements
+            </a>
+
+          </div>
+
+        </section>
+
+
+        <!-- 06 — Testing & Go-live -->
+
+        <section
+          class="card"
+          id="testing"
+        >
+
+          <h2>Testing &amp; Go-live</h2>
+
+          <p>
+            Validate your integration within
+            its approved pilot scope and
+            prepare your application for
+            authorized production operations.
+          </p>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Pilot Environment</h3>
+
+              <p>
+                Understand pilot eligibility,
+                environment credentials,
+                approved corridors,
+                and applicable operating limits.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/getting-started/environments.html#pilot"
+              >
+                Pilot Environment &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Go-live Checklist</h3>
+
+              <p>
+                Validate transaction flows,
+                exception handling,
+                security controls,
+                and operational readiness.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/testing/go-live.html"
+              >
+                Go-live Checklist &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Test Scenarios</h3>
+
+              <p>
+                Capability-specific integration
+                and transaction validation scenarios.
+              </p>
+
+              <span class="pill">
+                Guide forthcoming
+              </span>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Production Access</h3>
+
+              <p>
+                Understand the requirements
+                for transitioning from pilot
+                validation to authorized
+                production operations.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/getting-started/environments.html#production"
+              >
+                Production Requirements &rarr;
+              </a>
+
+            </article>
+
+          </div>
+
+          <div class="note warning">
+
+            Pilot access does not necessarily
+            imply simulated financial operations.
+
+            Successful pilot testing does not
+            automatically grant production access.
+
+          </div>
+
+        </section>
+
+
+        <!-- 07 — Resources -->
+
+        <section
+          class="card"
+          id="resources"
+        >
+
+          <h2>Resources</h2>
+
+          <p>
+            Review the supporting integration
+            guidance and technical references
+            required to operate financial
+            capabilities safely.
+          </p>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Security</h3>
+
+              <p>
+                Protect integration credentials,
+                customer information,
+                application access,
+                and financial operations.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/resources/security.html"
+              >
+                Security Guidelines &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Status &amp; Polling</h3>
+
+              <p>
+                Retrieve recorded settlement states,
+                monitor transaction progress,
+                and determine financial outcomes.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/status.html"
+              >
+                Status &amp; Polling Reference &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Error Handling</h3>
+
+              <p>
+                Interpret API errors,
+                handle request failures,
+                and recover safely from
+                interrupted operations.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/errors.html"
+              >
+                Error Reference &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Idempotency</h3>
+
+              <p>
+                Preserve transaction identity,
+                prevent duplicate operations,
+                and implement safe retry behavior.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/idempotency.html"
+              >
+                Idempotency Reference &rarr;
+              </a>
+
+            </article>
+
+          </div>
+
+          <div class="note">
+
+            Follow the documented interfaces
+            and operating requirements
+            applicable to your integration.
+
+            Use the recorded transaction state
+            rather than assuming that a successful
+            API response establishes final
+            financial completion.
+
+          </div>
+
+        </section>
+
+
+        <!-- 08 — Next Steps -->
+
+        <section
+          class="card"
+          id="next-steps"
+        >
+
+          <h2>Next Steps</h2>
+
+          <p>
+            Begin with the integration requirements
+            applicable to your intended use case.
+          </p>
+
+          <ol>
+
+            <li>
+              Identify the financial capabilities
+              required by your application.
+            </li>
+
+            <li>
+              Review the applicable operating model
+              and integration requirements.
+            </li>
+
+            <li>
+              Configure your application
+              and obtain the required access.
+            </li>
+
+            <li>
+              Implement the documented interfaces
+              and applicable customer-facing flows.
+            </li>
+
+            <li>
+              Validate your integration within
+              the approved pilot scope.
+            </li>
+
+            <li>
+              Complete the applicable readiness
+              and production access requirements.
+            </li>
+
+          </ol>
+
+          <div class="hero-actions">
+
+            <a
+              class="button button-primary"
+              href="/developers/getting-started/quickstart.html"
+            >
+              Start Integrating
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="/developers/api-reference/"
+            >
+              API Reference
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="/partner-portal/"
+            >
+              Partner Portal
+            </a>
+
+          </div>
+
+        </section>
+
+
+        <!-- Shared Page Navigation -->
+
+        <nav
+          class="pager"
+          data-developers-pager
+          aria-label="Previous and next documentation pages"
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!-- Shared Footer -->
+
+  <footer class="developers-footer">
+
+    <div class="wrap footer-inner">
+
+      <span>
+        &copy; <span data-current-year></span>
+        UniBridge · Developer documentation
+      </span>
+
+      <nav
+        class="footer-links"
+        aria-label="Footer navigation"
+      >
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/api-reference/">
+          API Reference
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
