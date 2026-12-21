@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Retrieve UniBridge settlement status, monitor transaction progress, and implement controlled polling."
+  >
+
+  <title>Status &amp; Polling | UniBridge API Reference</title>
+
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+
+  <!-- Shared Developer Header -->
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+
+        <a href="/developers/">
+          Overview
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a
+          href="/developers/api-reference/"
+          class="active"
+          aria-current="location"
+        >
+          API Reference
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-controls="developers-sidebar"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- Documentation Shell -->
+
+  <div class="docs-shell">
+
+    <aside
+      class="docs-sidebar"
+      id="developers-sidebar"
+      aria-label="API Reference navigation"
+    >
+
+      <div class="docs-topbar">
+
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-close
+          aria-label="Close developer navigation"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <strong>Navigation</strong>
+
+      </div>
+
+
+      <div class="docs-brand">
+
+        <div class="docs-brand-text">
+
+          <span class="docs-brand-title">
+            UniBridge API Reference
+          </span>
+
+          <span class="docs-brand-subtitle">
+            Technical documentation
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Mobile Primary Navigation -->
+
+      <nav
+        aria-label="Developer platform navigation"
+        data-developers-mobile-navigation
+      ></nav>
+
+
+      <a
+        class="docs-back-home"
+        href="/developers/"
+      >
+        &larr; Developers Home
+      </a>
+
+
+      <!-- Shared Navigation Registry -->
+
+      <nav
+        data-developers-navigation
+        aria-label="API Reference documentation"
+      >
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            API Reference
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/"
+          >
+            API Overview
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/authentication.html"
+          >
+            Authentication
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/idempotency.html"
+          >
+            Idempotency
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/errors.html"
+          >
+            Errors
+          </a>
+
+          <a
+            class="nav-link active"
+            href="/developers/api-reference/status.html"
+            aria-current="page"
+          >
+            Status &amp; Polling
+          </a>
+
+        </div>
+
+      </nav>
+
+
+      <!-- Page Navigation -->
+
+      <nav aria-label="On this page">
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a class="nav-link" href="#overview">
+            Overview
+          </a>
+
+          <a class="nav-link" href="#endpoint">
+            Status Endpoint
+          </a>
+
+          <a class="nav-link" href="#response">
+            Response
+          </a>
+
+          <a class="nav-link" href="#statuses">
+            Settlement Statuses
+          </a>
+
+          <a class="nav-link" href="#polling">
+            Controlled Polling
+          </a>
+
+          <a class="nav-link" href="#completion">
+            Completion &amp; Recovery
+          </a>
+
+        </div>
+
+      </nav>
+
+    </aside>
+
+
+    <!-- Mobile Navigation Overlay -->
+
+    <div
+      class="docs-overlay"
+      aria-hidden="true"
+    ></div>
+
+
+    <!-- Main Content -->
+
+    <main
+      class="docs-main"
+      id="main-content"
+      tabindex="-1"
+    >
+
+
+      <!-- Hero -->
+
+      <section class="hero">
+
+        <div class="wrap">
+
+          <div class="eyebrow">
+            API Reference
+          </div>
+
+          <h1>Status &amp; Polling</h1>
+
+          <p>
+            Retrieve the recorded settlement state,
+            monitor transaction progress,
+            and determine financial outcomes
+            through a consistent API interface.
+          </p>
+
+          <span class="tag">
+            Transaction monitoring
+          </span>
+
+        </div>
+
+      </section>
+
+
+      <div class="docs-content">
+
+
+        <!-- Breadcrumbs -->
+
+        <nav
+          class="breadcrumbs"
+          data-developers-breadcrumbs
+          aria-label="Breadcrumb"
+        >
+
+          <a href="/developers/api-reference/">
+            API Reference
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">
+            Status &amp; Polling
+          </span>
+
+        </nav>
+
+
+        <!-- 01 — Overview -->
+
+        <section
+          class="card"
+          id="overview"
+        >
+
+          <h2>Overview</h2>
+
+          <p>
+            UniBridge provides a Status Endpoint
+            through which applications can retrieve
+            the recorded state of an existing
+            settlement.
+          </p>
+
+          <p>
+            Transaction monitoring uses a
+            pull-based integration model.
+            Applications retrieve settlement status
+            at controlled intervals according to
+            their operational requirements.
+          </p>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Central Transaction State</h3>
+
+              <p>
+                Retrieve the settlement state
+                recorded by UniBridge through
+                a consistent interface.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Controlled Polling</h3>
+
+              <p>
+                Manage request frequency
+                according to transaction progress,
+                application requirements,
+                and applicable rate limits.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Independent Execution</h3>
+
+              <p>
+                Settlement processing does not
+                depend on continuous status
+                requests from the application.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Transaction Recovery</h3>
+
+              <p>
+                Resume monitoring an existing
+                settlement after an interruption
+                using its resource identifiers.
+              </p>
+
+            </article>
+
+          </div>
+
+          <div class="note">
+
+            The current Partner Execution API
+            uses status retrieval for transaction
+            monitoring.
+
+            Outbound webhook notifications
+            are not required by this integration model.
+
+          </div>
+
+        </section>
+
+
+        <!-- 02 — Status Endpoint -->
+
+        <section
+          class="card"
+          id="endpoint"
+        >
+
+          <h2>Status Endpoint</h2>
+
+          <p>
+            Retrieve the recorded status
+            of an existing settlement
+            using its settlement identifier
+            or associated session identifier.
+          </p>
+
+          <div class="endpoint">
+
+            <span class="method">
+              GET
+            </span>
+
+            <code>
+              /v2/integrations/execution/settlement/status
+            </code>
+
+          </div>
+
+          <h3>Authentication</h3>
+
+          <pre><code class="language-http">Authorization: Bearer YOUR_PILOT_API_KEY</code></pre>
+
+          <p>
+            Use credentials authorized for
+            the applicable integration environment
+            and transaction scope.
+          </p>
+
+          <a
+            class="card-link"
+            href="/developers/api-reference/authentication.html"
+          >
+            Authentication requirements &rarr;
+          </a>
+
+          <h3>Query Parameters</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Parameter</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Description</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    <code>settlement_id</code>
+                  </td>
+
+                  <td>String</td>
+
+                  <td>
+                    Identifier of an existing
+                    settlement.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>session_id</code>
+                  </td>
+
+                  <td>String</td>
+
+                  <td>
+                    Identifier of a session
+                    associated with an existing
+                    settlement.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="note">
+
+            Provide one of the two identifiers.
+
+            Prefer the settlement identifier
+            when it is available.
+
+            A session must have an associated
+            settlement before its settlement
+            status can be retrieved.
+
+          </div>
+
+          <h3>Retrieve by Settlement ID</h3>
+
+          <pre><code class="language-curl">curl --get \
+  "https://unibridge-v2-1066944028362.us-central1.run.app/v2/integrations/execution/settlement/status" \
+  --header "Authorization: Bearer YOUR_PILOT_API_KEY" \
+  --data-urlencode "settlement_id=SETTLEMENT_ID"</code></pre>
+
+          <h3>Retrieve by Session ID</h3>
+
+          <pre><code class="language-curl">curl --get \
+  "https://unibridge-v2-1066944028362.us-central1.run.app/v2/integrations/execution/settlement/status" \
+  --header "Authorization: Bearer YOUR_PILOT_API_KEY" \
+  --data-urlencode "session_id=SESSION_ID"</code></pre>
+
+          <p>
+            Replace the example identifiers
+            with values returned by the
+            corresponding API operations.
+          </p>
+
+        </section>
+
+
+        <!-- 03 — Response -->
+
+        <section
+          class="card"
+          id="response"
+        >
+
+          <h2>Response</h2>
+
+          <p>
+            A successful status request
+            returns the recorded settlement
+            state and associated identifiers.
+          </p>
+
+          <h3>Example Response</h3>
+
+          <pre><code class="language-json">{
+  "ok": true,
+  "settlement_id": "SETTLEMENT_ID",
+  "session_id": "SESSION_ID",
+  "status": "processing",
+  "updated_at": "2026-12-21T14:30:00.000Z"
+}</code></pre>
+
+          <p>
+            This illustrative response
+            shows the fields relevant to
+            application-level transaction monitoring.
+
+            Additional diagnostic fields
+            may be present.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Description</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    <code>ok</code>
+                  </td>
+
+                  <td>Boolean</td>
+
+                  <td>
+                    Indicates successful
+                    status retrieval.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>settlement_id</code>
+                  </td>
+
+                  <td>String</td>
+
+                  <td>
+                    Identifier of the
+                    settlement resource.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>session_id</code>
+                  </td>
+
+                  <td>String or null</td>
+
+                  <td>
+                    Associated session identifier,
+                    when available.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>status</code>
+                  </td>
+
+                  <td>String</td>
+
+                  <td>
+                    Recorded UniBridge
+                    settlement state.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>updated_at</code>
+                  </td>
+
+                  <td>Timestamp or null</td>
+
+                  <td>
+                    Recorded settlement
+                    update timestamp,
+                    when available.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Interpreting the Response</h3>
+
+          <p>
+            Use the <code>status</code> field
+            to determine the recorded settlement
+            lifecycle state.
+          </p>
+
+          <p>
+            Applications should tolerate
+            additional response fields
+            and should not depend on
+            provider-specific diagnostic values
+            for financial decisions.
+          </p>
+
+          <div class="note warning">
+
+            <code>ok: true</code> indicates
+            that the status request succeeded.
+
+            It does not indicate that
+            the settlement has completed.
+
+            Determine settlement completion
+            from the <code>status</code> field.
+
+          </div>
+
+        </section>
+
+
+        <!-- 04 — Settlement Statuses -->
+
+        <section
+          class="card"
+          id="statuses"
+        >
+
+          <h2>Settlement Statuses</h2>
+
+          <p>
+            Settlement states describe
+            the recorded progress of a
+            settlement within UniBridge.
+          </p>
+
+          <p>
+            Not every settlement passes
+            through every state.
+            The applicable lifecycle depends
+            on the funding and execution flow.
+          </p>
+
+          <h3>Non-Terminal States</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Status</th>
+                  <th scope="col">Description</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    <code>created</code>
+                  </td>
+
+                  <td>
+                    The settlement resource
+                    has been created.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>waiting_ramp_payment</code>
+                  </td>
+
+                  <td>
+                    The settlement is awaiting
+                    the applicable funding confirmation.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>funding_confirmed</code>
+                  </td>
+
+                  <td>
+                    Funding has been confirmed.
+                    Execution submission is pending.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>submitted</code>
+                  </td>
+
+                  <td>
+                    The settlement has entered
+                    the execution submission flow.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>executing</code>
+                  </td>
+
+                  <td>
+                    Settlement execution
+                    is in progress.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>processing</code>
+                  </td>
+
+                  <td>
+                    Execution outcome
+                    reconciliation is in progress.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>execution_retryable</code>
+                  </td>
+
+                  <td>
+                    An execution attempt
+                    encountered a recoverable
+                    failure.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>manual_resume_required</code>
+                  </td>
+
+                  <td>
+                    Settlement progression
+                    requires operational review
+                    or a manual recovery decision.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="note">
+
+            Recovery-related states do not
+            authorize an application to
+            initiate a replacement settlement
+            or independently repeat execution.
+
+          </div>
+
+          <h3>Terminal States</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Status</th>
+                  <th scope="col">Description</th>
+                  <th scope="col">Polling</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    <code>completed</code>
+                  </td>
+
+                  <td>
+                    Settlement execution
+                    has reached its successful
+                    terminal state.
+                  </td>
+
+                  <td>
+                    Stop routine polling.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>failed</code>
+                  </td>
+
+                  <td>
+                    Settlement execution
+                    has reached its failed
+                    terminal state.
+                  </td>
+
+                  <td>
+                    Stop routine polling.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="note warning">
+
+            A failed settlement does not
+            automatically establish that
+            funds have been returned.
+
+            Follow the applicable financial
+            recovery or support procedure.
+
+          </div>
+
+          <h3>Unrecognized Statuses</h3>
+
+          <p>
+            Applications should handle
+            unrecognized status values safely.
+          </p>
+
+          <p>
+            If the status is <code>unknown</code>
+            or another unrecognized value,
+            preserve the transaction identifiers
+            and do not classify the settlement
+            as completed or failed.
+          </p>
+
+          <p>
+            Use controlled follow-up requests
+            or integration support to determine
+            the recorded outcome.
+          </p>
+
+        </section>
+
+
+        <!-- 05 — Controlled Polling -->
+
+        <section
+          class="card"
+          id="polling"
+        >
+
+          <h2>Controlled Polling</h2>
+
+          <p>
+            Applications can retrieve
+            settlement status periodically
+            while monitoring an existing
+            financial operation.
+          </p>
+
+          <p>
+            Polling frequency should reflect
+            the expected transaction duration,
+            the current settlement state,
+            and the application's operational
+            requirements.
+          </p>
+
+          <h3>Recommended Polling Schedule</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">
+                    Monitoring Period
+                  </th>
+
+                  <th scope="col">
+                    Suggested Interval
+                  </th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    First minute
+                  </td>
+
+                  <td>
+                    Every 5 seconds
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    1 to 5 minutes
+                  </td>
+
+                  <td>
+                    Every 15 seconds
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    5 to 30 minutes
+                  </td>
+
+                  <td>
+                    Every 60 seconds
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    After 30 minutes
+                  </td>
+
+                  <td>
+                    Every 5 minutes
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    Terminal state reached
+                  </td>
+
+                  <td>
+                    Stop routine polling
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="note">
+
+            These intervals are illustrative
+            integration recommendations.
+
+            They are not server-enforced
+            polling intervals or settlement
+            completion guarantees.
+
+            Adjust request frequency according
+            to applicable rate limits and
+            transaction requirements.
+
+          </div>
+
+          <h3>Polling Rules</h3>
+
+          <ol>
+
+            <li>
+              Maintain one active monitoring
+              process per settlement within
+              your application.
+            </li>
+
+            <li>
+              Wait for the current status
+              request to finish before
+              issuing another request.
+            </li>
+
+            <li>
+              Increase the polling interval
+              as monitoring duration increases.
+            </li>
+
+            <li>
+              Coordinate request frequency
+              across all monitored settlements.
+            </li>
+
+            <li>
+              Apply backoff and randomized
+              delays following transient errors
+              to avoid synchronized requests.
+            </li>
+
+            <li>
+              Respect rate-limit responses
+              and returned retry intervals.
+            </li>
+
+            <li>
+              Stop routine polling when
+              a terminal settlement state
+              is recorded.
+            </li>
+
+          </ol>
+
+          <h3>Rate Limits</h3>
+
+          <p>
+            If the API returns HTTP
+            <code>429</code>, reduce request
+            frequency and respect the
+            returned retry interval.
+          </p>
+
+          <pre><code class="language-http">HTTP/1.1 429 Too Many Requests
+Retry-After: 5</code></pre>
+
+          <p>
+            The retry interval above is
+            illustrative.
+
+            Use the value returned by
+            the actual response.
+          </p>
+
+          <a
+            class="card-link"
+            href="/developers/api-reference/errors.html#rate-limits"
+          >
+            Rate limits and error handling &rarr;
+          </a>
+
+          <h3>Background Monitoring</h3>
+
+          <p>
+            Authenticated status requests
+            should be performed by your
+            application backend.
+          </p>
+
+          <p>
+            Persist transaction identifiers
+            and monitoring state so that
+            monitoring can resume after
+            application restarts or
+            interrupted connections.
+          </p>
+
+          <p>
+            Customer-facing interfaces
+            should retrieve the relevant
+            transaction information through
+            your application without exposing
+            UniBridge API credentials.
+          </p>
+
+        </section>
+
+
+        <!-- 06 — Completion & Recovery -->
+
+        <section
+          class="card"
+          id="completion"
+        >
+
+          <h2>Completion &amp; Recovery</h2>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Completed</h3>
+
+              <p>
+                Record the successful
+                settlement outcome and
+                stop routine polling.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Failed</h3>
+
+              <p>
+                Record the failed settlement
+                outcome and follow the
+                applicable recovery procedure.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Operational Review</h3>
+
+              <p>
+                Preserve the existing
+                settlement and seek guidance
+                when manual recovery is required.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Interrupted Monitoring</h3>
+
+              <p>
+                Resume monitoring using
+                the existing settlement
+                or session identifier.
+              </p>
+
+            </article>
+
+          </div>
+
+          <h3>Monitoring Timeouts</h3>
+
+          <p>
+            Applications may define their
+            own monitoring time limits
+            and escalation procedures.
+          </p>
+
+          <p>
+            Reaching an application-level
+            monitoring timeout does not
+            change the recorded financial
+            settlement state.
+          </p>
+
+          <div class="note warning">
+
+            Do not mark a settlement
+            as failed solely because
+            polling was interrupted,
+            a monitoring deadline expired,
+            or a status request failed.
+
+            Do not initiate a replacement
+            settlement while the original
+            financial outcome remains uncertain.
+
+          </div>
+
+          <h3>Integration Support</h3>
+
+          <p>
+            If a settlement requires
+            operational review or remains
+            unresolved beyond your expected
+            monitoring period, retain its
+            identifiers, last recorded state,
+            and relevant non-sensitive
+            diagnostic information.
+          </p>
+
+          <p>
+            Follow the applicable recovery
+            procedure or contact integration
+            support before initiating
+            another financial operation.
+          </p>
+
+          <div class="hero-actions">
+
+            <a
+              class="button button-primary"
+              href="/partner-portal/"
+            >
+              Open Partner Portal
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="/developers/api-reference/idempotency.html"
+            >
+              Transaction Recovery
+            </a>
+
+          </div>
+
+        </section>
+
+
+        <!-- Shared Page Navigation -->
+
+        <nav
+          class="pager"
+          data-developers-pager"
+          aria-label="Previous and next documentation pages"
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!-- Shared Footer -->
+
+  <footer class="developers-footer">
+
+    <div class="wrap footer-inner">
+
+      <span>
+        &copy; <span data-current-year></span>
+        UniBridge · Developer documentation
+      </span>
+
+      <nav
+        class="footer-links"
+        aria-label="Footer navigation"
+      >
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
