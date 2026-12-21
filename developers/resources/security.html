@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Security guidelines for integrating UniBridge, protecting API credentials, customer data, and financial operations."
+  >
+
+  <title>Security | UniBridge Developers</title>
+
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+
+  <!-- Shared Developer Header -->
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+
+        <a href="/developers/">
+          Overview
+        </a>
+
+        <a
+          href="/developers/guides/"
+          class="active"
+          aria-current="location"
+        >
+          Guides
+        </a>
+
+        <a href="/developers/api-reference/">
+          API Reference
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-controls="developers-sidebar"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- Documentation Shell -->
+
+  <div class="docs-shell">
+
+    <aside
+      class="docs-sidebar"
+      id="developers-sidebar"
+      aria-label="Guides navigation"
+    >
+
+      <div class="docs-topbar">
+
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-close
+          aria-label="Close developer navigation"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <strong>Navigation</strong>
+
+      </div>
+
+
+      <div class="docs-brand">
+
+        <div class="docs-brand-text">
+
+          <span class="docs-brand-title">
+            UniBridge Guides
+          </span>
+
+          <span class="docs-brand-subtitle">
+            Integration documentation
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Mobile Primary Navigation -->
+
+      <nav
+        aria-label="Developer platform navigation"
+        data-developers-mobile-navigation
+      ></nav>
+
+
+      <a
+        class="docs-back-home"
+        href="/developers/"
+      >
+        &larr; Developers Home
+      </a>
+
+
+      <!-- Shared Navigation Registry -->
+
+      <nav
+        data-developers-navigation
+        aria-label="Integration guides"
+      >
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Getting Started
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/guides/"
+          >
+            Guides Overview
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/getting-started/quickstart.html"
+          >
+            Quickstart
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/getting-started/operating-model.html"
+          >
+            Operating Model
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/getting-started/environments.html"
+          >
+            Environments
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Capabilities
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/pis/"
+          >
+            Payment Initiation
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Resources
+          </div>
+
+          <a
+            class="nav-link active"
+            href="/developers/resources/security.html"
+            aria-current="page"
+          >
+            Security
+          </a>
+
+        </div>
+
+      </nav>
+
+
+      <!-- Page Navigation -->
+
+      <nav aria-label="On this page">
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a class="nav-link" href="#credentials">
+            Credential Security
+          </a>
+
+          <a class="nav-link" href="#communication">
+            Secure Communication
+          </a>
+
+          <a class="nav-link" href="#access">
+            Access &amp; Isolation
+          </a>
+
+          <a class="nav-link" href="#customer-data">
+            Customer Data Protection
+          </a>
+
+          <a class="nav-link" href="#integrity">
+            Transaction Integrity
+          </a>
+
+          <a class="nav-link" href="#incidents">
+            Security Incidents
+          </a>
+
+        </div>
+
+      </nav>
+
+    </aside>
+
+
+    <!-- Mobile Navigation Overlay -->
+
+    <div
+      class="docs-overlay"
+      aria-hidden="true"
+    ></div>
+
+
+    <!-- Main Content -->
+
+    <main
+      class="docs-main"
+      id="main-content"
+      tabindex="-1"
+    >
+
+
+      <!-- Hero -->
+
+      <section class="hero">
+
+        <div class="wrap">
+
+          <div class="eyebrow">
+            Resources
+          </div>
+
+          <h1>Security</h1>
+
+          <p>
+            Protect your integration,
+            safeguard customer information,
+            and maintain the integrity
+            of financial operations.
+          </p>
+
+          <span class="tag">
+            Secure integration practices
+          </span>
+
+        </div>
+
+      </section>
+
+
+      <div class="docs-content">
+
+
+        <!-- Breadcrumbs -->
+
+        <nav
+          class="breadcrumbs"
+          data-developers-breadcrumbs
+          aria-label="Breadcrumb"
+        >
+
+          <a href="/developers/guides/">
+            Guides
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <span>Resources</span>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">
+            Security
+          </span>
+
+        </nav>
+
+
+        <!-- 01 — Credential Security -->
+
+        <section
+          class="card"
+          id="credentials"
+        >
+
+          <h2>Credential Security</h2>
+
+          <p>
+            API credentials authorize access
+            to integration resources and
+            financial operations.
+
+            Treat them as confidential
+            application secrets.
+          </p>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Server-Side Storage</h3>
+
+              <p>
+                Store API credentials in
+                a secure server-side secret
+                management system.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Restricted Access</h3>
+
+              <p>
+                Limit credential access
+                to authorized personnel
+                and application services.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Environment Separation</h3>
+
+              <p>
+                Keep credentials associated
+                with their intended application
+                and integration environment.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Credential Lifecycle</h3>
+
+              <p>
+                Maintain procedures for
+                credential replacement
+                and revocation when required.
+              </p>
+
+            </article>
+
+          </div>
+
+          <div class="note warning">
+
+            Never expose confidential API keys
+            in browser JavaScript, mobile
+            applications, public repositories,
+            URLs, analytics events,
+            or application logs.
+
+          </div>
+
+          <a
+            class="card-link"
+            href="/developers/api-reference/authentication.html"
+          >
+            API authentication requirements &rarr;
+          </a>
+
+        </section>
+
+
+        <!-- 02 — Secure Communication -->
+
+        <section
+          class="card"
+          id="communication"
+        >
+
+          <h2>Secure Communication</h2>
+
+          <p>
+            Use HTTPS for communication
+            with UniBridge API endpoints.
+
+            Authenticated financial requests
+            should originate from trusted
+            application backend services.
+          </p>
+
+          <ul>
+
+            <li>
+              Use the documented API endpoint
+              for the applicable integration.
+            </li>
+
+            <li>
+              Validate TLS certificates
+              and server identity.
+            </li>
+
+            <li>
+              Do not disable certificate
+              verification in API clients.
+            </li>
+
+            <li>
+              Prevent credentials from being
+              forwarded to unintended destinations.
+            </li>
+
+            <li>
+              Configure appropriate connection
+              and request timeouts.
+            </li>
+
+          </ul>
+
+          <h3>Customer-Facing Applications</h3>
+
+          <p>
+            Browser and mobile applications
+            should use the applicable
+            customer-facing integration interface
+            or communicate through your
+            application backend.
+          </p>
+
+          <p>
+            Do not expose privileged
+            Partner Execution API credentials
+            to customer-facing environments.
+          </p>
+
+          <div class="note">
+
+            Use only the documented
+            authentication and integration
+            methods for each interface.
+
+          </div>
+
+        </section>
+
+
+        <!-- 03 — Access & Isolation -->
+
+        <section
+          class="card"
+          id="access"
+        >
+
+          <h2>Access &amp; Isolation</h2>
+
+          <p>
+            Your application is responsible
+            for controlling which users
+            and services can initiate
+            financial operations or access
+            transaction information.
+          </p>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Least Privilege</h3>
+
+              <p>
+                Grant personnel and services
+                only the access required
+                for their assigned responsibilities.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Resource Ownership</h3>
+
+              <p>
+                Verify that each user
+                is authorized to access
+                the requested transaction
+                or customer resource.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Application Boundaries</h3>
+
+              <p>
+                Maintain appropriate separation
+                between customer records,
+                applications, and operational
+                environments.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Administrative Access</h3>
+
+              <p>
+                Protect administrative accounts
+                and use multi-factor authentication
+                where available.
+              </p>
+
+            </article>
+
+          </div>
+
+          <h3>Transaction Authorization</h3>
+
+          <p>
+            Validate customer permissions
+            and transaction instructions
+            before submitting requests
+            to UniBridge.
+          </p>
+
+          <p>
+            Perform authorization checks
+            on your application backend
+            rather than relying solely
+            on customer-facing controls.
+          </p>
+
+          <div class="note warning">
+
+            A session identifier,
+            settlement identifier,
+            or other resource reference
+            is not an authorization credential.
+
+            Possession of an identifier
+            must not be treated as proof
+            of permission to access
+            the associated resource.
+
+          </div>
+
+          <a
+            class="card-link"
+            href="/developers/getting-started/environments.html"
+          >
+            Application environments &rarr;
+          </a>
+
+        </section>
+
+
+        <!-- 04 — Customer Data Protection -->
+
+        <section
+          class="card"
+          id="customer-data"
+        >
+
+          <h2>Customer Data Protection</h2>
+
+          <p>
+            Financial integrations may involve
+            personal information, beneficiary
+            details, and transaction records.
+
+            Handle this information according
+            to applicable data protection
+            requirements and the agreed
+            integration model.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Principle</th>
+                  <th scope="col">Recommended Practice</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Data Minimization</td>
+
+                  <td>
+                    Collect and transmit only
+                    the information required
+                    for the applicable operation.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Secure Storage</td>
+
+                  <td>
+                    Protect stored customer
+                    and transaction information
+                    using appropriate encryption
+                    and access controls.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Restricted Disclosure</td>
+
+                  <td>
+                    Limit access to personal
+                    information to authorized
+                    personnel and services.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Data Retention</td>
+
+                  <td>
+                    Maintain retention and
+                    deletion procedures consistent
+                    with applicable legal and
+                    operational requirements.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Safe Logging</td>
+
+                  <td>
+                    Remove confidential credentials
+                    and unnecessary personal
+                    information from diagnostic logs.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Diagnostic Information</h3>
+
+          <p>
+            Where appropriate, use transaction
+            identifiers, timestamps, HTTP
+            status codes, and non-sensitive
+            error information for operational
+            troubleshooting.
+          </p>
+
+          <div class="note">
+
+            Avoid recording complete API
+            request or response bodies
+            unless necessary and appropriately
+            protected.
+
+            Never include confidential
+            credentials in diagnostic records.
+
+          </div>
+
+        </section>
+
+
+        <!-- 05 — Transaction Integrity -->
+
+        <section
+          class="card"
+          id="integrity"
+        >
+
+          <h2>Transaction Integrity</h2>
+
+          <p>
+            Financial operations require
+            safeguards against unauthorized
+            instructions, duplicate requests,
+            and incorrect interpretation
+            of transaction outcomes.
+          </p>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Validate Instructions</h3>
+
+              <p>
+                Validate transaction amounts,
+                currencies, destination details,
+                and customer authorization
+                before submitting a request.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Prevent Duplicate Operations</h3>
+
+              <p>
+                Maintain stable operation
+                references and prevent unintended
+                concurrent submissions.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/idempotency.html"
+              >
+                Idempotency &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Verify Transaction Status</h3>
+
+              <p>
+                Use the applicable Status Endpoint
+                to retrieve the recorded
+                financial transaction state.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/status.html"
+              >
+                Status &amp; Polling &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Recover Safely</h3>
+
+              <p>
+                Evaluate uncertain outcomes
+                before repeating requests
+                that may change financial state.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/errors.html"
+              >
+                Error Handling &rarr;
+              </a>
+
+            </article>
+
+          </div>
+
+          <div class="note warning">
+
+            Do not treat a customer-facing
+            confirmation screen, redirect,
+            successful HTTP response,
+            or locally generated status
+            as proof of financial completion.
+
+            Verify the applicable recorded
+            transaction state.
+
+          </div>
+
+        </section>
+
+
+        <!-- 06 — Security Incidents -->
+
+        <section
+          class="card"
+          id="incidents"
+        >
+
+          <h2>Security Incidents</h2>
+
+          <p>
+            Maintain an incident response
+            procedure for suspected credential
+            exposure, unauthorized access,
+            or unexpected financial activity.
+          </p>
+
+          <h3>Recommended Response</h3>
+
+          <ol>
+
+            <li>
+              Identify the affected application,
+              credentials, and transaction scope.
+            </li>
+
+            <li>
+              Restrict or suspend affected
+              application activity where necessary.
+            </li>
+
+            <li>
+              Arrange revocation or replacement
+              of potentially compromised credentials.
+            </li>
+
+            <li>
+              Preserve relevant diagnostic
+              information and transaction identifiers.
+            </li>
+
+            <li>
+              Contact your established
+              UniBridge integration support channel.
+            </li>
+
+            <li>
+              Review affected operations
+              and verify transaction outcomes
+              before resuming normal activity.
+            </li>
+
+          </ol>
+
+          <h3>Incident Information</h3>
+
+          <p>
+            When reporting an incident,
+            provide the relevant application
+            reference, affected transaction
+            identifiers, incident timestamps,
+            and a description of the
+            observed behavior.
+          </p>
+
+          <div class="note warning">
+
+            Never transmit API secrets,
+            passwords, private keys,
+            or unnecessary customer information
+            through support messages.
+
+          </div>
+
+          <h3>Shared Responsibilities</h3>
+
+          <p>
+            Secure financial integrations
+            depend on appropriate controls
+            across participating applications
+            and services.
+          </p>
+
+          <p>
+            Each participant remains responsible
+            for the security of the systems
+            and activities under its control,
+            subject to applicable requirements
+            and contractual arrangements.
+          </p>
+
+          <div class="hero-actions">
+
+            <a
+              class="button button-primary"
+              href="/partner-portal/"
+            >
+              Open Partner Portal
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="/developers/getting-started/operating-model.html"
+            >
+              Operating Model
+            </a>
+
+          </div>
+
+        </section>
+
+
+        <!-- Shared Page Navigation -->
+
+        <nav
+          class="pager"
+          data-developers-pager
+          aria-label="Previous and next documentation pages"
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!-- Shared Footer -->
+
+  <footer class="developers-footer">
+
+    <div class="wrap footer-inner">
+
+      <span>
+        &copy; <span data-current-year></span>
+        UniBridge · Developer documentation
+      </span>
+
+      <nav
+        class="footer-links"
+        aria-label="Footer navigation"
+      >
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
