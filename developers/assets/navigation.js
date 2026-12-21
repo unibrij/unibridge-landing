@@ -59,13 +59,13 @@ const navigation = [
         id: "guides-overview",
         title: "Guides Overview",
         path: "/guides/",
-        published: false
+        published: true
       },
       {
         id: "quickstart",
         title: "Quickstart",
         path: "/getting-started/quickstart.html",
-        published: false
+        published: true
       },
       {
         id: "operating-model",
@@ -77,7 +77,7 @@ const navigation = [
         id: "environments",
         title: "Environments",
         path: "/getting-started/environments.html",
-        published: false
+        published: true
       }
     ]
   },
@@ -251,7 +251,7 @@ const navigation = [
         id: "go-live-checklist",
         title: "Go-live Checklist",
         path: "/testing/go-live.html",
-        published: false
+        published: true
       }
     ]
   },
@@ -272,7 +272,7 @@ const navigation = [
         id: "security",
         title: "Security",
         path: "/resources/security.html",
-        published: false
+        published: true
       },
       {
         id: "compliance",
@@ -323,25 +323,31 @@ const navigation = [
         id: "api-overview",
         title: "API Overview",
         path: "/api-reference/",
-        published: false
+        published: true
       },
       {
         id: "authentication",
         title: "Authentication",
         path: "/api-reference/authentication.html",
-        published: false
+        published: true
       },
       {
         id: "idempotency",
         title: "Idempotency",
         path: "/api-reference/idempotency.html",
-        published: false
+        published: true
       },
       {
         id: "errors",
         title: "Errors",
         path: "/api-reference/errors.html",
-        published: false
+        published: true
+      },
+      {
+        id: "status",
+        title: "Status & Polling",
+        path: "/api-reference/status.html",
+        published: true
       }
     ]
   },
@@ -401,40 +407,8 @@ const navigation = [
         published: false
       }
     ]
-  },
-
-  /*
-  --------------------------------------------------
-  API Reference — Webhooks
-  --------------------------------------------------
-  */
-
-  {
-    id: "api-webhooks",
-    title: "Webhooks",
-    section: DEVELOPERS_SECTIONS.API_REFERENCE,
-
-    items: [
-      {
-        id: "webhooks",
-        title: "Webhooks Overview",
-        path: "/api-reference/webhooks.html",
-        published: false
-      },
-      {
-        id: "webhook-events",
-        title: "Event Types",
-        path: "/api-reference/webhook-events.html",
-        published: false
-      },
-      {
-        id: "webhook-signatures",
-        title: "Signature Verification",
-        path: "/api-reference/webhook-signatures.html",
-        published: false
-      }
-    ]
   }
+
 ];
 
 /*
