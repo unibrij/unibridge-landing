@@ -1,0 +1,813 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Receive | UniBridge Developers</title>
+
+  <meta
+    name="description"
+    content="Enable customers to receive international payments through shareable payment links and coordinated local settlement."
+  >
+
+  <link
+    rel="icon"
+    type="image/png"
+    href="/favicon.png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+  <!-- Shared developer header -->
+
+  <header class="developers-header">
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+        <a
+          class="primary-nav-link"
+          href="/developers/"
+        >
+          Overview
+        </a>
+
+        <a
+          class="primary-nav-link active"
+          href="/developers/guides/"
+          aria-current="location"
+        >
+          Guides
+        </a>
+
+        <a
+          class="primary-nav-link"
+          href="/developers/api-reference/"
+        >
+          API Reference
+        </a>
+
+        <a
+          class="primary-nav-link"
+          href="/"
+        >
+          UniBridge
+        </a>
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        Menu
+      </button>
+
+    </div>
+  </header>
+
+  <div
+    class="docs-overlay"
+    aria-hidden="true"
+  ></div>
+
+  <div class="docs-shell">
+
+    <!-- Shared documentation navigation -->
+
+    <aside
+      class="docs-sidebar"
+      aria-label="Documentation navigation"
+    >
+
+      <div class="docs-topbar">
+        <strong>Documentation</strong>
+
+        <button
+          class="menu-button"
+          type="button"
+          aria-label="Close developer navigation"
+          data-developers-menu-close
+        >
+          Close
+        </button>
+      </div>
+
+      <nav
+        aria-label="Mobile primary navigation"
+        data-developers-mobile-navigation
+      ></nav>
+
+      <nav
+        aria-label="Developer guides"
+        data-developers-navigation
+      >
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Getting Started
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/guides/"
+          >
+            Guides Overview
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/getting-started/quickstart.html"
+          >
+            Quickstart
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/getting-started/operating-model.html"
+          >
+            Operating Model
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/getting-started/environments.html"
+          >
+            Environments
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Capabilities
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/pis/"
+          >
+            Payment Initiation
+          </a>
+
+          <a
+            class="nav-link active"
+            href="/developers/receive/"
+            aria-current="page"
+          >
+            Receive
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Testing &amp; Go-live
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/testing/go-live.html"
+          >
+            Go-live Checklist
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Resources
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/resources/security.html"
+          >
+            Security
+          </a>
+
+        </div>
+
+      </nav>
+
+      <nav aria-label="On this page">
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a class="nav-link" href="#overview">
+            Overview
+          </a>
+
+          <a class="nav-link" href="#integration-models">
+            Integration Models
+          </a>
+
+          <a class="nav-link" href="#receive-flow">
+            Receive Flow
+          </a>
+
+          <a class="nav-link" href="#settlement-models">
+            Settlement Models
+          </a>
+
+          <a class="nav-link" href="#api-resources">
+            API Resources
+          </a>
+
+        </div>
+
+      </nav>
+
+    </aside>
+
+    <!-- Main documentation content -->
+
+    <main
+      class="docs-main"
+      id="main-content"
+    >
+
+      <div class="docs-content">
+
+        <nav
+          class="breadcrumbs"
+          aria-label="Breadcrumb"
+          data-developers-breadcrumbs
+        >
+          <a href="/developers/guides/">
+            Guides
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <span>Capabilities</span>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">
+            Receive
+          </span>
+        </nav>
+
+        <!-- Hero -->
+
+        <section class="hero">
+
+          <div class="eyebrow">
+            Fiat Collection
+          </div>
+
+          <h1>Receive</h1>
+
+          <p>
+            Enable customers to receive international
+            payments through shareable payment links
+            and coordinated local settlement.
+          </p>
+
+          <span class="tag">
+            Integration overview
+          </span>
+
+          <div class="hero-actions">
+
+            <a
+              class="button button-primary"
+              href="#receive-flow"
+            >
+              Explore receive flow
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="/developers/api-reference/receive.html"
+            >
+              Receive API
+            </a>
+
+          </div>
+
+        </section>
+
+        <!-- 1. Overview -->
+
+        <section id="overview">
+
+          <h2>Overview</h2>
+
+          <p>
+            Receive enables customers to request and
+            receive payments from supported markets
+            without requiring the payer to arrange
+            an international transfer independently.
+          </p>
+
+          <p>
+            A reusable receive profile defines the
+            recipient and the intended settlement
+            destination. Customers can share the
+            associated payment link or QR code
+            with their payers.
+          </p>
+
+          <p>
+            UniBridge coordinates payment funding,
+            transaction routing, and settlement
+            through participating financial service
+            providers.
+          </p>
+
+          <div class="note">
+
+            <strong>Integration scope</strong>
+
+            <p>
+              Available payment methods, settlement
+              destinations, and customer requirements
+              depend on the supported market and
+              approved integration scope.
+            </p>
+
+          </div>
+
+          <p>
+            For an explanation of participant
+            responsibilities, see the
+            <a href="/developers/getting-started/operating-model.html">
+              Operating Model
+            </a>.
+          </p>
+
+        </section>
+
+        <!-- 2. Integration Models -->
+
+        <section id="integration-models">
+
+          <h2>Integration Models</h2>
+
+          <p>
+            Receive separates the reusable recipient
+            profile from the individual payment
+            transactions initiated through it.
+          </p>
+
+          <div class="grid">
+
+            <article class="card">
+
+              <h3>Hosted Receive</h3>
+
+              <p>
+                Customers share a payment link or
+                QR code that opens a hosted payment
+                experience for the payer.
+              </p>
+
+              <p>
+                The payer follows the available
+                payment instructions and completes
+                the applicable customer actions.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Product Integration</h3>
+
+              <p>
+                Applications can incorporate receive
+                links into their customer journeys,
+                such as payment requests and
+                recipient-facing interfaces.
+              </p>
+
+              <p>
+                Programmatic profile management
+                and transaction operations depend
+                on the applicable authentication
+                model and approved API access.
+              </p>
+
+            </article>
+
+          </div>
+
+          <div class="note">
+
+            <strong>Customer experience</strong>
+
+            <p>
+              A receive link provides access to
+              the payment experience. It does not
+              grant permission to modify the
+              recipient profile or access private
+              customer information.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- 3. Receive Flow -->
+
+        <section id="receive-flow">
+
+          <h2>Receive Flow</h2>
+
+          <p>
+            A receive profile can be reused across
+            individual payment transactions while
+            it remains active and its settlement
+            destination remains supported.
+          </p>
+
+          <ol>
+
+            <li>
+
+              <strong>Configure the recipient</strong>
+
+              <p>
+                Provide the recipient information
+                and the intended settlement
+                destination for a supported market.
+              </p>
+
+            </li>
+
+            <li>
+
+              <strong>Create a receive profile</strong>
+
+              <p>
+                Establish a reusable recipient
+                profile associated with an
+                authorized customer.
+              </p>
+
+            </li>
+
+            <li>
+
+              <strong>Share the receive link</strong>
+
+              <p>
+                Share the payment link or QR code
+                with the payer to initiate the
+                payment experience.
+              </p>
+
+            </li>
+
+            <li>
+
+              <strong>Review payment terms</strong>
+
+              <p>
+                Obtain the applicable pricing
+                information and review the
+                available transaction terms
+                before proceeding.
+              </p>
+
+            </li>
+
+            <li>
+
+              <strong>Initiate the transaction</strong>
+
+              <p>
+                Create the individual settlement
+                transaction and obtain the
+                applicable funding instructions.
+              </p>
+
+            </li>
+
+            <li>
+
+              <strong>Complete payment</strong>
+
+              <p>
+                The payer completes the required
+                authorization, verification, and
+                payment actions for the selected
+                funding method.
+              </p>
+
+            </li>
+
+            <li>
+
+              <strong>Monitor settlement</strong>
+
+              <p>
+                Track the transaction until its
+                settlement outcome is confirmed
+                or further action is required.
+              </p>
+
+            </li>
+
+          </ol>
+
+          <div class="note warning">
+
+            <strong>Payment is not settlement</strong>
+
+            <p>
+              Opening a receive link, creating a
+              transaction, or completing a payment
+              interface does not by itself confirm
+              that the recipient has received
+              the funds.
+            </p>
+
+          </div>
+
+          <p>
+            See
+            <a href="/developers/api-reference/status.html">
+              Status &amp; Polling
+            </a>
+            for transaction monitoring guidance
+            and
+            <a href="/developers/api-reference/idempotency.html">
+              Idempotency
+            </a>
+            for duplicate prevention and safe
+            retry considerations.
+          </p>
+
+        </section>
+
+        <!-- 4. Settlement Models -->
+
+        <section id="settlement-models">
+
+          <h2>Settlement Models</h2>
+
+          <p>
+            The settlement destination defines
+            where the recipient is intended to
+            receive the funds associated with
+            an individual payment.
+          </p>
+
+          <article class="card">
+
+            <h3>Managed Local Payout</h3>
+
+            <p>
+              UniBridge coordinates the delivery
+              of funds to a supported local
+              settlement destination associated
+              with the receive profile.
+            </p>
+
+            <p>
+              Depending on the destination market,
+              available delivery methods may
+              include local bank transfers,
+              instant payment systems, or
+              mobile money.
+            </p>
+
+            <p>
+              The applicable settlement currency,
+              delivery method, pricing, and
+              transaction requirements are
+              determined by the supported route.
+            </p>
+
+          </article>
+
+          <div class="note">
+
+            <strong>Destination availability</strong>
+
+            <p>
+              A receive profile does not guarantee
+              that every payment method or
+              settlement route will remain
+              available. Transaction eligibility
+              must be evaluated when initiating
+              an individual payment.
+            </p>
+
+          </div>
+
+          <p>
+            Financial processing and settlement
+            are performed by participating
+            financial service providers within
+            their applicable operating scope.
+          </p>
+
+        </section>
+
+        <!-- 5. API Resources -->
+
+        <section id="api-resources">
+
+          <h2>API Resources</h2>
+
+          <p>
+            Explore the receive profile and
+            transaction operations, together
+            with the shared documentation
+            for authentication, transaction
+            monitoring, and integration safety.
+          </p>
+
+          <div class="grid">
+
+            <article class="card">
+
+              <h3>Receive API</h3>
+
+              <p>
+                Receive profile management,
+                public profile retrieval,
+                pricing previews, and
+                settlement creation.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/receive.html"
+              >
+                Explore Receive API
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Authentication</h3>
+
+              <p>
+                Understand API credentials,
+                access scope, and authentication
+                requirements.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/authentication.html"
+              >
+                Authentication
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Status &amp; Polling</h3>
+
+              <p>
+                Monitor transaction progress
+                and handle settlement outcomes
+                and uncertain states.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/status.html"
+              >
+                Transaction monitoring
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Security</h3>
+
+              <p>
+                Protect customer information,
+                integration credentials, and
+                access to transaction resources.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/resources/security.html"
+              >
+                Security guidance
+              </a>
+
+            </article>
+
+          </div>
+
+        </section>
+
+        <!-- Shared page navigation -->
+
+        <nav
+          class="pager"
+          aria-label="Documentation pagination"
+          data-developers-pager
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Shared developer footer -->
+
+  <footer class="developers-footer">
+
+    <div class="footer-inner">
+
+      <span>
+        &copy; 2026 UniBridge
+      </span>
+
+      <nav
+        class="footer-links"
+        aria-label="Footer navigation"
+      >
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a href="/developers/api-reference/">
+          API Reference
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
