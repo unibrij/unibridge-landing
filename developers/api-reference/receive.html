@@ -1,0 +1,2167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Receive API | UniBridge Developers</title>
+
+  <meta
+    name="description"
+    content="Manage receive profiles, retrieve public recipient information, preview pricing, and initiate receive settlements through UniBridge."
+  >
+
+  <link
+    rel="icon"
+    type="image/png"
+    href="/favicon.png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+  <!-- Shared developer header -->
+
+  <header class="developers-header">
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+
+        <a
+          class="primary-nav-link"
+          href="/developers/"
+        >
+          Overview
+        </a>
+
+        <a
+          class="primary-nav-link"
+          href="/developers/guides/"
+        >
+          Guides
+        </a>
+
+        <a
+          class="primary-nav-link active"
+          href="/developers/api-reference/"
+          aria-current="location"
+        >
+          API Reference
+        </a>
+
+        <a
+          class="primary-nav-link"
+          href="/"
+        >
+          UniBridge
+        </a>
+
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        Menu
+      </button>
+
+    </div>
+  </header>
+
+  <div
+    class="docs-overlay"
+    aria-hidden="true"
+  ></div>
+
+  <div class="docs-shell">
+
+    <!-- Shared documentation navigation -->
+
+    <aside
+      class="docs-sidebar"
+      aria-label="Documentation navigation"
+    >
+
+      <div class="docs-topbar">
+
+        <strong>Documentation</strong>
+
+        <button
+          class="menu-button"
+          type="button"
+          aria-label="Close developer navigation"
+          data-developers-menu-close
+        >
+          Close
+        </button>
+
+      </div>
+
+      <nav
+        aria-label="Mobile primary navigation"
+        data-developers-mobile-navigation
+      ></nav>
+
+      <nav
+        aria-label="API reference navigation"
+        data-developers-navigation
+      >
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            API Reference
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/"
+          >
+            API Overview
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/authentication.html"
+          >
+            Authentication
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/idempotency.html"
+          >
+            Idempotency
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/errors.html"
+          >
+            Errors
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/status.html"
+          >
+            Status &amp; Polling
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            API Resources
+          </div>
+
+          <a
+            class="nav-link active"
+            href="/developers/api-reference/receive.html"
+            aria-current="page"
+          >
+            Receive
+          </a>
+
+        </div>
+
+      </nav>
+
+      <nav aria-label="On this page">
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a class="nav-link" href="#overview">
+            Overview
+          </a>
+
+          <a class="nav-link" href="#create">
+            Create Receive Profile
+          </a>
+
+          <a class="nav-link" href="#retrieve">
+            Retrieve Receive Profile
+          </a>
+
+          <a class="nav-link" href="#update">
+            Update Receive Profile
+          </a>
+
+          <a class="nav-link" href="#deactivate">
+            Deactivate Receive Profile
+          </a>
+
+          <a class="nav-link" href="#pricing-preview">
+            Pricing Preview
+          </a>
+
+          <a class="nav-link" href="#settlement">
+            Create Receive Settlement
+          </a>
+
+          <a class="nav-link" href="#errors">
+            Errors
+          </a>
+
+        </div>
+
+      </nav>
+
+    </aside>
+
+    <!-- Main documentation content -->
+
+    <main
+      class="docs-main"
+      id="main-content"
+    >
+
+      <div class="docs-content">
+
+        <nav
+          class="breadcrumbs"
+          aria-label="Breadcrumb"
+          data-developers-breadcrumbs
+        >
+
+          <a href="/developers/api-reference/">
+            API Reference
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <span>API Resources</span>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">
+            Receive
+          </span>
+
+        </nav>
+
+        <!-- Hero -->
+
+        <section class="hero">
+
+          <div class="eyebrow">
+            API Reference
+          </div>
+
+          <h1>Receive API</h1>
+
+          <p>
+            Manage reusable receive profiles,
+            retrieve public recipient information,
+            preview payment pricing, and initiate
+            individual receive settlements.
+          </p>
+
+          <span class="tag">
+            Integration reference
+          </span>
+
+          <div class="hero-actions">
+
+            <a
+              class="button button-primary"
+              href="#create"
+            >
+              Create receive profile
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="/developers/receive/"
+            >
+              Receive Guide
+            </a>
+
+          </div>
+
+        </section>
+
+        <!-- 1. Overview -->
+
+        <section id="overview">
+
+          <h2>Overview</h2>
+
+          <p>
+            The Receive API separates reusable
+            recipient profiles from individual
+            payment and settlement transactions.
+          </p>
+
+          <p>
+            A receive profile contains the
+            recipient information and settlement
+            destination associated with an
+            authorized customer.
+          </p>
+
+          <h3>Base URL</h3>
+
+          <pre><code class="language-http">https://unibridge-v2-1066944028362.us-central1.run.app</code></pre>
+
+          <h3>API Operations</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th scope="col">Method</th>
+                <th scope="col">Endpoint</th>
+                <th scope="col">Operation</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>POST</td>
+                <td><code>/v2/receive</code></td>
+                <td>
+                  <a href="#create">
+                    Create profile
+                  </a>
+                </td>
+              </tr>
+
+              <tr>
+                <td>GET</td>
+                <td><code>/v2/receive/:token</code></td>
+                <td>
+                  <a href="#retrieve">
+                    Retrieve public profile
+                  </a>
+                </td>
+              </tr>
+
+              <tr>
+                <td>PATCH</td>
+                <td>
+                  <code>/v2/receive/:receive_profile_id</code>
+                </td>
+                <td>
+                  <a href="#update">
+                    Update profile
+                  </a>
+                </td>
+              </tr>
+
+              <tr>
+                <td>POST</td>
+                <td>
+                  <code>/v2/receive/:receive_profile_id/deactivate</code>
+                </td>
+                <td>
+                  <a href="#deactivate">
+                    Deactivate profile
+                  </a>
+                </td>
+              </tr>
+
+              <tr>
+                <td>POST</td>
+                <td>
+                  <code>/v2/receive/pricing-preview</code>
+                </td>
+                <td>
+                  <a href="#pricing-preview">
+                    Preview pricing
+                  </a>
+                </td>
+              </tr>
+
+              <tr>
+                <td>POST</td>
+                <td>
+                  <code>/v2/receive/settlement/create</code>
+                </td>
+                <td>
+                  <a href="#settlement">
+                    Create settlement
+                  </a>
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Authentication</h3>
+
+          <p>
+            The current Receive interface uses
+            customer authentication and signed
+            application requests where applicable.
+            Its authentication requirements differ
+            from the Partner Execution API.
+          </p>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th scope="col">Operation</th>
+                <th scope="col">Customer authentication</th>
+                <th scope="col">Request signing</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>Create profile</td>
+                <td>Required</td>
+                <td>Required</td>
+              </tr>
+
+              <tr>
+                <td>Retrieve public profile</td>
+                <td>Not required</td>
+                <td>Not required</td>
+              </tr>
+
+              <tr>
+                <td>Update profile</td>
+                <td>Required</td>
+                <td>Required</td>
+              </tr>
+
+              <tr>
+                <td>Deactivate profile</td>
+                <td>Required</td>
+                <td>Required</td>
+              </tr>
+
+              <tr>
+                <td>Preview pricing</td>
+                <td>Required</td>
+                <td>Required</td>
+              </tr>
+
+              <tr>
+                <td>Create settlement</td>
+                <td>
+                  Existing transaction context
+                </td>
+                <td>Required</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <p>
+            Customer-authenticated operations
+            require an accepted customer access
+            token and a resolved customer identity.
+          </p>
+
+          <p>
+            Signed requests use application
+            credentials. Request signing alone
+            does not establish customer ownership
+            or authorize access to another
+            customer's resources.
+          </p>
+
+          <div class="note warning">
+
+            <strong>Current integration scope</strong>
+
+            <p>
+              This reference describes the current
+              Receive interface. It does not establish
+              availability of these operations through
+              Partner Execution API credentials.
+            </p>
+
+            <p>
+              Request signing secrets must remain
+              within authorized server-side
+              integration boundaries.
+            </p>
+
+          </div>
+
+          <h3>Request Conventions</h3>
+
+          <p>
+            Requests containing a body use JSON
+            with the following content type:
+          </p>
+
+          <pre><code class="language-http">Content-Type: application/json</code></pre>
+
+          <p>
+            Authenticated and signed operations
+            must also include the credentials
+            required by the approved integration.
+          </p>
+
+          <h3>Resource Identifiers</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th scope="col">Identifier</th>
+                <th scope="col">Purpose</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>receive_profile_id</code></td>
+                <td>
+                  Identifies a reusable receive profile.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>public_token</code></td>
+                <td>
+                  Resolves the public recipient
+                  information associated with
+                  a receive link.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>session_id</code></td>
+                <td>
+                  Identifies an individual
+                  transaction session.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>route_id</code></td>
+                <td>
+                  Identifies a route definition
+                  or a selected quoted route,
+                  depending on the operation.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>settlement_id</code></td>
+                <td>
+                  Identifies an individual
+                  settlement transaction.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <div class="note">
+
+            <strong>Route identifiers</strong>
+
+            <p>
+              Profile creation and updates require
+              a supported route definition identifier.
+              Settlement creation requires a route
+              selected from the transaction's quote.
+              These identifiers are not interchangeable.
+            </p>
+
+          </div>
+
+          <p>
+            The examples below are illustrative.
+            Placeholder values must be replaced
+            with valid integration data. Response
+            examples may contain selected fields
+            rather than the complete runtime payload.
+          </p>
+
+        </section>
+
+        <!-- 2. Create Receive Profile -->
+
+        <section id="create">
+
+          <h2>Create Receive Profile</h2>
+
+          <div class="endpoint">
+
+            <span class="method">POST</span>
+
+            <code>/v2/receive</code>
+
+          </div>
+
+          <p>
+            Create a reusable receive profile
+            associated with the authenticated
+            customer and a supported settlement
+            destination.
+          </p>
+
+          <p>
+            The selected route definition determines
+            the destination country, payout rail,
+            and applicable beneficiary requirements.
+          </p>
+
+          <h3>Request Body</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Type</th>
+                <th scope="col">Required</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>route_id</code></td>
+                <td>string</td>
+                <td>Yes</td>
+                <td>
+                  Supported route definition
+                  identifier.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>beneficiary</code></td>
+                <td>object</td>
+                <td>Route-dependent</td>
+                <td>
+                  Recipient information required
+                  by the selected route schema.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Example Request</h3>
+
+          <pre><code class="language-json">{
+  "route_id": "ROUTE_DEFINITION_ID",
+  "beneficiary": {
+    "recipient_name": "Example Recipient",
+    "recipient_pix_key": "RECIPIENT_PIX_KEY"
+  }
+}</code></pre>
+
+          <div class="note">
+
+            <strong>Beneficiary requirements</strong>
+
+            <p>
+              The example illustrates recipient
+              information for a PIX destination.
+              Required fields vary by route.
+              The selected route schema determines
+              the complete beneficiary payload.
+            </p>
+
+          </div>
+
+          <h3>Example Response</h3>
+
+          <p>HTTP 201 Created</p>
+
+          <pre><code class="language-json">{
+  "receive_profile": {
+    "receive_profile_id": "RECEIVE_PROFILE_ID",
+    "status": "active",
+    "country": "BR",
+    "payout_rail": "pix",
+    "recipient": {
+      "label": "Example Recipient",
+      "masked_identifier": "MASKED_IDENTIFIER"
+    }
+  },
+  "public_token": "PUBLIC_TOKEN"
+}</code></pre>
+
+          <h3>Response Fields</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>receive_profile</code></td>
+                <td>object</td>
+                <td>
+                  Public projection of the
+                  newly created profile.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>public_token</code></td>
+                <td>string</td>
+                <td>
+                  Token used to resolve the
+                  public receive profile.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <p>
+            See
+            <a href="#retrieve">
+              Retrieve Receive Profile
+            </a>
+            for the public profile field definitions.
+          </p>
+
+          <div class="note">
+
+            <strong>Public token handling</strong>
+
+            <p>
+              Retain the returned public token
+              when creating the receive link.
+              Profile updates do not return a
+              replacement public token.
+            </p>
+
+            <p>
+              The public token is not a customer
+              access token and does not authorize
+              profile management operations.
+            </p>
+
+          </div>
+
+          <div class="note warning">
+
+            <strong>Duplicate prevention</strong>
+
+            <p>
+              Creating a receive profile is a
+              resource creation operation.
+              Repeating the request may create
+              another profile and public token.
+            </p>
+
+            <p>
+              Do not automatically repeat an
+              uncertain creation request without
+              considering duplicate creation.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- 3. Retrieve Receive Profile -->
+
+        <section id="retrieve">
+
+          <h2>Retrieve Receive Profile</h2>
+
+          <div class="endpoint">
+
+            <span class="method">GET</span>
+
+            <code>/v2/receive/:token</code>
+
+          </div>
+
+          <p>
+            Retrieve the public recipient
+            information associated with an
+            active receive link.
+          </p>
+
+          <p>
+            This operation does not require
+            customer authentication.
+          </p>
+
+          <h3>Path Parameters</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th scope="col">Parameter</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>token</code></td>
+                <td>string</td>
+                <td>
+                  Public token returned when
+                  the receive profile was created.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Example Request</h3>
+
+          <pre><code class="language-http">GET /v2/receive/PUBLIC_TOKEN</code></pre>
+
+          <h3>Example Response</h3>
+
+          <p>HTTP 200 OK</p>
+
+          <pre><code class="language-json">{
+  "receive_profile_id": "RECEIVE_PROFILE_ID",
+  "status": "active",
+  "country": "BR",
+  "payout_rail": "pix",
+  "recipient": {
+    "label": "Example Recipient",
+    "masked_identifier": "MASKED_IDENTIFIER"
+  }
+}</code></pre>
+
+          <h3>Response Fields</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>receive_profile_id</code></td>
+                <td>string</td>
+                <td>
+                  Receive profile identifier.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>status</code></td>
+                <td>string</td>
+                <td>
+                  Current profile status.
+                  Successful public retrieval
+                  requires an active profile.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>country</code></td>
+                <td>string</td>
+                <td>
+                  Destination country code.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>payout_rail</code></td>
+                <td>string</td>
+                <td>
+                  Associated local delivery rail.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>recipient</code></td>
+                <td>object</td>
+                <td>
+                  Public recipient information.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>recipient.label</code></td>
+                <td>string</td>
+                <td>
+                  Recipient display label.
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <code>recipient.masked_identifier</code>
+                </td>
+                <td>string</td>
+                <td>
+                  Masked destination identifier.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <div class="note">
+
+            <strong>Public recipient information</strong>
+
+            <p>
+              This operation returns a public
+              projection of the receive profile,
+              not the complete beneficiary record.
+              Recipient labels and masked identifiers
+              should still be handled appropriately
+              as customer-related information.
+            </p>
+
+          </div>
+
+          <p>
+            Invalid or unknown tokens return
+            HTTP 404. Inactive profiles return
+            HTTP 410.
+          </p>
+
+        </section>
+
+        <!-- 4. Update Receive Profile -->
+
+        <section id="update">
+
+          <h2>Update Receive Profile</h2>
+
+          <div class="endpoint">
+
+            <span class="method">PATCH</span>
+
+            <code>/v2/receive/:receive_profile_id</code>
+
+          </div>
+
+          <p>
+            Update beneficiary information for
+            an active receive profile owned by
+            the authenticated customer.
+          </p>
+
+          <p>
+            The selected route definition must
+            remain compatible with the existing
+            destination country and payout rail.
+          </p>
+
+          <h3>Path Parameters</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th scope="col">Parameter</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>receive_profile_id</code></td>
+                <td>string</td>
+                <td>
+                  Identifier of the owned
+                  receive profile.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Request Body</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Type</th>
+                <th scope="col">Required</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>route_id</code></td>
+                <td>string</td>
+                <td>Yes</td>
+                <td>
+                  Compatible route definition
+                  identifier.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>beneficiary</code></td>
+                <td>object</td>
+                <td>Route-dependent</td>
+                <td>
+                  Replacement beneficiary
+                  information.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Example Request</h3>
+
+          <pre><code class="language-json">{
+  "route_id": "ROUTE_DEFINITION_ID",
+  "beneficiary": {
+    "recipient_name": "Updated Recipient",
+    "recipient_pix_key": "UPDATED_PIX_KEY"
+  }
+}</code></pre>
+
+          <h3>Example Response</h3>
+
+          <p>HTTP 200 OK</p>
+
+          <pre><code class="language-json">{
+  "receive_profile": {
+    "receive_profile_id": "RECEIVE_PROFILE_ID",
+    "status": "active",
+    "country": "BR",
+    "payout_rail": "pix",
+    "recipient": {
+      "label": "Updated Recipient",
+      "masked_identifier": "MASKED_IDENTIFIER"
+    }
+  },
+  "updated_at": "2026-12-21T15:00:00.000Z"
+}</code></pre>
+
+          <h3>Response Fields</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>receive_profile</code></td>
+                <td>object</td>
+                <td>
+                  Updated public profile projection.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>updated_at</code></td>
+                <td>string</td>
+                <td>
+                  ISO 8601 update timestamp.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <div class="note warning">
+
+            <strong>Beneficiary replacement</strong>
+
+            <p>
+              Although this operation uses PATCH,
+              the beneficiary information is
+              prepared again against the selected
+              route schema and replaces the
+              existing beneficiary record.
+            </p>
+
+            <p>
+              Do not assume that omitted
+              beneficiary fields will retain
+              their previous values.
+            </p>
+
+          </div>
+
+          <p>
+            The receive profile identifier and
+            public token remain unchanged.
+            Changing the destination country
+            or payout rail requires a separate
+            receive profile.
+          </p>
+
+        </section>
+
+        <!-- 5. Deactivate Receive Profile -->
+
+        <section id="deactivate">
+
+          <h2>Deactivate Receive Profile</h2>
+
+          <div class="endpoint">
+
+            <span class="method">POST</span>
+
+            <code>/v2/receive/:receive_profile_id/deactivate</code>
+
+          </div>
+
+          <p>
+            Deactivate a receive profile owned
+            by the authenticated customer.
+          </p>
+
+          <p>
+            Deactivation prevents subsequent
+            active-profile retrieval and new
+            settlement creation through that
+            profile.
+          </p>
+
+          <h3>Path Parameters</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th scope="col">Parameter</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>receive_profile_id</code></td>
+                <td>string</td>
+                <td>
+                  Identifier of the owned
+                  receive profile.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Request Body</h3>
+
+          <p>
+            No request body fields are required.
+          </p>
+
+          <pre><code class="language-json">{}</code></pre>
+
+          <h3>Example Response</h3>
+
+          <p>HTTP 200 OK</p>
+
+          <pre><code class="language-json">{
+  "receive_profile_id": "RECEIVE_PROFILE_ID",
+  "status": "inactive"
+}</code></pre>
+
+          <h3>Response Fields</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>receive_profile_id</code></td>
+                <td>string</td>
+                <td>
+                  Deactivated profile identifier.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>status</code></td>
+                <td>string</td>
+                <td>
+                  Returns <code>inactive</code>.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <div class="note">
+
+            <strong>Repeated deactivation</strong>
+
+            <p>
+              Deactivating an already inactive
+              profile returns its inactive status,
+              provided the ownership check succeeds.
+            </p>
+
+          </div>
+
+          <div class="note warning">
+
+            <strong>Existing transactions</strong>
+
+            <p>
+              Profile deactivation is not a
+              transaction cancellation or refund
+              operation.
+            </p>
+
+            <p>
+              Existing settlements must be
+              monitored independently of the
+              receive profile status.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- 6. Pricing Preview -->
+
+        <section id="pricing-preview">
+
+          <h2>Pricing Preview</h2>
+
+          <div class="endpoint">
+
+            <span class="method">POST</span>
+
+            <code>/v2/receive/pricing-preview</code>
+
+          </div>
+
+          <p>
+            Obtain indicative payment pricing
+            for an active receive profile owned
+            by the authenticated customer.
+          </p>
+
+          <p>
+            The preview evaluates the source
+            market, requested amount, and
+            destination associated with the
+            receive profile.
+          </p>
+
+          <h3>Request Body</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Type</th>
+                <th scope="col">Required</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>receive_profile_id</code></td>
+                <td>string</td>
+                <td>Yes</td>
+                <td>
+                  Active profile owned by
+                  the authenticated customer.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>source_country</code></td>
+                <td>string</td>
+                <td>Yes</td>
+                <td>
+                  Source market country code.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>amount</code></td>
+                <td>number or numeric string</td>
+                <td>Yes</td>
+                <td>
+                  Positive, finite requested amount.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Example Request</h3>
+
+          <pre><code class="language-json">{
+  "receive_profile_id": "RECEIVE_PROFILE_ID",
+  "source_country": "US",
+  "amount": 25
+}</code></pre>
+
+          <h3>Example Response</h3>
+
+          <p>HTTP 200 OK — selected response fields</p>
+
+          <pre><code class="language-json">{
+  "ok": true,
+  "indicative": true,
+  "receive_profile_id": "RECEIVE_PROFILE_ID",
+  "source_country": "US",
+  "receiver_country": "BR",
+  "payout_rail": "pix",
+  "requested_amount": 25,
+  "pricing_authoritative": true
+}</code></pre>
+
+          <h3>Response Fields</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>ok</code></td>
+                <td>boolean</td>
+                <td>
+                  Indicates successful preview
+                  generation.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>indicative</code></td>
+                <td>boolean</td>
+                <td>
+                  Identifies the result as
+                  indicative pricing.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>receive_profile_id</code></td>
+                <td>string</td>
+                <td>
+                  Associated receive profile.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>source_country</code></td>
+                <td>string</td>
+                <td>
+                  Source market.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>receiver_country</code></td>
+                <td>string</td>
+                <td>
+                  Destination market.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>payout_rail</code></td>
+                <td>string</td>
+                <td>
+                  Associated payout rail.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>requested_amount</code></td>
+                <td>number</td>
+                <td>
+                  Normalized requested amount.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>amount_semantics</code></td>
+                <td>Pricing metadata</td>
+                <td>
+                  Describes how the requested
+                  amount is interpreted.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>payout_amount</code></td>
+                <td>Pricing value</td>
+                <td>
+                  Payout amount reported by
+                  the pricing result.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>payout_amount_status</code></td>
+                <td>Pricing metadata</td>
+                <td>
+                  Indicates the availability
+                  or status of the payout amount.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>pricing_authoritative</code></td>
+                <td>boolean</td>
+                <td>
+                  Indicates that the preview
+                  was produced by the
+                  authoritative pricing process.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>routes</code></td>
+                <td>array</td>
+                <td>
+                  Priced route results.
+                  Nested route fields are not
+                  defined as a stable external
+                  contract in this reference.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <div class="note">
+
+            <strong>Amount interpretation</strong>
+
+            <p>
+              Use the returned pricing information
+              to interpret the requested amount.
+              Do not assume that the amount
+              represents the payer's final
+              fiat charge or the recipient's
+              final payout.
+            </p>
+
+          </div>
+
+          <div class="note warning">
+
+            <strong>Preview is not a transaction quote</strong>
+
+            <p>
+              This operation produces indicative
+              pricing. It does not create an
+              executable transaction session,
+              reserve a route, or initiate
+              a settlement.
+            </p>
+
+            <p>
+              The pricing authority indicator
+              does not make an indicative
+              preview a binding transaction quote.
+            </p>
+
+            <p>
+              Obtain a valid transaction quote
+              before creating a receive settlement.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- 7. Create Receive Settlement -->
+
+        <section id="settlement">
+
+          <h2>Create Receive Settlement</h2>
+
+          <div class="endpoint">
+
+            <span class="method">POST</span>
+
+            <code>/v2/receive/settlement/create</code>
+
+          </div>
+
+          <p>
+            Create an individual settlement
+            transaction using an existing
+            transaction session, a selected
+            quoted route, and an active
+            receive profile.
+          </p>
+
+          <p>
+            The settlement destination is
+            resolved from the receive profile
+            and validated against the selected
+            route definition.
+          </p>
+
+          <h3>Prerequisites</h3>
+
+          <ul>
+
+            <li>
+              An existing transaction session
+              associated with a resolved customer.
+            </li>
+
+            <li>
+              A valid transaction quote containing
+              the selected route.
+            </li>
+
+            <li>
+              An active receive profile.
+            </li>
+
+            <li>
+              Compatibility between the selected
+              route and the receive profile's
+              country and payout rail.
+            </li>
+
+            <li>
+              Required application authorization
+              and request signing.
+            </li>
+
+          </ul>
+
+          <h3>Request Body</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Type</th>
+                <th scope="col">Required</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>session_id</code></td>
+                <td>string</td>
+                <td>Yes</td>
+                <td>
+                  Existing transaction session
+                  identifier.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>route_id</code></td>
+                <td>string</td>
+                <td>Yes</td>
+                <td>
+                  Selected route identifier
+                  from the transaction quote.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>receive_profile_id</code></td>
+                <td>string</td>
+                <td>Yes</td>
+                <td>
+                  Active receive profile used
+                  to resolve the settlement
+                  destination.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>redirect_url</code></td>
+                <td>string</td>
+                <td>Conditional</td>
+                <td>
+                  Return URL when required by
+                  the selected payment experience.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Example Request</h3>
+
+          <pre><code class="language-json">{
+  "session_id": "SESSION_ID",
+  "route_id": "QUOTED_ROUTE_ID",
+  "receive_profile_id": "RECEIVE_PROFILE_ID",
+  "redirect_url": "https://example.com/payment/return"
+}</code></pre>
+
+          <div class="note">
+
+            <strong>Destination resolution</strong>
+
+            <p>
+              The beneficiary destination is
+              obtained from the receive profile.
+              Do not submit replacement
+              beneficiary details through
+              this operation.
+            </p>
+
+          </div>
+
+          <h3>Example Response</h3>
+
+          <p>HTTP 200 OK — selected response fields</p>
+
+          <pre><code class="language-json">{
+  "settlement_id": "SETTLEMENT_ID",
+  "funding_session_id": "SETTLEMENT_ID",
+  "status": "waiting_ramp_payment",
+  "funding_method": "sender"
+}</code></pre>
+
+          <h3>Response Fields</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>settlement_id</code></td>
+                <td>string</td>
+                <td>
+                  Created settlement identifier.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>funding_session_id</code></td>
+                <td>string</td>
+                <td>
+                  Associated funding session
+                  identifier.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>status</code></td>
+                <td>string</td>
+                <td>
+                  Current settlement status.
+                  The initial response shown
+                  indicates pending funding.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>funding_method</code></td>
+                <td>string</td>
+                <td>
+                  Funding method selected
+                  for the transaction.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Continue the Payment Flow</h3>
+
+          <p>
+            Use the returned settlement and
+            funding session identifiers to
+            continue the authorized payment
+            workflow.
+          </p>
+
+          <p>
+            Funding instructions, customer actions,
+            and transaction monitoring must use
+            the interfaces available to the
+            approved integration.
+          </p>
+
+          <div class="note warning">
+
+            <strong>Settlement creation is not payment completion</strong>
+
+            <p>
+              A successful creation response
+              does not confirm that funding
+              has been received or that the
+              recipient has been paid.
+            </p>
+
+            <p>
+              Do not automatically create
+              another settlement after an
+              uncertain response. Resolve
+              the existing transaction
+              outcome before retrying.
+            </p>
+
+          </div>
+
+          <p>
+            For general transaction monitoring
+            and retry guidance, see
+            <a href="/developers/api-reference/status.html">
+              Status &amp; Polling
+            </a>
+            and
+            <a href="/developers/api-reference/idempotency.html">
+              Idempotency
+            </a>.
+          </p>
+
+        </section>
+
+        <!-- 8. Errors -->
+
+        <section id="errors">
+
+          <h2>Errors</h2>
+
+          <p>
+            Receive operations validate customer
+            identity, profile ownership, profile
+            status, route compatibility, and
+            applicable transaction requirements.
+          </p>
+
+          <h3>Example Error Response</h3>
+
+          <p>HTTP 403 Forbidden</p>
+
+          <pre><code class="language-json">{
+  "error": {
+    "code": "receive_profile_forbidden",
+    "message": "receive_profile_forbidden",
+    "status": 403
+  }
+}</code></pre>
+
+          <h3>Common Error Codes</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th scope="col">Code</th>
+                <th scope="col">HTTP Status</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>
+                  <code>receive_customer_required</code>
+                </td>
+                <td>401</td>
+                <td>
+                  Required customer context
+                  is missing.
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <code>invalid_receive_profile_id</code>
+                </td>
+                <td>400</td>
+                <td>
+                  Invalid receive profile
+                  identifier.
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <code>receive_profile_not_found</code>
+                </td>
+                <td>404</td>
+                <td>
+                  Receive profile was not found.
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <code>invalid_receive_token</code>
+                </td>
+                <td>404</td>
+                <td>
+                  Invalid public receive token.
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <code>receive_profile_forbidden</code>
+                </td>
+                <td>403</td>
+                <td>
+                  Customer does not own
+                  the receive profile.
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <code>receive_profile_inactive</code>
+                </td>
+                <td>410</td>
+                <td>
+                  Operation requires an
+                  active receive profile.
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <code>receive_route_id_required</code>
+                </td>
+                <td>400</td>
+                <td>
+                  Required route definition
+                  identifier is missing.
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <code>receive_route_not_supported</code>
+                </td>
+                <td>400</td>
+                <td>
+                  Route definition is not supported.
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <code>receive_profile_route_mismatch</code>
+                </td>
+                <td>409</td>
+                <td>
+                  Route is incompatible with
+                  the profile country or
+                  payout rail.
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <code>receive_missing_&lt;field&gt;</code>
+                </td>
+                <td>400</td>
+                <td>
+                  Required beneficiary field
+                  is missing.
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <code>missing_source_country</code>
+                </td>
+                <td>400</td>
+                <td>
+                  Source country is missing.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>invalid_amount</code></td>
+                <td>400</td>
+                <td>
+                  Requested amount is not valid.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>no_routes_available</code></td>
+                <td>400</td>
+                <td>
+                  No eligible transaction
+                  routes were found.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>missing_session_id</code></td>
+                <td>400</td>
+                <td>
+                  Transaction session identifier
+                  is missing.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>session_not_found</code></td>
+                <td>404</td>
+                <td>
+                  Transaction session was not found.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>missing_route_id</code></td>
+                <td>400</td>
+                <td>
+                  Selected quoted route
+                  identifier is missing.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>quote_not_ready</code></td>
+                <td>400</td>
+                <td>
+                  Transaction session does not
+                  contain an available quote.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>invalid_route_selection</code></td>
+                <td>400</td>
+                <td>
+                  Selected route was not found
+                  in the transaction quote.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <p>
+            Additional authentication, beneficiary
+            validation, pricing, and settlement
+            errors may occur depending on the
+            operation and transaction context.
+          </p>
+
+          <h3>Handling Errors</h3>
+
+          <ul>
+
+            <li>
+              Resolve authentication and ownership
+              failures before repeating a request.
+            </li>
+
+            <li>
+              Correct beneficiary or route
+              validation errors before resubmission.
+            </li>
+
+            <li>
+              Do not reuse an inactive receive
+              profile for a new transaction.
+            </li>
+
+            <li>
+              Respect rate limits and applicable
+              retry instructions.
+            </li>
+
+            <li>
+              Treat uncertain creation responses
+              as unresolved outcomes rather than
+              confirmed failures.
+            </li>
+
+          </ul>
+
+          <p>
+            See the shared
+            <a href="/developers/api-reference/errors.html">
+              Errors
+            </a>
+            reference for general error handling,
+            rate limits, and recovery guidance.
+          </p>
+
+        </section>
+
+        <!-- Shared page navigation -->
+
+        <nav
+          class="pager"
+          aria-label="Documentation pagination"
+          data-developers-pager
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Shared developer footer -->
+
+  <footer class="developers-footer">
+
+    <div class="footer-inner">
+
+      <span>
+        &copy; 2026 UniBridge
+      </span>
+
+      <nav
+        class="footer-links"
+        aria-label="Footer navigation"
+      >
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a href="/developers/api-reference/">
+          API Reference
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
