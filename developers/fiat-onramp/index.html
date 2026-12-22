@@ -1,0 +1,672 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Fiat On-ramp | UniBridge Developers</title>
+
+  <meta
+    name="description"
+    content="Enable customers to convert fiat payments into digital asset funding through UniBridge's coordinated settlement infrastructure."
+  >
+
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+
+        <a
+          class="primary-nav-link"
+          href="/developers/"
+        >
+          Overview
+        </a>
+
+        <a
+          class="primary-nav-link active"
+          href="/developers/guides/"
+          aria-current="location"
+        >
+          Guides
+        </a>
+
+        <a
+          class="primary-nav-link"
+          href="/developers/api-reference/"
+        >
+          API Reference
+        </a>
+
+        <a class="primary-nav-link" href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        Menu
+      </button>
+
+    </div>
+
+  </header>
+
+  <div class="docs-overlay"></div>
+
+  <div class="docs-shell">
+
+    <aside
+      class="docs-sidebar"
+      aria-label="Documentation navigation"
+    >
+
+      <div class="docs-topbar">
+
+        <span>Documentation</span>
+
+        <button
+          class="menu-button"
+          type="button"
+          aria-label="Close navigation"
+          data-developers-menu-close
+        >
+          Close
+        </button>
+
+      </div>
+
+      <nav data-developers-mobile-navigation></nav>
+
+      <nav data-developers-navigation>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Getting Started
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/guides/"
+          >
+            Guides Overview
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/getting-started/quickstart.html"
+          >
+            Quickstart
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/getting-started/operating-model.html"
+          >
+            Operating Model
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/getting-started/environments.html"
+          >
+            Environments
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Financial Capabilities
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/pis/"
+          >
+            Payment Initiation
+          </a>
+
+          <a
+            class="nav-link active"
+            href="/developers/fiat-onramp/"
+            aria-current="page"
+          >
+            Fiat On-ramp
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Testing &amp; Go-live
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/testing/go-live.html"
+          >
+            Go-live Checklist
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Resources
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/resources/security.html"
+          >
+            Security
+          </a>
+
+        </div>
+
+      </nav>
+
+      <nav class="nav-group" aria-label="On this page">
+
+        <div class="nav-group-title">
+          On this page
+        </div>
+
+        <a class="nav-link" href="#overview">
+          Overview
+        </a>
+
+        <a class="nav-link" href="#integration-models">
+          Integration Models
+        </a>
+
+        <a class="nav-link" href="#funding-flow">
+          Funding Flow
+        </a>
+
+        <a class="nav-link" href="#customer-kyc">
+          Customer &amp; KYC
+        </a>
+
+        <a class="nav-link" href="#api-resources">
+          API Resources
+        </a>
+
+      </nav>
+
+    </aside>
+
+    <main class="docs-main" id="main-content">
+
+      <div class="docs-content">
+
+        <nav
+          class="breadcrumbs"
+          aria-label="Breadcrumb"
+          data-developers-breadcrumbs
+        >
+
+          <a href="/developers/guides/">
+            Guides
+          </a>
+
+          <span>/</span>
+
+          <span>Financial Capabilities</span>
+
+          <span>/</span>
+
+          <span>Fiat On-ramp</span>
+
+        </nav>
+
+        <section class="hero">
+
+          <div class="eyebrow">
+            Fiat Collection
+          </div>
+
+          <h1>Fiat On-ramp</h1>
+
+          <p>
+            Convert fiat payments into digital asset funding.
+            Integrate supported payment methods and customer
+            payment flows into your product through UniBridge.
+          </p>
+
+          <span class="tag">
+            Integration overview
+          </span>
+
+          <div class="hero-actions">
+
+            <a
+              class="button button-primary"
+              href="#funding-flow"
+            >
+              Explore funding flow
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="/developers/api-reference/"
+            >
+              API Reference
+            </a>
+
+          </div>
+
+        </section>
+
+        <section id="overview">
+
+          <h2>Overview</h2>
+
+          <p>
+            Fiat On-ramp connects supported fiat payment methods
+            with digital asset funding through participating
+            financial service providers.
+          </p>
+
+          <p>
+            UniBridge coordinates the funding process, including
+            funding instructions, applicable customer actions,
+            and transaction status.
+          </p>
+
+          <p>
+            Available payment methods, currencies, assets,
+            and customer requirements depend on the approved
+            integration scope.
+          </p>
+
+          <div class="note">
+
+            <strong>Current integration scope</strong>
+
+            <p>
+              The current funding flow operates within a
+              UniBridge settlement context. Standalone
+              Fiat On-ramp is not currently documented
+              as an available integration.
+            </p>
+
+          </div>
+
+          <p>
+            See the
+            <a href="/developers/getting-started/operating-model.html">
+              Operating Model
+            </a>
+            for financial responsibilities and operating boundaries.
+          </p>
+
+        </section>
+
+        <section id="integration-models">
+
+          <h2>Integration Models</h2>
+
+          <p>
+            Funding can be coordinated through an application
+            integration, with customer-facing payment steps
+            determined by the selected funding method.
+          </p>
+
+          <div class="grid">
+
+            <article class="card">
+
+              <h3>Embedded Funding</h3>
+
+              <p>
+                Integrate supported customer actions into
+                your application and continue the funding
+                process using the instructions returned
+                by UniBridge.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>API-based Coordination</h3>
+
+              <p>
+                Initiate funding and retrieve funding
+                information from your backend within
+                the approved settlement workflow.
+              </p>
+
+            </article>
+
+          </div>
+
+          <div class="note">
+
+            <p>
+              The available customer experience depends on
+              the funding method and its integration requirements.
+              API-based coordination does not necessarily eliminate
+              customer-facing authorization or payment steps.
+            </p>
+
+          </div>
+
+        </section>
+
+        <section id="funding-flow">
+
+          <h2>Funding Flow</h2>
+
+          <p>
+            The funding process begins within an established
+            settlement context.
+          </p>
+
+          <ol>
+
+            <li>
+              <strong>Prepare the transaction.</strong>
+              Establish the required settlement context
+              and applicable funding terms.
+            </li>
+
+            <li>
+              <strong>Create funding.</strong>
+              Initiate the funding process and obtain
+              the applicable funding instructions.
+            </li>
+
+            <li>
+              <strong>Complete customer actions.</strong>
+              Follow the returned instructions for identity
+              verification, authorization, or payment,
+              where required.
+            </li>
+
+            <li>
+              <strong>Retrieve funding information.</strong>
+              Retrieve the existing funding session
+              to continue or monitor the transaction.
+            </li>
+
+            <li>
+              <strong>Confirm the financial outcome.</strong>
+              Monitor the applicable transaction state
+              until funding is confirmed or further action
+              is required.
+            </li>
+
+          </ol>
+
+          <div class="note warning">
+
+            <strong>Funding confirmation</strong>
+
+            <p>
+              Successful initiation, customer authorization,
+              or completion of a payment interface does not
+              independently establish that funds have been received.
+            </p>
+
+          </div>
+
+          <p>
+            For general monitoring and recovery guidance, see
+            <a href="/developers/api-reference/status.html">
+              Status &amp; Polling
+            </a>
+            and
+            <a href="/developers/api-reference/idempotency.html">
+              Idempotency
+            </a>.
+          </p>
+
+        </section>
+
+        <section id="customer-kyc">
+
+          <h2>Customer &amp; KYC</h2>
+
+          <p>
+            Customer identification and verification requirements
+            depend on the selected funding method, participating
+            financial service providers, and applicable regulations.
+          </p>
+
+          <p>
+            An integration may require customer information,
+            identity verification, payment authorization,
+            or additional compliance checks before funding
+            can proceed.
+          </p>
+
+          <p>
+            Applications should follow the applicable customer
+            actions returned during the funding process rather
+            than assume that every funding method has the
+            same verification requirements.
+          </p>
+
+          <div class="note">
+
+            <p>
+              Do not assume that verification completed
+              through one financial service provider
+              automatically satisfies the requirements
+              of another provider.
+            </p>
+
+          </div>
+
+          <p>
+            See
+            <a href="/developers/resources/security.html">
+              Security
+            </a>
+            for general customer data and credential
+            handling guidance.
+          </p>
+
+        </section>
+
+        <section id="api-resources">
+
+          <h2>API Resources</h2>
+
+          <p>
+            Funding operations are coordinated through
+            the Partner Execution API within the
+            applicable integration scope.
+          </p>
+
+          <div class="grid">
+
+            <article class="card">
+
+              <h3>Funding API</h3>
+
+              <p>
+                Funding creation, session retrieval,
+                customer actions, and recovery operations.
+              </p>
+
+              <span class="pill">
+                Reference forthcoming
+              </span>
+
+            </article>
+
+            <article class="card">
+
+              <h3>API Reference</h3>
+
+              <p>
+                Shared API conventions, authentication,
+                error handling, and transaction monitoring.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/"
+              >
+                Explore API Reference
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Quickstart</h3>
+
+              <p>
+                Configure your application and prepare
+                your integration credentials.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/getting-started/quickstart.html"
+              >
+                Read Quickstart
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Partner Portal</h3>
+
+              <p>
+                Review application access and the
+                approved integration scope.
+              </p>
+
+              <a
+                class="card-link"
+                href="/partner-portal/"
+              >
+                Open Partner Portal
+              </a>
+
+            </article>
+
+          </div>
+
+        </section>
+
+        <nav
+          class="pager"
+          aria-label="Documentation pagination"
+          data-developers-pager
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <footer class="developers-footer">
+
+    <div class="footer-inner">
+
+      <span>
+        &copy; <span data-current-year>2026</span> UniBridge
+      </span>
+
+      <nav
+        class="footer-links"
+        aria-label="Footer navigation"
+      >
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a href="/developers/api-reference/">
+          API Reference
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
