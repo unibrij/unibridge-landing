@@ -1,0 +1,1888 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Funding | UniBridge API Reference</title>
+
+  <meta
+    name="description"
+    content="Create funding sessions, retrieve funding instructions, inspect funding address state, and recover existing funding flows through the UniBridge Partner Execution API."
+  >
+
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+
+        <a
+          class="primary-nav-link"
+          href="/developers/"
+        >
+          Overview
+        </a>
+
+        <a
+          class="primary-nav-link"
+          href="/developers/guides/"
+        >
+          Guides
+        </a>
+
+        <a
+          class="primary-nav-link active"
+          href="/developers/api-reference/"
+          aria-current="location"
+        >
+          API Reference
+        </a>
+
+        <a
+          class="primary-nav-link"
+          href="/"
+        >
+          UniBridge
+        </a>
+
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        Menu
+      </button>
+
+    </div>
+
+  </header>
+
+  <div class="docs-overlay"></div>
+
+  <div class="docs-shell">
+
+    <aside
+      class="docs-sidebar"
+      aria-label="Documentation navigation"
+    >
+
+      <div class="docs-topbar">
+
+        <span>Documentation</span>
+
+        <button
+          class="menu-button"
+          type="button"
+          aria-label="Close navigation"
+          data-developers-menu-close
+        >
+          Close
+        </button>
+
+      </div>
+
+      <nav data-developers-mobile-navigation></nav>
+
+      <nav data-developers-navigation>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            API Reference
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/"
+          >
+            API Overview
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/authentication.html"
+          >
+            Authentication
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/idempotency.html"
+          >
+            Idempotency
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/errors.html"
+          >
+            Errors
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/status.html"
+          >
+            Status &amp; Polling
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            API Resources
+          </div>
+
+          <a
+            class="nav-link active"
+            href="/developers/api-reference/funding.html"
+            aria-current="page"
+          >
+            Funding
+          </a>
+
+        </div>
+
+      </nav>
+
+      <nav class="nav-group" aria-label="On this page">
+
+        <div class="nav-group-title">
+          On this page
+        </div>
+
+        <a class="nav-link" href="#overview">
+          Overview
+        </a>
+
+        <a class="nav-link" href="#create">
+          Create Funding
+        </a>
+
+        <a class="nav-link" href="#session">
+          Retrieve Funding Session
+        </a>
+
+        <a class="nav-link" href="#next-action">
+          Customer Actions
+        </a>
+
+        <a class="nav-link" href="#address-state">
+          Funding Address State
+        </a>
+
+        <a class="nav-link" href="#recover">
+          Recover Funding
+        </a>
+
+        <a class="nav-link" href="#errors">
+          Funding Errors
+        </a>
+
+      </nav>
+
+    </aside>
+
+    <main class="docs-main" id="main-content">
+
+      <div class="docs-content">
+
+        <nav
+          class="breadcrumbs"
+          aria-label="Breadcrumb"
+          data-developers-breadcrumbs
+        >
+
+          <a href="/developers/api-reference/">
+            API Reference
+          </a>
+
+          <span>/</span>
+
+          <span>API Resources</span>
+
+          <span>/</span>
+
+          <span>Funding</span>
+
+        </nav>
+
+        <section class="hero">
+
+          <div class="eyebrow">
+            API Reference
+          </div>
+
+          <h1>Funding</h1>
+
+          <p>
+            Create funding sessions, retrieve payment
+            instructions, and continue existing funding
+            flows within the UniBridge settlement workflow.
+          </p>
+
+          <span class="tag">
+            Partner Execution API
+          </span>
+
+          <div class="hero-actions">
+
+            <a
+              class="button button-primary"
+              href="#create"
+            >
+              Create funding
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="/developers/fiat-onramp/"
+            >
+              Fiat On-ramp Guide
+            </a>
+
+          </div>
+
+        </section>
+
+        <section id="overview">
+
+          <h2>Overview</h2>
+
+          <p>
+            Funding operations manage the funding stage
+            of an existing UniBridge settlement.
+          </p>
+
+          <p>
+            All documented funding operations require
+            a valid settlement identifier associated
+            with the applicable integration context.
+          </p>
+
+          <h3>Base URL</h3>
+
+          <pre data-language="text"><code>https://unibridge-v2-1066944028362.us-central1.run.app</code></pre>
+
+          <h3>Authentication</h3>
+
+          <pre data-language="http"><code>Authorization: Bearer YOUR_API_KEY
+Content-Type: application/json</code></pre>
+
+          <p>
+            See
+            <a href="/developers/api-reference/authentication.html">
+              Authentication
+            </a>
+            for credential requirements and access scope.
+          </p>
+
+          <h3>Operations</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Operation</th>
+                <th>Method</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>
+                  <a href="#create">Create Funding</a>
+                </td>
+                <td>POST</td>
+                <td>
+                  Create funding or reuse an existing
+                  funding session.
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <a href="#session">Funding Session</a>
+                </td>
+                <td>POST</td>
+                <td>
+                  Retrieve current funding instructions.
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <a href="#address-state">
+                    Funding Address State
+                  </a>
+                </td>
+                <td>POST</td>
+                <td>
+                  Inspect an applicable funding source
+                  address and its balances.
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <a href="#recover">Recover Funding</a>
+                </td>
+                <td>POST</td>
+                <td>
+                  Attempt recovery of an existing
+                  funding flow.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <div class="note">
+
+            <strong>Current integration scope</strong>
+
+            <p>
+              Funding operations currently require an
+              existing settlement. Standalone funding
+              is not covered by this reference.
+            </p>
+
+            <p>
+              This reference describes selected response
+              fields. Additional fields may be present
+              in actual API responses.
+            </p>
+
+            <p>
+              Funding method-specific payloads must be
+              interpreted according to the applicable
+              integration specification.
+            </p>
+
+          </div>
+
+          <h3>Response examples</h3>
+
+          <p>
+            Successful response examples on this page
+            are illustrative excerpts, not complete
+            response schemas or live transaction results.
+          </p>
+
+          <p>
+            Example identifiers, addresses, amounts,
+            and timestamps are placeholders.
+          </p>
+
+        </section>
+
+        <section id="create">
+
+          <h2>Create Funding</h2>
+
+          <div class="endpoint">
+
+            <span class="method">POST</span>
+
+            <code>/v2/integrations/execution/funding/create</code>
+
+          </div>
+
+          <p>
+            Create funding instructions and establish
+            a funding session for a settlement that
+            is ready for funding.
+          </p>
+
+          <p>
+            The settlement must currently be in the
+            <code>waiting_ramp_payment</code> state.
+          </p>
+
+          <p>
+            If an existing funding session is found
+            while the settlement remains eligible,
+            the operation returns the existing session.
+          </p>
+
+          <h3>Request parameters</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Required</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>settlement_id</code></td>
+                <td>string</td>
+                <td>Yes</td>
+                <td>
+                  Existing settlement identifier.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>redirect_url</code></td>
+                <td>string</td>
+                <td>Conditional</td>
+                <td>
+                  Return URL required by widget-capable
+                  funding methods when no applicable
+                  return URL is already configured.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Request</h3>
+
+          <pre data-language="bash"><code>curl --request POST \
+  --url https://unibridge-v2-1066944028362.us-central1.run.app/v2/integrations/execution/funding/create \
+  --header "Authorization: Bearer YOUR_API_KEY" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "settlement_id": "SETTLEMENT_ID"
+  }'</code></pre>
+
+          <h3>Response example</h3>
+
+          <pre data-language="json"><code>{
+  "settlement_id": "SETTLEMENT_ID",
+  "funding_session_id": "SETTLEMENT_ID",
+  "funding": {
+    "network": "polygon",
+    "asset": "USDC",
+    "amount": 25,
+    "deposit_address": "DEPOSIT_ADDRESS"
+  },
+  "pricing_preview": null,
+  "next_action": null
+}</code></pre>
+
+          <h3>Response fields</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>settlement_id</code></td>
+                <td>string</td>
+                <td>
+                  Associated settlement identifier.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>funding_session_id</code></td>
+                <td>string</td>
+                <td>
+                  Funding session identifier.
+                  Currently associated with the
+                  settlement identifier.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>funding</code></td>
+                <td>object</td>
+                <td>
+                  Funding instructions associated
+                  with the selected method.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>pricing_preview</code></td>
+                <td>object | null</td>
+                <td>
+                  Funding pricing information,
+                  when available.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>next_action</code></td>
+                <td>object | null</td>
+                <td>
+                  Applicable customer continuation
+                  instructions.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Funding instructions</h3>
+
+          <p>
+            The following fields describe the normalized
+            funding target when present in the applicable
+            funding instructions.
+          </p>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>funding.network</code></td>
+                <td>string</td>
+                <td>
+                  Network associated with the funding target.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>funding.asset</code></td>
+                <td>string</td>
+                <td>
+                  Digital asset required by the funding target.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>funding.amount</code></td>
+                <td>number</td>
+                <td>
+                  Required funding amount in the
+                  specified asset.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>funding.deposit_address</code></td>
+                <td>string</td>
+                <td>
+                  Destination address associated
+                  with the funding target.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <div class="note">
+
+            <strong>Funding target and customer payment</strong>
+
+            <p>
+              The funding target describes where digital
+              asset funding is required. It does not
+              necessarily describe the customer's fiat
+              payment amount or payment method.
+            </p>
+
+            <p>
+              Applications must follow the applicable
+              customer actions and approved payment
+              instructions rather than assume that
+              every funding target requires a direct
+              customer wallet transfer.
+            </p>
+
+          </div>
+
+          <div class="note warning">
+
+            <strong>Duplicate prevention</strong>
+
+            <p>
+              Existing-session reuse does not establish
+              a general guarantee of safe concurrent
+              requests or unrestricted retries.
+            </p>
+
+            <p>
+              If the result of a creation request is
+              uncertain, retrieve the existing funding
+              session before attempting another
+              financial operation.
+            </p>
+
+          </div>
+
+          <p>
+            See
+            <a href="/developers/api-reference/idempotency.html">
+              Idempotency
+            </a>
+            for safe retry guidance.
+          </p>
+
+        </section>
+
+        <section id="session">
+
+          <h2>Retrieve Funding Session</h2>
+
+          <div class="endpoint">
+
+            <span class="method">POST</span>
+
+            <code>/v2/integrations/execution/funding/session</code>
+
+          </div>
+
+          <p>
+            Retrieve the current funding session
+            and its applicable funding instructions.
+          </p>
+
+          <p>
+            This operation uses POST with a JSON
+            request body but is read-only. It does
+            not create a new funding session or
+            initiate a new payment.
+          </p>
+
+          <h3>Request parameters</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Required</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>settlement_id</code></td>
+                <td>string</td>
+                <td>Yes</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Request</h3>
+
+          <pre data-language="bash"><code>curl --request POST \
+  --url https://unibridge-v2-1066944028362.us-central1.run.app/v2/integrations/execution/funding/session \
+  --header "Authorization: Bearer YOUR_API_KEY" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "settlement_id": "SETTLEMENT_ID"
+  }'</code></pre>
+
+          <h3>Response example</h3>
+
+          <pre data-language="json"><code>{
+  "funding_session_id": "SETTLEMENT_ID",
+  "settlement_id": "SETTLEMENT_ID",
+  "status": "pending_user_funding",
+  "funding": {
+    "network": "polygon",
+    "asset": "USDC",
+    "amount": 25,
+    "deposit_address": "DEPOSIT_ADDRESS"
+  },
+  "expires_at": "2026-12-21T15:00:00.000Z",
+  "pricing_preview": null,
+  "next_action": null
+}</code></pre>
+
+          <h3>Response fields</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>funding_session_id</code></td>
+                <td>string</td>
+                <td>
+                  Existing funding session identifier.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>settlement_id</code></td>
+                <td>string</td>
+                <td>
+                  Associated settlement identifier.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>status</code></td>
+                <td>string</td>
+                <td>
+                  Recorded funding session status.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>funding</code></td>
+                <td>object</td>
+                <td>
+                  Current funding instructions.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>expires_at</code></td>
+                <td>string | null</td>
+                <td>
+                  Funding session expiration timestamp,
+                  when available.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>pricing_preview</code></td>
+                <td>object | null</td>
+                <td>
+                  Funding pricing information,
+                  when available.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>next_action</code></td>
+                <td>object | null</td>
+                <td>
+                  Applicable customer continuation
+                  instructions.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Funding session states</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Meaning</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>pending_user_funding</code></td>
+                <td>
+                  The funding session is awaiting
+                  completion of its funding process.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>funded</code></td>
+                <td>
+                  The funding session has been recorded
+                  as funded. Settlement execution may
+                  still be pending.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <div class="note">
+
+            <strong>Session expiration</strong>
+
+            <p>
+              An expired funding session may no longer
+              be available through this operation.
+            </p>
+
+            <p>
+              Expiration does not independently establish
+              that an associated payment has failed or
+              that funds were not received.
+            </p>
+
+            <p>
+              Retrieve the recorded settlement status
+              before attempting to replace or restart
+              an expired funding flow.
+            </p>
+
+          </div>
+
+        </section>
+
+        <section id="next-action">
+
+          <h2>Customer Actions</h2>
+
+          <p>
+            Some funding methods require additional
+            customer interaction before funding can
+            be completed.
+          </p>
+
+          <p>
+            In funding creation and session retrieval
+            responses, <code>next_action</code> is a
+            structured object or null.
+          </p>
+
+          <h3>Action types</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>step</code></td>
+                <td>
+                  Complete a customer interaction
+                  defined by the applicable
+                  funding method.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>redirect</code></td>
+                <td>
+                  Continue through an applicable
+                  customer-facing URL.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>await_confirmation</code></td>
+                <td>
+                  Await confirmation of the
+                  applicable funding process.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Action example</h3>
+
+          <pre data-language="json"><code>{
+  "next_action": {
+    "type": "await_confirmation",
+    "step": null,
+    "url": null,
+    "label": null,
+    "blocking": true
+  }
+}</code></pre>
+
+          <h3>Action fields</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>type</code></td>
+                <td>string</td>
+                <td>
+                  Normalized action type.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>step</code></td>
+                <td>string | null</td>
+                <td>
+                  Required step identifier for
+                  a step-based action.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>url</code></td>
+                <td>string | null</td>
+                <td>
+                  Applicable continuation URL
+                  for a redirect action.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>label</code></td>
+                <td>string | null</td>
+                <td>
+                  Optional action label.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>blocking</code></td>
+                <td>boolean</td>
+                <td>
+                  Indicates whether the action
+                  is marked as blocking.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <div class="note">
+
+            <strong>Method-specific actions</strong>
+
+            <p>
+              Additional action metadata may be
+              present in actual responses.
+              Its interpretation depends on the
+              applicable funding method specification.
+            </p>
+
+            <p>
+              Applications should not assume that
+              every action can be completed using
+              only the common fields listed above.
+            </p>
+
+            <p>
+              Do not expose privileged API credentials
+              or log sensitive action metadata.
+            </p>
+
+            <p>
+              A null <code>next_action</code> does not
+              independently establish funding completion.
+            </p>
+
+          </div>
+
+          <p>
+            Recovery responses use a different
+            <code>next_action</code> representation.
+            See
+            <a href="#recover">Recover Funding</a>.
+          </p>
+
+          <p>
+            See the
+            <a href="/developers/fiat-onramp/#funding-flow">
+              Fiat On-ramp funding flow
+            </a>
+            for the integration sequence.
+          </p>
+
+        </section>
+
+        <section id="address-state">
+
+          <h2>Funding Address State</h2>
+
+          <div class="endpoint">
+
+            <span class="method">POST</span>
+
+            <code>/v2/integrations/execution/funding/address-state</code>
+
+          </div>
+
+          <p>
+            Retrieve the current address and balance
+            information for an applicable funding
+            source associated with an existing
+            funding session.
+          </p>
+
+          <p>
+            This operation is applicable only when
+            a supported funding source address
+            can be resolved for the session.
+          </p>
+
+          <h3>Request parameters</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Required</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>settlement_id</code></td>
+                <td>string</td>
+                <td>Yes</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Request</h3>
+
+          <pre data-language="bash"><code>curl --request POST \
+  --url https://unibridge-v2-1066944028362.us-central1.run.app/v2/integrations/execution/funding/address-state \
+  --header "Authorization: Bearer YOUR_API_KEY" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "settlement_id": "SETTLEMENT_ID"
+  }'</code></pre>
+
+          <h3>Response example</h3>
+
+          <pre data-language="json"><code>{
+  "ok": true,
+  "settlement_id": "SETTLEMENT_ID",
+  "funding_session_id": "SETTLEMENT_ID",
+  "status": "pending_user_funding",
+  "funding_source": {
+    "address": "FUNDING_SOURCE_ADDRESS",
+    "network": "polygon",
+    "asset": "USDC",
+    "token_contract": "TOKEN_CONTRACT_ADDRESS",
+    "token_decimals": 6
+  },
+  "balances": {
+    "native": {
+      "raw": "0"
+    },
+    "token": {
+      "raw": "25000000",
+      "formatted": "25.0",
+      "decimals": 6
+    }
+  }
+}</code></pre>
+
+          <h3>Response fields</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>ok</code></td>
+                <td>boolean</td>
+                <td>
+                  Successful operation indicator.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>settlement_id</code></td>
+                <td>string</td>
+                <td>
+                  Associated settlement identifier.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>funding_session_id</code></td>
+                <td>string</td>
+                <td>
+                  Associated funding session identifier.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>status</code></td>
+                <td>string | null</td>
+                <td>
+                  Recorded funding session status.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>funding_source</code></td>
+                <td>object</td>
+                <td>
+                  Resolved funding source information.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>balances</code></td>
+                <td>object</td>
+                <td>
+                  Observed native and applicable
+                  token balances.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Funding source fields</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>address</code></td>
+                <td>string</td>
+                <td>
+                  Address inspected by this operation.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>network</code></td>
+                <td>string</td>
+                <td>
+                  Network associated with the address.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>asset</code></td>
+                <td>string | null</td>
+                <td>
+                  Associated asset, when available.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>token_contract</code></td>
+                <td>string | null</td>
+                <td>
+                  Applicable token contract address.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>token_decimals</code></td>
+                <td>integer | null</td>
+                <td>
+                  Token decimal precision,
+                  when available.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Balance representation</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>balances.native.raw</code></td>
+                <td>string</td>
+                <td>
+                  Native asset balance expressed
+                  as a raw integer string.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>balances.token</code></td>
+                <td>object | null</td>
+                <td>
+                  Token balance information when
+                  a token contract is applicable.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>balances.token.raw</code></td>
+                <td>string</td>
+                <td>
+                  Token balance expressed as
+                  a raw integer string.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>balances.token.formatted</code></td>
+                <td>string</td>
+                <td>
+                  Token balance adjusted for
+                  the decimal precision used.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>balances.token.decimals</code></td>
+                <td>integer</td>
+                <td>
+                  Decimal precision used for
+                  token balance formatting.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <div class="note">
+
+            <p>
+              Raw balance values are integer strings.
+              Preserve their precision rather than
+              converting them directly into floating-point
+              numbers.
+            </p>
+
+            <p>
+              The token balance object is null
+              when no token contract is applicable.
+            </p>
+
+            <p>
+              Formatted balances depend on the token
+              decimal precision used by the operation
+              and should not be treated as independent
+              settlement verification.
+            </p>
+
+          </div>
+
+          <div class="note warning">
+
+            <strong>Address balances are not payment confirmation</strong>
+
+            <p>
+              An observed address balance does not
+              independently establish that a particular
+              transaction has been funded or completed.
+            </p>
+
+            <p>
+              The inspected funding source address
+              is not necessarily the same as the
+              funding target deposit address.
+            </p>
+
+            <p>
+              This operation performs live network
+              reads. Use the transaction status interface
+              for routine monitoring instead of repeatedly
+              requesting address balances.
+            </p>
+
+          </div>
+
+          <p>
+            See
+            <a href="/developers/api-reference/status.html">
+              Status &amp; Polling
+            </a>.
+          </p>
+
+        </section>
+
+        <section id="recover">
+
+          <h2>Recover Funding</h2>
+
+          <div class="endpoint">
+
+            <span class="method">POST</span>
+
+            <code>/v2/integrations/execution/funding/recover</code>
+
+          </div>
+
+          <p>
+            Attempt to recover an existing funding
+            flow when the application has been
+            interrupted or the recorded funding
+            outcome requires reconciliation.
+          </p>
+
+          <p>
+            Recovery evaluates the existing settlement
+            and funding session and may update
+            settlement state when applicable.
+          </p>
+
+          <p>
+            Recovery does not independently confirm
+            an unverified payment or submit settlement
+            execution.
+          </p>
+
+          <h3>Request parameters</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Required</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>settlement_id</code></td>
+                <td>string</td>
+                <td>Yes</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Request</h3>
+
+          <pre data-language="bash"><code>curl --request POST \
+  --url https://unibridge-v2-1066944028362.us-central1.run.app/v2/integrations/execution/funding/recover \
+  --header "Authorization: Bearer YOUR_API_KEY" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "settlement_id": "SETTLEMENT_ID"
+  }'</code></pre>
+
+          <h3>Response example</h3>
+
+          <pre data-language="json"><code>{
+  "ok": true,
+  "settlement_id": "SETTLEMENT_ID",
+  "settlement_status": "waiting_ramp_payment",
+  "funding_session_status": "pending_user_funding",
+  "funding_detected": false,
+  "recovered_transition": false,
+  "next_action": "await_funding"
+}</code></pre>
+
+          <h3>Response fields</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>ok</code></td>
+                <td>boolean</td>
+                <td>
+                  Successful recovery operation indicator.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>settlement_id</code></td>
+                <td>string</td>
+                <td>
+                  Associated settlement identifier.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>settlement_status</code></td>
+                <td>string | null</td>
+                <td>
+                  Recorded settlement status after
+                  the recovery evaluation.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>funding_session_status</code></td>
+                <td>string | null</td>
+                <td>
+                  Funding session status observed
+                  during recovery.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>funding_detected</code></td>
+                <td>boolean</td>
+                <td>
+                  Indicates whether a positive native
+                  or token balance was observed during
+                  the applicable recovery evaluation.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>recovered_transition</code></td>
+                <td>boolean</td>
+                <td>
+                  Indicates whether recovery advanced
+                  a lagging settlement after funding
+                  had already been recorded as confirmed.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>next_action</code></td>
+                <td>string</td>
+                <td>
+                  Recovery-specific continuation
+                  indicator.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Recovery continuation indicators</h3>
+
+          <p>
+            Unlike the structured customer action object
+            returned by funding creation and session
+            retrieval, recovery returns
+            <code>next_action</code> as a string.
+          </p>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Value</th>
+                <th>Meaning</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>await_funding</code></td>
+                <td>
+                  Funding remains pending.
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <code>funding_detected_needs_confirmation</code>
+                </td>
+                <td>
+                  A positive balance was detected,
+                  but funding still requires confirmation.
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <code>ready_for_execution_submission</code>
+                </td>
+                <td>
+                  The recorded state indicates readiness
+                  for the applicable execution submission.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>execution_submitted</code></td>
+                <td>
+                  Settlement execution has been submitted.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>execution_in_progress</code></td>
+                <td>
+                  Settlement execution is in progress.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>await_execution_result</code></td>
+                <td>
+                  Await the recorded execution outcome.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>completed</code></td>
+                <td>
+                  The settlement is recorded as completed.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>failed</code></td>
+                <td>
+                  The settlement is recorded as failed.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>unknown</code></td>
+                <td>
+                  No specific recovery continuation
+                  was determined.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <div class="note">
+
+            <strong>Funding detection</strong>
+
+            <p>
+              A true <code>funding_detected</code> value
+              does not establish that the required amount
+              or asset has been received.
+            </p>
+
+            <p>
+              A false value does not independently prove
+              that no payment occurred. Balance inspection
+              may be unavailable or inapplicable to the
+              current funding session.
+            </p>
+
+          </div>
+
+          <div class="note warning">
+
+            <strong>Recovery is not a status query</strong>
+
+            <p>
+              Recovery may change transaction state.
+              Do not use this operation as a routine
+              polling mechanism or assume unrestricted
+              retries are safe.
+            </p>
+
+            <p>
+              A successful recovery response does
+              not necessarily mean that the funding
+              or settlement has completed.
+            </p>
+
+            <p>
+              Recovery continuation indicators do not
+              replace the applicable execution requirements
+              or authorization checks.
+            </p>
+
+          </div>
+
+          <p>
+            Retrieve the recorded transaction status
+            after recovery and continue according
+            to the applicable funding state.
+          </p>
+
+        </section>
+
+        <section id="errors">
+
+          <h2>Funding Errors</h2>
+
+          <p>
+            Funding operations may return validation,
+            availability, state, authorization,
+            or processing errors.
+          </p>
+
+          <h3>Missing settlement identifier</h3>
+
+          <p>
+            Funding session retrieval explicitly
+            returns HTTP 400 when a valid settlement
+            identifier is not supplied.
+          </p>
+
+          <pre data-language="json"><code>{
+  "error": "missing_settlement_id"
+}</code></pre>
+
+          <p>
+            Funding address state and recovery also
+            validate the settlement identifier and
+            may return a structured HTTP 400 response.
+          </p>
+
+          <pre data-language="json"><code>{
+  "error": {
+    "code": "missing_settlement_id",
+    "message": "missing_settlement_id",
+    "status": 400
+  }
+}</code></pre>
+
+          <h3>Funding session availability</h3>
+
+          <p>
+            Funding operations may fail when the
+            requested session does not exist,
+            has expired, is not active, or lacks
+            the required funding information.
+          </p>
+
+          <p>
+            Error mapping is not uniform across
+            all funding operations. Applications
+            must not assume that every unavailable
+            session returns HTTP 404 or that every
+            expired session returns HTTP 410.
+          </p>
+
+          <h3>Handling uncertain outcomes</h3>
+
+          <p>
+            A server error or interrupted response
+            does not establish that a financial
+            operation was not processed.
+          </p>
+
+          <p>
+            Preserve the settlement identifier,
+            retrieve the available transaction state,
+            and follow the applicable recovery process
+            before attempting a replacement operation.
+          </p>
+
+          <div class="grid">
+
+            <article class="card">
+
+              <h3>Error Handling</h3>
+
+              <p>
+                Handle HTTP errors, rate limits,
+                and uncertain request outcomes.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/errors.html"
+              >
+                Read Errors
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Transaction Monitoring</h3>
+
+              <p>
+                Retrieve recorded transaction
+                status using controlled polling.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/status.html"
+              >
+                Read Status &amp; Polling
+              </a>
+
+            </article>
+
+          </div>
+
+        </section>
+
+        <nav
+          class="pager"
+          aria-label="Documentation pagination"
+          data-developers-pager
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <footer class="developers-footer">
+
+    <div class="footer-inner">
+
+      <span>
+        &copy; <span data-current-year>2026</span> UniBridge
+      </span>
+
+      <nav
+        class="footer-links"
+        aria-label="Footer navigation"
+      >
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a href="/developers/api-reference/">
+          API Reference
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
