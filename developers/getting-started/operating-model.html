@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,7 +11,7 @@
 
   <meta
     name="description"
-    content="Understand the UniBridge operating model, participant responsibilities, and transaction lifecycle."
+    content="Understand the UniBridge operating model, integration models, customer relationships, regulatory responsibilities, and transaction lifecycle."
   >
 
   <title>Operating Model | UniBridge Developers</title>
@@ -81,6 +82,10 @@
           aria-current="location"
         >
           Guides
+        </a>
+
+        <a href="/developers/api-reference/">
+          API Reference
         </a>
 
         <a href="/">
@@ -232,6 +237,14 @@
             Roles &amp; Responsibilities
           </a>
 
+          <a class="nav-link" href="#regulatory-model">
+            Regulatory &amp; Customer Relationship
+          </a>
+
+          <a class="nav-link" href="#integration-models">
+            Integration Models
+          </a>
+
           <a class="nav-link" href="#lifecycle">
             Transaction Lifecycle
           </a>
@@ -336,10 +349,55 @@
 
           <p>
             Partners integrate the capabilities they need
-            through a common integration model, without
+            through supported integration models, without
             maintaining separate integrations with every
             underlying infrastructure provider.
           </p>
+
+          <p>
+            The operating model distinguishes between
+            three independent aspects of an integration.
+          </p>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Integration model</h3>
+
+              <p>
+                How the partner accesses UniBridge
+                capabilities and presents financial
+                experiences to its customers.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Regulatory model</h3>
+
+              <p>
+                The applicable regulatory framework
+                and allocation of responsibilities
+                between participating entities.
+              </p>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Customer relationship</h3>
+
+              <p>
+                The entity responsible for the
+                contractual financial relationship
+                with the end customer.
+              </p>
+
+            </article>
+
+          </div>
 
           <div class="note">
 
@@ -374,8 +432,8 @@
               <thead>
 
                 <tr>
-                  <th>Participant</th>
-                  <th>Role</th>
+                  <th scope="col">Participant</th>
+                  <th scope="col">Role</th>
                 </tr>
 
               </thead>
@@ -390,7 +448,8 @@
                     Integration interfaces,
                     financial coordination,
                     transaction status information,
-                    and integration support.
+                    and integration support within
+                    the agreed operating arrangement.
                   </td>
 
                 </tr>
@@ -400,9 +459,11 @@
                   <td>Partner</td>
 
                   <td>
-                    Product integration and
-                    customer-facing responsibilities
-                    under the agreed integration model.
+                    Product integration, customer
+                    relationships, and the financial
+                    and regulatory responsibilities
+                    assigned to the partner under
+                    the applicable operating arrangement.
                   </td>
 
                 </tr>
@@ -414,7 +475,21 @@
                   <td>
                     Payment processing, custody where
                     required, and financial execution
-                    within their respective roles.
+                    within their respective roles
+                    and regulatory permissions.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>End customer</td>
+
+                  <td>
+                    The individual or business using
+                    the financial service and completing
+                    the applicable authorization,
+                    verification, or payment requirements.
                   </td>
 
                 </tr>
@@ -440,7 +515,215 @@
         </section>
 
 
-        <!-- 03 — Transaction Lifecycle -->
+        <!-- 03 — Regulatory & Customer Relationship -->
+
+        <section
+          class="card"
+          id="regulatory-model"
+        >
+
+          <h2>Regulatory &amp; Customer Relationship</h2>
+
+          <p>
+            UniBridge provides financial infrastructure
+            to partners under operating arrangements
+            appropriate to the financial capability,
+            market, and applicable regulatory requirements.
+          </p>
+
+          <h3>Partner-led financial services</h3>
+
+          <p>
+            In markets operating under a licensed
+            partner model, the partner provides
+            the regulated financial service to its
+            customers within the scope of its
+            applicable permissions.
+          </p>
+
+          <p>
+            The partner retains the contractual
+            financial relationship with its customers
+            and the regulatory responsibilities
+            associated with its role.
+          </p>
+
+          <p>
+            UniBridge provides the agreed infrastructure
+            and coordination capabilities, subject to
+            its own applicable obligations and those
+            of the participating financial providers.
+          </p>
+
+          <h3>Customer identity and ownership</h3>
+
+          <p>
+            Customer identity within the infrastructure,
+            transaction ownership, and the contractual
+            financial relationship are distinct concepts.
+          </p>
+
+          <p>
+            Creating or resolving a customer record
+            within UniBridge does not, by itself,
+            establish or transfer the contractual
+            financial relationship with that customer.
+          </p>
+
+          <h3>Regulatory eligibility</h3>
+
+          <p>
+            Access to a financial capability depends
+            on the applicable market, regulatory
+            permissions, partner eligibility, and
+            approved operating arrangements.
+          </p>
+
+          <p>
+            A partner's regulatory permissions do not
+            automatically extend to UniBridge or other
+            financial participants. Each entity must
+            operate within its own applicable legal
+            and regulatory requirements.
+          </p>
+
+          <div class="note">
+
+            Non-custodial infrastructure does not,
+            by itself, determine regulatory status.
+
+            Additional customer relationships,
+            disclosures, authorizations, or verification
+            requirements may apply where required by
+            law or participating financial providers.
+
+          </div>
+
+        </section>
+
+
+        <!-- 04 — Integration Models -->
+
+        <section
+          class="card"
+          id="integration-models"
+        >
+
+          <h2>Integration Models</h2>
+
+          <p>
+            UniBridge distinguishes between three
+            integration models for accessing its
+            financial infrastructure.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">Customer experience</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Direct API</td>
+
+                  <td>
+                    The partner builds and operates
+                    its own customer interface using
+                    supported UniBridge APIs.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Hosted</td>
+
+                  <td>
+                    The customer uses a supported
+                    UniBridge-hosted financial interface
+                    outside the partner's application
+                    interface.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Embedded</td>
+
+                  <td>
+                    A supported UniBridge financial
+                    interface is presented within
+                    the partner's own application.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Integration independence</h3>
+
+          <p>
+            The integration model determines how
+            the financial experience is delivered.
+            It does not, by itself, determine the
+            regulatory model or the contractual
+            financial relationship with the customer.
+          </p>
+
+          <p>
+            Under a licensed partner arrangement,
+            hosting or embedding a UniBridge interface
+            does not, by itself, transfer the partner's
+            customer relationship or regulatory
+            responsibilities to UniBridge.
+          </p>
+
+          <p>
+            Where a partner uses multiple integration
+            models, customer identity, transaction
+            ownership, and authorization must remain
+            consistent with the approved operating
+            arrangement.
+          </p>
+
+          <p>
+            External bank authorization, identity
+            verification, and provider-specific
+            interactions may be required within
+            any integration model.
+          </p>
+
+          <div class="note">
+
+            Integration models share the underlying
+            financial infrastructure.
+
+            Availability is capability-specific and
+            depends on the supported integration
+            contract, partner authorization, and
+            approved operating arrangement.
+
+          </div>
+
+        </section>
+
+
+        <!-- 05 — Transaction Lifecycle -->
 
         <section
           class="card"
@@ -549,7 +832,7 @@
         </section>
 
 
-        <!-- 04 — Getting Connected -->
+        <!-- 06 — Getting Connected -->
 
         <section
           class="card"
@@ -561,14 +844,22 @@
           <p>
             Choose the financial capability and
             integration model that fit your product.
-            Review its requirements before proceeding
-            with integration and testing.
+            Review the applicable operating arrangement
+            and integration requirements before
+            proceeding with integration and testing.
           </p>
 
           <p>
             Availability and production access depend
             on supported markets, partner configuration,
-            and operational and compliance requirements.
+            regulatory eligibility, and operational
+            and compliance requirements.
+          </p>
+
+          <p>
+            Access to one capability, market, or
+            integration model does not automatically
+            authorize access to others.
           </p>
 
           <a
