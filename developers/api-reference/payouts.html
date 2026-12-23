@@ -1,0 +1,2291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="UniBridge Global Payouts API reference for creating payout routes, retrieving transaction information and tracking local payout execution."
+  >
+
+  <title>Payouts API | UniBridge API Reference</title>
+
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+  <!-- Shared Developer Header -->
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+
+        <a href="/developers/">
+          Overview
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a
+          href="/developers/api-reference/"
+          class="active"
+          aria-current="location"
+        >
+          API Reference
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-controls="developers-sidebar"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+
+    </div>
+
+  </header>
+
+  <!-- Documentation Shell -->
+
+  <div class="docs-shell">
+
+    <aside
+      class="docs-sidebar"
+      id="developers-sidebar"
+      aria-label="API reference navigation"
+    >
+
+      <div class="docs-topbar">
+
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-close
+          aria-label="Close developer navigation"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <strong>Navigation</strong>
+
+      </div>
+
+      <div class="docs-brand">
+
+        <div class="docs-brand-text">
+
+          <span class="docs-brand-title">
+            UniBridge API Reference
+          </span>
+
+          <span class="docs-brand-subtitle">
+            Technical documentation
+          </span>
+
+        </div>
+
+      </div>
+
+      <nav
+        aria-label="Developer platform navigation"
+        data-developers-mobile-navigation
+      ></nav>
+
+      <a
+        class="docs-back-home"
+        href="/developers/"
+      >
+        &larr; Developers Home
+      </a>
+
+      <!-- Shared Navigation Registry -->
+
+      <nav
+        data-developers-navigation
+        aria-label="API reference"
+      >
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            API Reference
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/"
+          >
+            API Overview
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/authentication.html"
+          >
+            Authentication
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/errors.html"
+          >
+            Errors
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/status.html"
+          >
+            Status &amp; Polling
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            API Resources
+          </div>
+
+          <a
+            class="nav-link active"
+            href="/developers/api-reference/payouts.html"
+            aria-current="page"
+          >
+            Payouts
+          </a>
+
+        </div>
+
+      </nav>
+
+      <!-- Page-specific Navigation -->
+
+      <nav aria-label="On this page">
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a class="nav-link" href="#overview">
+            Overview
+          </a>
+
+          <a class="nav-link" href="#authentication">
+            Authentication
+          </a>
+
+          <a class="nav-link" href="#create">
+            Create payout route
+          </a>
+
+          <a class="nav-link" href="#get">
+            Retrieve payout route
+          </a>
+
+          <a class="nav-link" href="#list">
+            List payout routes
+          </a>
+
+          <a class="nav-link" href="#funding">
+            Funding
+          </a>
+
+          <a class="nav-link" href="#statuses">
+            Transaction statuses
+          </a>
+
+          <a class="nav-link" href="#errors">
+            Errors
+          </a>
+
+          <a class="nav-link" href="#recovery">
+            Recovery and reconciliation
+          </a>
+
+        </div>
+
+      </nav>
+
+    </aside>
+
+    <div
+      class="docs-overlay"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Main Documentation -->
+
+    <main
+      class="docs-main"
+      id="main-content"
+      tabindex="-1"
+    >
+
+      <div class="docs-content">
+
+        <nav
+          class="breadcrumbs"
+          data-developers-breadcrumbs
+          aria-label="Breadcrumb"
+        >
+
+          <a href="/developers/">
+            Developers
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <a href="/developers/api-reference/">
+            API Reference
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">
+            Payouts
+          </span>
+
+        </nav>
+
+        <!-- Hero -->
+
+        <section class="hero">
+
+          <span class="eyebrow">
+            API Resources
+          </span>
+
+          <h1>Payouts API</h1>
+
+          <p>
+            Create cross-border payout routes,
+            retrieve transaction information and
+            track local payout execution through
+            a unified UniBridge contract.
+          </p>
+
+          <div class="hero-actions">
+
+            <span class="tag">
+              REST API
+            </span>
+
+            <span class="tag">
+              Server-to-server
+            </span>
+
+            <span class="tag">
+              Partner-scoped transactions
+            </span>
+
+          </div>
+
+        </section>
+
+        <!-- Overview -->
+
+        <section id="overview">
+
+          <h2>Overview</h2>
+
+          <p>
+            The Payouts API enables approved partners
+            to create and track payout routes using
+            supported funding configurations and
+            local payout rails.
+          </p>
+
+          <p>
+            Each successfully created payout route
+            receives a UniBridge transaction reference
+            that can be used throughout its lifecycle.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Method</th>
+                  <th scope="col">Endpoint</th>
+                  <th scope="col">Operation</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>POST</td>
+
+                  <td>
+                    <code>/v2/partner/routes</code>
+                  </td>
+
+                  <td>
+                    <a href="#create">
+                      Create payout route
+                    </a>
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>GET</td>
+
+                  <td>
+                    <code>/v2/partner/routes/:route_id</code>
+                  </td>
+
+                  <td>
+                    <a href="#get">
+                      Retrieve payout route
+                    </a>
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>GET</td>
+
+                  <td>
+                    <code>/v2/partner/routes</code>
+                  </td>
+
+                  <td>
+                    <a href="#list">
+                      List payout routes
+                    </a>
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="note">
+
+            <strong>Integration scope</strong>
+
+            <p>
+              Use the API base URL, credentials,
+              markets and transaction capabilities
+              assigned to your approved partner
+              integration.
+            </p>
+
+            <p>
+              Examples in this reference illustrate
+              the request and response structure.
+              They do not establish live market
+              availability or production authorization.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Authentication -->
+
+        <section id="authentication">
+
+          <h2>Authentication</h2>
+
+          <p>
+            Payout route creation and read operations
+            use different partner authentication
+            mechanisms.
+          </p>
+
+          <h3>Create requests</h3>
+
+          <p>
+            Route creation requires a partner identifier
+            and an HMAC signature generated using the
+            assigned partner signing secret.
+          </p>
+
+          <pre><code class="language-http">Content-Type: application/json
+x-ub-partner-id: PARTNER_ID
+x-ub-signature: HMAC_SHA256_HEX_SIGNATURE</code></pre>
+
+          <p>
+            Generate the signature over the exact
+            JSON request body transmitted to the API.
+            Serialize the payload once, sign that
+            serialized value and send the same value
+            as the HTTP request body.
+          </p>
+
+          <h3>Signing example</h3>
+
+          <pre><code class="language-javascript">import { createHmac } from "node:crypto";
+
+const body = JSON.stringify(payload);
+
+const signature = createHmac(
+  "sha256",
+  process.env.UNIBRIDGE_PARTNER_SECRET
+)
+  .update(body, "utf8")
+  .digest("hex");
+
+const response = await fetch(
+  `${process.env.UNIBRIDGE_API_BASE_URL}/v2/partner/routes`,
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-ub-partner-id":
+        process.env.UNIBRIDGE_PARTNER_ID,
+      "x-ub-signature": signature
+    },
+    body
+  }
+);
+
+const result = await response.json();</code></pre>
+
+          <h3>Read requests</h3>
+
+          <p>
+            Route retrieval and listing require the
+            partner identifier and the assigned
+            partner read token.
+          </p>
+
+          <pre><code class="language-http">x-ub-partner-id: PARTNER_ID
+Authorization: Bearer PARTNER_READ_TOKEN</code></pre>
+
+          <div class="note warning">
+
+            <strong>Keep credentials server-side.</strong>
+
+            <p>
+              Do not expose signing secrets or partner
+              read tokens in browser applications,
+              mobile application bundles or public
+              repositories.
+            </p>
+
+            <p>
+              A partner read token is distinct from
+              an HMAC signing secret and from other
+              UniBridge API credential types.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Create Payout Route -->
+
+        <section id="create">
+
+          <h2>Create payout route</h2>
+
+          <div class="endpoint">
+
+            <span class="method">POST</span>
+
+            <code>/v2/partner/routes</code>
+
+          </div>
+
+          <p>
+            Create a payout route for an identified
+            customer and a specified destination.
+          </p>
+
+          <p>
+            UniBridge resolves eligible routes,
+            selects the requested or available route,
+            creates the transaction and prepares its
+            associated funding session.
+          </p>
+
+          <h3>Request body</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Required</th>
+                  <th scope="col">Description</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    <code>external_customer_id</code>
+                  </td>
+
+                  <td>string</td>
+
+                  <td>Yes</td>
+
+                  <td>
+                    Stable customer identifier within
+                    the authenticated partner's namespace.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>external_reference</code>
+                  </td>
+
+                  <td>string</td>
+
+                  <td>Yes</td>
+
+                  <td>
+                    Partner-defined transaction reference
+                    used for correlation and reconciliation.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>source_country</code>
+                  </td>
+
+                  <td>string</td>
+
+                  <td>Yes</td>
+
+                  <td>
+                    Source market country code.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>destination_country</code>
+                  </td>
+
+                  <td>string</td>
+
+                  <td>Yes</td>
+
+                  <td>
+                    Destination market country code.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>amount</code>
+                  </td>
+
+                  <td>number or numeric string</td>
+
+                  <td>Yes</td>
+
+                  <td>
+                    Positive requested transaction amount.
+                    Its monetary interpretation follows
+                    the approved integration configuration.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>destination</code>
+                  </td>
+
+                  <td>object</td>
+
+                  <td>Yes</td>
+
+                  <td>
+                    Beneficiary and payout destination
+                    details required by the selected rail.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>payout_rail</code>
+                  </td>
+
+                  <td>string</td>
+
+                  <td>No</td>
+
+                  <td>
+                    Preferred local payout rail.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p>
+            The fields above describe the recommended
+            request structure. Destination-specific
+            requirements depend on the selected
+            market and payout rail.
+          </p>
+
+          <h3>Example request</h3>
+
+          <pre><code class="language-json">{
+  "external_customer_id": "customer_001",
+  "external_reference": "payout_001",
+  "source_country": "US",
+  "destination_country": "BR",
+  "amount": "100.00",
+  "payout_rail": "pix",
+  "destination": {
+    "rail": "pix",
+    "pix_key": "recipient@example.com"
+  }
+}</code></pre>
+
+          <p>
+            The example illustrates a PIX destination.
+            Use valid beneficiary details and the
+            destination schema approved for your
+            integration.
+          </p>
+
+          <h3>Route selection</h3>
+
+          <p>
+            If a valid selectable route identifier
+            is supplied through the approved integration
+            flow, UniBridge attempts to select that route.
+          </p>
+
+          <p>
+            Otherwise, when a preferred payout rail
+            is supplied, UniBridge selects the first
+            available route matching that rail.
+          </p>
+
+          <p>
+            If neither is supplied, UniBridge selects
+            the first available eligible route.
+          </p>
+
+          <h3>Example response</h3>
+
+          <p>
+            HTTP 200 OK
+          </p>
+
+          <pre><code class="language-json">{
+  "ok": true,
+  "route_id": "sett_example_001",
+  "external_reference": "payout_001",
+  "status": "funding_pending",
+  "stage": "funding",
+  "route": {
+    "source_country": "US",
+    "destination_country": "BR",
+    "payout_rail": "pix",
+    "asset": "USDT",
+    "network": "polygon"
+  },
+  "funding": {
+    "method": "sender",
+    "widget_url": null,
+    "expires_at": null
+  },
+  "console_url": "/routes/sett_example_001"
+}</code></pre>
+
+          <h3>Response fields</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Description</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    <code>ok</code>
+                  </td>
+
+                  <td>
+                    Indicates successful route creation.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>route_id</code>
+                  </td>
+
+                  <td>
+                    UniBridge transaction reference.
+                    Preserve this identifier for
+                    subsequent operations.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>external_reference</code>
+                  </td>
+
+                  <td>
+                    Transaction reference supplied
+                    by the partner.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>status</code>
+                  </td>
+
+                  <td>
+                    Normalized transaction status.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>stage</code>
+                  </td>
+
+                  <td>
+                    Current lifecycle stage.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>route</code>
+                  </td>
+
+                  <td>
+                    Selected route information,
+                    including markets, payout rail
+                    and route-level asset and network.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>funding</code>
+                  </td>
+
+                  <td>
+                    Funding session summary and
+                    conditional funding URL.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>console_url</code>
+                  </td>
+
+                  <td>
+                    Relative or absolute route
+                    console URL, depending on
+                    deployment configuration.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="note warning">
+
+            <strong>Route creation is not funding confirmation.</strong>
+
+            <p>
+              A successful response does not mean
+              that funding has been received or that
+              the payout has been completed.
+            </p>
+
+            <p>
+              Route-level asset and network fields
+              must not be used as a substitute for
+              transaction-specific funding instructions.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Retrieve Payout Route -->
+
+        <section id="get">
+
+          <h2>Retrieve payout route</h2>
+
+          <div class="endpoint">
+
+            <span class="method">GET</span>
+
+            <code>/v2/partner/routes/:route_id</code>
+
+          </div>
+
+          <p>
+            Retrieve the current transaction view
+            for a payout route belonging to the
+            authenticated partner.
+          </p>
+
+          <h3>Path parameters</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Parameter</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Required</th>
+                  <th scope="col">Description</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    <code>route_id</code>
+                  </td>
+
+                  <td>string</td>
+
+                  <td>Yes</td>
+
+                  <td>
+                    UniBridge transaction reference
+                    returned by route creation.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Example request</h3>
+
+          <pre><code class="language-http">GET /v2/partner/routes/sett_example_001
+x-ub-partner-id: PARTNER_ID
+Authorization: Bearer PARTNER_READ_TOKEN</code></pre>
+
+          <h3>Example response</h3>
+
+          <p>
+            HTTP 200 OK
+          </p>
+
+          <pre><code class="language-json">{
+  "ok": true,
+  "route": {
+    "route_id": "sett_example_001",
+    "external_reference": "payout_001",
+    "status": "funding_pending",
+    "stage": "funding",
+    "source_country": "US",
+    "destination_country": "BR",
+    "payout_rail": "pix",
+    "created_at": "2026-01-01T12:00:00.000Z",
+    "updated_at": "2026-01-01T12:00:00.000Z"
+  },
+  "funding": {
+    "status": "pending",
+    "method": "sender",
+    "asset": "USDT",
+    "network": "polygon",
+    "widget_url": null,
+    "expires_at": null
+  },
+  "execution": {
+    "status": null
+  },
+  "payout": {
+    "status": "pending",
+    "evidence_status": "not_available"
+  },
+  "attention_required": false,
+  "mode": "pilot",
+  "timeline": [
+    {
+      "key": "route_locked",
+      "label": "Route locked",
+      "status": "completed",
+      "time": "2026-01-01T12:00:00.000Z"
+    },
+    {
+      "key": "funding",
+      "label": "Funding",
+      "status": "active",
+      "time": null
+    },
+    {
+      "key": "execution",
+      "label": "Local execution",
+      "status": "pending",
+      "time": null
+    },
+    {
+      "key": "payout",
+      "label": "Payout",
+      "status": "pending",
+      "time": null
+    }
+  ]
+}</code></pre>
+
+          <h3>Transaction view</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Description</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    <code>route</code>
+                  </td>
+
+                  <td>
+                    Transaction identifiers, normalized
+                    status, lifecycle stage, markets,
+                    payout rail and timestamps.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>funding</code>
+                  </td>
+
+                  <td>
+                    Funding summary, including status,
+                    method and available funding
+                    session information.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>execution</code>
+                  </td>
+
+                  <td>
+                    Simplified execution status.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>payout</code>
+                  </td>
+
+                  <td>
+                    Payout status and completion
+                    evidence indicator.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>attention_required</code>
+                  </td>
+
+                  <td>
+                    Indicates whether the transaction
+                    is in a review or failure stage.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>mode</code>
+                  </td>
+
+                  <td>
+                    Transaction mode label.
+                    This field does not independently
+                    establish environment authorization.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>timeline</code>
+                  </td>
+
+                  <td>
+                    Transaction lifecycle summary
+                    suitable for status presentation.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Execution status</h3>
+
+          <p>
+            The execution summary may contain
+            <code>submitted</code>,
+            <code>completed</code> or
+            <code>null</code>.
+          </p>
+
+          <p>
+            Use <code>route.status</code> and
+            <code>route.stage</code> as the primary
+            transaction lifecycle indicators.
+          </p>
+
+          <h3>Payout evidence</h3>
+
+          <p>
+            The <code>payout.evidence_status</code>
+            field indicates whether the transaction
+            has reached the normalized completed
+            payout status.
+          </p>
+
+          <p>
+            This field does not itself contain
+            a receipt or independently verified
+            proof of beneficiary delivery.
+          </p>
+
+          <div class="note">
+
+            <strong>Partner ownership</strong>
+
+            <p>
+              Route retrieval is scoped to the
+              authenticated partner.
+            </p>
+
+            <p>
+              A route that does not exist or does
+              not belong to the authenticated partner
+              returns a route-not-found error.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- List Payout Routes -->
+
+        <section id="list">
+
+          <h2>List payout routes</h2>
+
+          <div class="endpoint">
+
+            <span class="method">GET</span>
+
+            <code>/v2/partner/routes</code>
+
+          </div>
+
+          <p>
+            Retrieve a limited collection of
+            transaction views belonging to the
+            authenticated partner.
+          </p>
+
+          <h3>Query parameters</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Parameter</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Default</th>
+                  <th scope="col">Description</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    <code>limit</code>
+                  </td>
+
+                  <td>integer</td>
+
+                  <td>25</td>
+
+                  <td>
+                    Maximum number of records
+                    requested. Use a positive
+                    integer between 1 and 50.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Example request</h3>
+
+          <pre><code class="language-http">GET /v2/partner/routes?limit=25
+x-ub-partner-id: PARTNER_ID
+Authorization: Bearer PARTNER_READ_TOKEN</code></pre>
+
+          <h3>Example response</h3>
+
+          <p>
+            HTTP 200 OK
+          </p>
+
+          <pre><code class="language-json">{
+  "ok": true,
+  "routes": [],
+  "count": 0
+}</code></pre>
+
+          <p>
+            This example represents an empty result.
+            When records are available, each item in
+            <code>routes</code> contains the transaction
+            view described in the
+            <a href="#get">retrieve payout route</a>
+            operation.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Description</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    <code>ok</code>
+                  </td>
+
+                  <td>
+                    Indicates successful retrieval.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>routes</code>
+                  </td>
+
+                  <td>
+                    Array of partner-owned
+                    transaction views.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>count</code>
+                  </td>
+
+                  <td>
+                    Number of transaction views
+                    returned in this response.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="note">
+
+            <strong>List behavior</strong>
+
+            <p>
+              Returned records are sorted by creation
+              time within the retrieved collection.
+            </p>
+
+            <p>
+              The endpoint does not provide a pagination
+              cursor or guarantee that the retrieved
+              collection represents the latest records
+              across the partner's entire transaction
+              history.
+            </p>
+
+            <p>
+              The count is the number of returned
+              records, not the total number of
+              transactions belonging to the partner.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Funding -->
+
+        <section id="funding">
+
+          <h2>Funding</h2>
+
+          <p>
+            Payout route creation prepares an
+            associated funding session through the
+            shared UniBridge funding infrastructure.
+          </p>
+
+          <p>
+            The payout creation response contains
+            a funding summary. It does not contain
+            the complete transaction-specific
+            funding instructions.
+          </p>
+
+          <h3>Funding summary</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Description</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    <code>funding.method</code>
+                  </td>
+
+                  <td>
+                    Funding method classification.
+                    This field alone does not determine
+                    the asset, network or destination
+                    required to fund the transaction.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>funding.widget_url</code>
+                  </td>
+
+                  <td>
+                    Hosted funding URL, when available.
+                    May be null.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>funding.expires_at</code>
+                  </td>
+
+                  <td>
+                    Funding session expiration,
+                    when available. May be null.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Funding instructions</h3>
+
+          <p>
+            Obtain the complete funding instructions
+            using the funding session interface
+            authorized for your integration.
+          </p>
+
+          <p>
+            The UniBridge payout route identifier
+            corresponds to the settlement identifier
+            used by the associated funding session.
+          </p>
+
+          <p>
+            Funding session access, funding confirmation
+            and recovery operations are covered by
+            the shared funding integration contract.
+          </p>
+
+          <div class="note warning">
+
+            <strong>Do not infer funding requirements.</strong>
+
+            <p>
+              Always use the amount, asset, network
+              and destination specified by the
+              transaction's funding instructions.
+            </p>
+
+            <p>
+              The route-level asset and network
+              may differ from the funding-side
+              asset and network.
+            </p>
+
+          </div>
+
+          <h3>Funding verification</h3>
+
+          <p>
+            A submitted funding operation is not
+            equivalent to verified funding.
+          </p>
+
+          <p>
+            Retrieve the current payout route to
+            monitor its progression through funding,
+            execution and local payout.
+          </p>
+
+        </section>
+
+        <!-- Transaction Statuses -->
+
+        <section id="statuses">
+
+          <h2>Transaction statuses</h2>
+
+          <p>
+            UniBridge exposes normalized transaction
+            statuses independently of the underlying
+            execution infrastructure.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Status</th>
+                  <th scope="col">Stage</th>
+                  <th scope="col">Description</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    <code>route_locked</code>
+                  </td>
+
+                  <td>route</td>
+
+                  <td>
+                    Initial transaction route stage.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>funding_pending</code>
+                  </td>
+
+                  <td>funding</td>
+
+                  <td>
+                    Awaiting transaction funding.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>funding_detected</code>
+                  </td>
+
+                  <td>funding</td>
+
+                  <td>
+                    Funding recorded as confirmed
+                    or funded.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>execution_submitted</code>
+                  </td>
+
+                  <td>execution</td>
+
+                  <td>
+                    Transaction in the execution stage.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>payout_pending</code>
+                  </td>
+
+                  <td>payout</td>
+
+                  <td>
+                    Local payout is being processed.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>payout_completed</code>
+                  </td>
+
+                  <td>completed</td>
+
+                  <td>
+                    Payout recorded as completed.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>manual_review</code>
+                  </td>
+
+                  <td>review</td>
+
+                  <td>
+                    Transaction requires further
+                    review or recovery.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>payout_failed</code>
+                  </td>
+
+                  <td>failed</td>
+
+                  <td>
+                    Transaction has entered
+                    a failure state.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>expired</code>
+                  </td>
+
+                  <td>expired</td>
+
+                  <td>
+                    Transaction expired or cancelled.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>processing</code>
+                  </td>
+
+                  <td>processing</td>
+
+                  <td>
+                    Intermediate or otherwise
+                    unmapped transaction state.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Polling</h3>
+
+          <p>
+            Use the individual route retrieval
+            endpoint for transaction tracking.
+          </p>
+
+          <p>
+            Apply appropriate polling intervals
+            and backoff when requests are
+            rate-limited.
+          </p>
+
+          <p>
+            Do not assume that every transaction
+            passes through every intermediate
+            status or that all intermediate
+            statuses will be observable through
+            polling.
+          </p>
+
+          <p>
+            See
+            <a href="/developers/api-reference/status.html">
+              Status &amp; Polling
+            </a>
+            for general integration guidance.
+          </p>
+
+        </section>
+
+        <!-- Errors -->
+
+        <section id="errors">
+
+          <h2>Errors</h2>
+
+          <p>
+            The following table lists selected
+            errors relevant to payout route
+            creation and retrieval.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">HTTP status</th>
+                  <th scope="col">Error code</th>
+                  <th scope="col">Description</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>400</td>
+
+                  <td>
+                    <code>invalid_body</code>
+                  </td>
+
+                  <td>
+                    Request body is not a valid object.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>400</td>
+
+                  <td>
+                    <code>missing_external_customer_id</code>
+                  </td>
+
+                  <td>
+                    Customer reference is missing.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>400</td>
+
+                  <td>
+                    <code>invalid_external_customer_id</code>
+                  </td>
+
+                  <td>
+                    Customer reference is not a string.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>400</td>
+
+                  <td>
+                    <code>missing_external_reference</code>
+                  </td>
+
+                  <td>
+                    Transaction reference is missing.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>400</td>
+
+                  <td>
+                    <code>missing_source_country</code>
+                  </td>
+
+                  <td>
+                    Source market is missing.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>400</td>
+
+                  <td>
+                    <code>missing_destination_country</code>
+                  </td>
+
+                  <td>
+                    Destination market is missing.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>400</td>
+
+                  <td>
+                    <code>invalid_amount</code>
+                  </td>
+
+                  <td>
+                    Amount is not a valid positive
+                    numeric value.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>400</td>
+
+                  <td>
+                    <code>invalid_destination</code>
+                  </td>
+
+                  <td>
+                    Destination is missing or is
+                    not a valid object.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>400</td>
+
+                  <td>
+                    <code>no_routes_available</code>
+                  </td>
+
+                  <td>
+                    No eligible routes are available.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>400</td>
+
+                  <td>
+                    <code>invalid_route_selection</code>
+                  </td>
+
+                  <td>
+                    Requested route is not available.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>400</td>
+
+                  <td>
+                    <code>no_route_for_requested_payout_rail</code>
+                  </td>
+
+                  <td>
+                    No available route matches the
+                    requested payout rail.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>401</td>
+
+                  <td>
+                    <code>missing_partner_id</code>
+                  </td>
+
+                  <td>
+                    Partner identifier is missing.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>401</td>
+
+                  <td>
+                    <code>missing_hmac_signature</code>
+                  </td>
+
+                  <td>
+                    Request signature is missing.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>401</td>
+
+                  <td>
+                    <code>missing_partner_read_token</code>
+                  </td>
+
+                  <td>
+                    Partner read token is missing.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>401</td>
+
+                  <td>
+                    <code>invalid_partner_read_token</code>
+                  </td>
+
+                  <td>
+                    Partner read token is invalid.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>403</td>
+
+                  <td>
+                    <code>partner_route_session_ownership_mismatch</code>
+                  </td>
+
+                  <td>
+                    Transaction ownership verification
+                    did not succeed.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>404</td>
+
+                  <td>
+                    <code>route_not_found</code>
+                  </td>
+
+                  <td>
+                    Route is unavailable to the
+                    authenticated partner.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>429</td>
+
+                  <td>
+                    <code>rate_limited</code>
+                  </td>
+
+                  <td>
+                    Request rate limit exceeded.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Example error response</h3>
+
+          <pre><code class="language-json">{
+  "error": {
+    "code": "missing_external_customer_id",
+    "message": "missing_external_customer_id",
+    "status": 400
+  }
+}</code></pre>
+
+          <p>
+            Error response structures may differ
+            between authentication, validation,
+            rate limiting and other shared
+            infrastructure layers.
+          </p>
+
+          <p>
+            Handle HTTP status codes and inspect
+            the returned error payload. Do not
+            assume that every error uses an
+            identical response envelope.
+          </p>
+
+          <p>
+            See the common
+            <a href="/developers/api-reference/errors.html">
+              Errors reference
+            </a>
+            for additional guidance.
+          </p>
+
+        </section>
+
+        <!-- Recovery and Reconciliation -->
+
+        <section id="recovery">
+
+          <h2>Recovery and reconciliation</h2>
+
+          <p>
+            Preserve the UniBridge route identifier
+            and the external transaction reference
+            throughout the transaction lifecycle.
+          </p>
+
+          <h3>Interrupted creation requests</h3>
+
+          <p>
+            If a creation request times out or its
+            response is lost, do not assume that
+            no transaction was created.
+          </p>
+
+          <p>
+            Reconcile the original request using
+            available transaction records and the
+            approved partner support procedure
+            before attempting another creation request.
+          </p>
+
+          <h3>External transaction references</h3>
+
+          <p>
+            The <code>external_reference</code>
+            field is used for transaction correlation.
+          </p>
+
+          <p>
+            Reusing an external reference does not
+            by itself establish guaranteed idempotent
+            route creation.
+          </p>
+
+          <h3>Funding or payout interruption</h3>
+
+          <p>
+            Retrieve the existing transaction and
+            determine its current lifecycle status
+            before attempting additional financial
+            operations.
+          </p>
+
+          <p>
+            A failed, expired or review status
+            does not independently establish
+            whether funds have been received,
+            returned or otherwise resolved.
+          </p>
+
+          <div class="note warning">
+
+            <strong>Avoid duplicate transactions.</strong>
+
+            <p>
+              Do not automatically recreate or
+              refund a transaction solely because
+              an API request failed or a payout
+              remains pending.
+            </p>
+
+            <p>
+              Follow the recovery and reconciliation
+              procedure approved for your integration.
+            </p>
+
+          </div>
+
+          <h3>Related documentation</h3>
+
+          <div class="grid">
+
+            <article class="card">
+
+              <h3>Global Payouts</h3>
+
+              <p>
+                Integration models, customer identity,
+                payout lifecycle and funding concepts.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/payouts/"
+              >
+                Global Payouts guide &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Idempotency</h3>
+
+              <p>
+                General guidance for safe request
+                handling and duplicate prevention.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/idempotency.html"
+              >
+                Idempotency reference &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Status &amp; Polling</h3>
+
+              <p>
+                Transaction tracking and appropriate
+                polling behavior.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/status.html"
+              >
+                Status reference &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Go-live checklist</h3>
+
+              <p>
+                Integration validation and
+                production readiness.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/testing/go-live.html"
+              >
+                Go-live checklist &rarr;
+              </a>
+
+            </article>
+
+          </div>
+
+        </section>
+
+        <!-- Shared Previous / Next Navigation -->
+
+        <nav
+          class="pager"
+          data-developers-pager
+          aria-label="Documentation pagination"
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Shared Footer -->
+
+  <footer class="developers-footer">
+
+    <div class="wrap footer-inner">
+
+      <span>
+        &copy; <span data-current-year></span>
+        UniBridge · Developer documentation
+      </span>
+
+      <div class="footer-links">
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/api-reference/">
+          API Reference
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
