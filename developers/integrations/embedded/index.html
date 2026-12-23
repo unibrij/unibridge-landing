@@ -1,0 +1,1671 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Integrate supported embedded financial experiences into your product using UniBridge transaction and funding infrastructure."
+  >
+
+  <title>Embedded Integration | UniBridge Developers</title>
+
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+  <!-- Shared Developer Header -->
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+
+        <a href="/developers/">
+          Overview
+        </a>
+
+        <a
+          href="/developers/guides/"
+          class="active"
+          aria-current="location"
+        >
+          Guides
+        </a>
+
+        <a href="/developers/api-reference/">
+          API Reference
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-controls="developers-sidebar"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+
+    </div>
+
+  </header>
+
+  <!-- Documentation Shell -->
+
+  <div class="docs-shell">
+
+    <aside
+      class="docs-sidebar"
+      id="developers-sidebar"
+      aria-label="Guides navigation"
+    >
+
+      <div class="docs-topbar">
+
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-close
+          aria-label="Close developer navigation"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <strong>Navigation</strong>
+
+      </div>
+
+      <div class="docs-brand">
+
+        <div class="docs-brand-text">
+
+          <span class="docs-brand-title">
+            UniBridge Guides
+          </span>
+
+          <span class="docs-brand-subtitle">
+            Integration documentation
+          </span>
+
+        </div>
+
+      </div>
+
+      <nav
+        aria-label="Developer platform navigation"
+        data-developers-mobile-navigation
+      ></nav>
+
+      <a
+        class="docs-back-home"
+        href="/developers/"
+      >
+        &larr; Developers Home
+      </a>
+
+      <!-- Shared Navigation Registry -->
+
+      <nav
+        data-developers-navigation
+        aria-label="Guides documentation"
+      >
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Getting Started
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/guides/"
+          >
+            Guides Overview
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/getting-started/operating-model.html"
+          >
+            Operating Model
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Integration Guides
+          </div>
+
+          <a
+            class="nav-link active"
+            href="/developers/integrations/embedded/"
+            aria-current="page"
+          >
+            Embedded
+          </a>
+
+        </div>
+
+      </nav>
+
+      <!-- Page-specific Navigation -->
+
+      <nav aria-label="On this page">
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a class="nav-link" href="#overview">
+            Overview
+          </a>
+
+          <a class="nav-link" href="#architecture">
+            Integration architecture
+          </a>
+
+          <a class="nav-link" href="#availability">
+            Availability
+          </a>
+
+          <a class="nav-link" href="#integration-flow">
+            Integration flow
+          </a>
+
+          <a class="nav-link" href="#funding-session">
+            Funding session
+          </a>
+
+          <a class="nav-link" href="#next-action">
+            Client-side actions
+          </a>
+
+          <a class="nav-link" href="#customer-experience">
+            Customer experience
+          </a>
+
+          <a class="nav-link" href="#status-and-recovery">
+            Status and recovery
+          </a>
+
+          <a class="nav-link" href="#security">
+            Security
+          </a>
+
+          <a class="nav-link" href="#validation">
+            Integration validation
+          </a>
+
+          <a class="nav-link" href="#resources">
+            Related documentation
+          </a>
+
+        </div>
+
+      </nav>
+
+    </aside>
+
+    <div
+      class="docs-overlay"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Main Documentation -->
+
+    <main
+      class="docs-main"
+      id="main-content"
+      tabindex="-1"
+    >
+
+      <div class="docs-content">
+
+        <nav
+          class="breadcrumbs"
+          data-developers-breadcrumbs
+          aria-label="Breadcrumb"
+        >
+
+          <a href="/developers/">
+            Developers
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <a href="/developers/guides/">
+            Guides
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">
+            Embedded
+          </span>
+
+        </nav>
+
+        <!-- Hero -->
+
+        <section class="hero">
+
+          <span class="eyebrow">
+            Integration Guides
+          </span>
+
+          <h1>Embedded Integration</h1>
+
+          <p>
+            Financial experiences within your product.
+          </p>
+
+          <p>
+            Integrate supported customer-facing
+            financial interactions into your
+            application while using UniBridge
+            transaction and funding infrastructure.
+          </p>
+
+          <div class="hero-actions">
+
+            <span class="tag">
+              Embedded experiences
+            </span>
+
+            <span class="tag">
+              Session-driven actions
+            </span>
+
+            <span class="tag">
+              Shared financial infrastructure
+            </span>
+
+          </div>
+
+        </section>
+
+        <!-- Overview -->
+
+        <section id="overview">
+
+          <h2>Overview</h2>
+
+          <p>
+            Embedded integration combines
+            backend financial APIs with supported
+            client-side financial experiences.
+          </p>
+
+          <p>
+            Your application manages the customer
+            journey and transaction context.
+            Required financial interactions are
+            presented through the supported
+            embedded or SDK-based mechanism
+            where available.
+          </p>
+
+          <div class="grid grid-3">
+
+            <article class="card">
+
+              <h3>Prepare on your backend</h3>
+
+              <p>
+                Establish the authorized customer
+                and transaction context using
+                the applicable API contract.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Present within your product</h3>
+
+              <p>
+                Launch supported client-side
+                financial interactions using
+                the assigned transaction context.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Track through UniBridge</h3>
+
+              <p>
+                Retrieve transaction information
+                and reconcile financial outcomes
+                through authorized backend interfaces.
+              </p>
+
+            </article>
+
+          </div>
+
+          <div class="note">
+
+            <strong>One financial operation, multiple presentation models.</strong>
+
+            <p>
+              Embedded integration changes
+              how supported customer interactions
+              are presented. It does not require
+              a separate settlement or funding
+              infrastructure.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Integration Architecture -->
+
+        <section id="architecture">
+
+          <h2>Integration architecture</h2>
+
+          <p>
+            The partner backend establishes
+            the authorized financial context.
+            The client presents the supported
+            interaction associated with that context.
+          </p>
+
+          <pre><code class="language-text">Partner application
+        |
+Partner backend
+        |
+UniBridge financial API
+        |
+Transaction / funding context
+        |
+Supported client-side action
+        |
+Financial status and reconciliation</code></pre>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Layer</th>
+                  <th scope="col">Responsibilities</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Partner backend</td>
+
+                  <td>
+                    Private credentials,
+                    customer mapping,
+                    transaction preparation
+                    and authorized status retrieval.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Partner application</td>
+
+                  <td>
+                    Customer journey,
+                    transaction presentation
+                    and supported client-side actions.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Embedded runtime</td>
+
+                  <td>
+                    Performs the supported
+                    customer-facing interaction
+                    using the assigned runtime context.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>UniBridge</td>
+
+                  <td>
+                    Financial transaction context,
+                    supported funding and execution
+                    operations, and transaction information.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p>
+            Client-side interaction does not
+            replace backend authentication,
+            customer ownership or financial
+            transaction processing.
+          </p>
+
+        </section>
+
+        <!-- Availability -->
+
+        <section id="availability">
+
+          <h2>Availability</h2>
+
+          <p>
+            Embedded integration availability
+            depends on the selected financial
+            capability, market, funding method
+            and approved integration configuration.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Capability</th>
+                  <th scope="col">Integration considerations</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Fiat On-ramp</td>
+
+                  <td>
+                    Supported SDK-based funding
+                    experiences may be available
+                    through the transaction-specific
+                    funding action.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Payment Initiation</td>
+
+                  <td>
+                    Bank selection and payment
+                    preparation may form part of
+                    the partner experience.
+                    Required bank authorization
+                    follows the supported flow.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Receive</td>
+
+                  <td>
+                    Use the supported Receive
+                    payment experience.
+                    Embedded partner distribution
+                    requires an approved integration
+                    contract.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Global Payouts</td>
+
+                  <td>
+                    Payout creation and tracking
+                    use backend APIs.
+                    Funding interactions depend
+                    on the assigned funding method.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="note">
+
+            <strong>Embedded support is capability-specific.</strong>
+
+            <p>
+              The availability of an embedded
+              experience in one financial flow
+              does not establish availability
+              for every product, market or partner.
+            </p>
+
+            <p>
+              Confirm the supported client
+              integration mechanism before
+              implementing an embedded experience.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Integration Flow -->
+
+        <section id="integration-flow">
+
+          <h2>Integration flow</h2>
+
+          <p>
+            The following sequence applies
+            to financial flows that expose
+            a supported client-side interaction.
+          </p>
+
+          <ol>
+
+            <li>
+
+              <strong>Establish integration access.</strong>
+
+              Confirm the authorized financial
+              capability and supported embedded
+              integration mechanism.
+
+            </li>
+
+            <li>
+
+              <strong>Establish customer context.</strong>
+
+              Resolve the customer identity
+              required by the selected
+              financial operation.
+
+            </li>
+
+            <li>
+
+              <strong>Prepare the financial operation.</strong>
+
+              Use the applicable backend
+              API contract and preserve the
+              returned transaction identifiers.
+
+            </li>
+
+            <li>
+
+              <strong>Retrieve the assigned action.</strong>
+
+              Obtain the transaction-specific
+              funding or authorization information
+              through the supported interface.
+
+            </li>
+
+            <li>
+
+              <strong>Present the supported interaction.</strong>
+
+              Initialize the approved client-side
+              runtime using the assigned action
+              and required client configuration.
+
+            </li>
+
+            <li>
+
+              <strong>Retrieve the financial outcome.</strong>
+
+              Use authorized backend interfaces
+              to track and reconcile the original
+              financial operation.
+
+            </li>
+
+          </ol>
+
+          <div class="note">
+
+            <p>
+              This sequence describes integration
+              responsibilities rather than a
+              universal endpoint sequence.
+              Follow the selected capability's
+              documented operation order.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Funding Session -->
+
+        <section id="funding-session">
+
+          <h2>Funding session</h2>
+
+          <p>
+            For financial flows using the shared
+            funding infrastructure, the funding
+            session provides the transaction-specific
+            funding context.
+          </p>
+
+          <p>
+            Retrieve the existing funding session
+            through the authorized interface
+            associated with the financial operation.
+          </p>
+
+          <h3>Relevant response fields</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Purpose</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    <code>funding_session_id</code>
+                  </td>
+
+                  <td>
+                    Identifies the associated
+                    funding session.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>settlement_id</code>
+                  </td>
+
+                  <td>
+                    Identifies the associated
+                    settlement transaction.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>status</code>
+                  </td>
+
+                  <td>
+                    Represents the current
+                    funding session status.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>funding</code>
+                  </td>
+
+                  <td>
+                    Contains the applicable
+                    funding instructions.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>expires_at</code>
+                  </td>
+
+                  <td>
+                    Funding session expiration
+                    when provided.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>next_action</code>
+                  </td>
+
+                  <td>
+                    Describes the assigned
+                    client-side action when present.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>widget_url</code>
+                  </td>
+
+                  <td>
+                    Returned as null by the
+                    funding session retrieval contract.
+                    It is not the embedded
+                    runtime launch mechanism.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p>
+            This table describes selected
+            fields relevant to embedded
+            integration. It is not the
+            complete funding API response schema.
+          </p>
+
+          <div class="note">
+
+            <strong>Reuse the existing financial context.</strong>
+
+            <p>
+              Funding session retrieval is
+              a read-only operation.
+              It does not generate a new widget,
+              create a new financial transaction
+              or initiate a new funding operation.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Client-side Actions -->
+
+        <section id="next-action">
+
+          <h2>Client-side actions</h2>
+
+          <p>
+            The canonical funding session
+            exposes
+            <code>next_action</code>
+            when a supported client-side
+            action is associated with the session.
+          </p>
+
+          <p>
+            For SDK-based or embedded funding
+            experiences, this action provides
+            the runtime launch context.
+          </p>
+
+          <h3>Action handling</h3>
+
+          <ol>
+
+            <li>
+
+              Retrieve the funding session
+              through the applicable authorized
+              backend interface.
+
+            </li>
+
+            <li>
+
+              Determine whether an assigned
+              <code>next_action</code>
+              is present.
+
+            </li>
+
+            <li>
+
+              Validate that the action is
+              supported by your approved
+              client integration.
+
+            </li>
+
+            <li>
+
+              Pass only the required client-safe
+              configuration to the supported
+              runtime.
+
+            </li>
+
+            <li>
+
+              Present the required customer
+              interaction and preserve the
+              original transaction association.
+
+            </li>
+
+          </ol>
+
+          <h3>Action availability</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Condition</th>
+                  <th scope="col">Application behavior</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Supported action present</td>
+
+                  <td>
+                    Follow the approved
+                    client-side integration
+                    mechanism for that action.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>No action present</td>
+
+                  <td>
+                    Follow the applicable funding
+                    instructions and transaction
+                    state. Do not assume that
+                    an embedded runtime is required.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Unsupported action</td>
+
+                  <td>
+                    Stop the client-side launch
+                    and handle the unsupported
+                    configuration without
+                    creating another transaction.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Unavailable or expired session</td>
+
+                  <td>
+                    Follow the applicable
+                    recovery procedure before
+                    attempting another financial action.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="note warning">
+
+            <strong>Do not construct a fallback widget URL.</strong>
+
+            <p>
+              A null
+              <code>widget_url</code>
+              does not indicate that an embedded
+              funding experience is unavailable.
+            </p>
+
+            <p>
+              Follow the assigned
+              <code>next_action</code>
+              and the supported runtime contract
+              rather than constructing a provider
+              URL or assuming a hosted fallback.
+            </p>
+
+          </div>
+
+          <h3>Runtime integration</h3>
+
+          <p>
+            Client-side action interpretation
+            depends on the approved runtime
+            and financial configuration.
+          </p>
+
+          <p>
+            Do not assume that every action
+            uses the same SDK, initialization
+            method, client configuration
+            or completion event.
+          </p>
+
+        </section>
+
+        <!-- Customer Experience -->
+
+        <section id="customer-experience">
+
+          <h2>Customer experience</h2>
+
+          <p>
+            Embedded integration allows
+            supported financial interactions
+            to form part of your application's
+            customer journey.
+          </p>
+
+          <div class="grid">
+
+            <article class="card">
+
+              <h3>Product continuity</h3>
+
+              <p>
+                Maintain the transaction context
+                as the customer moves between
+                your application and required
+                financial interactions.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Required authorization</h3>
+
+              <p>
+                Present supported bank,
+                identity verification or payment
+                authorization experiences
+                where required.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Consistent presentation</h3>
+
+              <p>
+                Display transaction information
+                using the applicable financial
+                response and assigned funding
+                instructions.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Clear transaction outcome</h3>
+
+              <p>
+                Distinguish customer interaction
+                completion from funding confirmation
+                and completed financial settlement.
+              </p>
+
+            </article>
+
+          </div>
+
+          <h3>Branding and disclosures</h3>
+
+          <p>
+            Your application retains control
+            of its own interface and surrounding
+            customer experience.
+          </p>
+
+          <p>
+            Customization of the embedded
+            financial interaction depends
+            on the supported runtime and
+            applicable financial requirements.
+          </p>
+
+          <p>
+            Required verification, authorization,
+            financial disclosures and third-party
+            identification must remain available
+            where applicable.
+          </p>
+
+          <div class="note">
+
+            <strong>Embedded does not mean unrestricted white-label.</strong>
+
+            <p>
+              The integration presentation model
+              and the available branding
+              configuration are separate concerns.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Status and Recovery -->
+
+        <section id="status-and-recovery">
+
+          <h2>Status and recovery</h2>
+
+          <p>
+            Track the original financial operation
+            independently of the embedded
+            runtime's presentation state.
+          </p>
+
+          <h3>Financial confirmation</h3>
+
+          <p>
+            A successful client-side interaction
+            may indicate that the customer
+            completed a required action.
+          </p>
+
+          <p>
+            It does not independently establish
+            that funding has been confirmed
+            or that the financial transaction
+            has completed.
+          </p>
+
+          <p>
+            Retrieve the applicable financial
+            status through the authorized
+            backend interface.
+          </p>
+
+          <h3>Interrupted customer experience</h3>
+
+          <p>
+            If the customer closes the embedded
+            experience, refreshes the application
+            or loses connectivity, preserve
+            the existing transaction identifiers.
+          </p>
+
+          <p>
+            Retrieve the current transaction
+            and funding state before deciding
+            whether the interaction can be resumed.
+          </p>
+
+          <p>
+            Resume only through a supported
+            action and a valid transaction context.
+            Do not assume that every embedded
+            runtime supports automatic resumption.
+          </p>
+
+          <h3>Expired or failed operations</h3>
+
+          <p>
+            If a funding session is unavailable
+            or expired, reconcile the financial
+            state before attempting another
+            funding operation.
+          </p>
+
+          <div class="note warning">
+
+            <strong>Do not duplicate financial operations.</strong>
+
+            <p>
+              Closing an embedded experience
+              does not independently cancel
+              the underlying financial transaction.
+            </p>
+
+            <p>
+              A failed or interrupted interaction
+              does not establish that funds
+              were never received or that
+              they have been returned.
+            </p>
+
+          </div>
+
+          <p>
+            See
+            <a href="/developers/api-reference/status.html">
+              Status &amp; Polling
+            </a>
+            and the
+            <a href="/developers/api-reference/idempotency.html">
+              Idempotency reference
+            </a>
+            for tracking and duplicate
+            prevention guidance.
+          </p>
+
+        </section>
+
+        <!-- Security -->
+
+        <section id="security">
+
+          <h2>Security</h2>
+
+          <p>
+            Maintain a clear security boundary
+            between the partner backend
+            and the client-side financial runtime.
+          </p>
+
+          <ul>
+
+            <li>
+              Keep private integration API keys,
+              partner signing secrets and
+              partner read tokens on your backend.
+            </li>
+
+            <li>
+              Establish the authorized customer
+              and transaction context before
+              retrieving client-side actions.
+            </li>
+
+            <li>
+              Expose only the configuration
+              required by the approved
+              client-side runtime.
+            </li>
+
+            <li>
+              Do not forward complete private
+              funding or settlement responses
+              to the browser without filtering
+              unnecessary server-side information.
+            </li>
+
+            <li>
+              Use only supported action types
+              and approved runtime integrations.
+            </li>
+
+            <li>
+              Treat temporary runtime credentials
+              and session configuration as
+              sensitive information.
+            </li>
+
+            <li>
+              Preserve required authorization
+              and verification interactions.
+            </li>
+
+            <li>
+              Confirm financial outcomes through
+              authorized backend interfaces.
+            </li>
+
+          </ul>
+
+          <p>
+            Do not embed arbitrary financial
+            pages in an iframe or assume
+            that a hosted URL supports
+            cross-origin embedding.
+          </p>
+
+          <p>
+            See the
+            <a href="/developers/resources/security.html">
+              Security guide
+            </a>
+            for additional guidance.
+          </p>
+
+        </section>
+
+        <!-- Integration Validation -->
+
+        <section id="validation">
+
+          <h2>Integration validation</h2>
+
+          <p>
+            Validate the complete embedded
+            experience and its associated
+            financial lifecycle before
+            enabling live customer transactions.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Scenario</th>
+                  <th scope="col">Validation objective</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Valid transaction context</td>
+
+                  <td>
+                    The assigned client-side
+                    action corresponds to the
+                    intended financial operation.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Supported runtime action</td>
+
+                  <td>
+                    The approved embedded
+                    runtime initializes using
+                    the assigned client configuration.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Null widget URL</td>
+
+                  <td>
+                    The application follows
+                    the supported next action
+                    without requiring a hosted URL.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>No client-side action</td>
+
+                  <td>
+                    The application handles
+                    the applicable funding
+                    instructions and transaction state.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Unsupported action</td>
+
+                  <td>
+                    The application stops
+                    the unsupported launch
+                    without duplicating the
+                    financial operation.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Customer authorization</td>
+
+                  <td>
+                    Required customer interactions
+                    are presented without
+                    bypassing applicable
+                    authorization requirements.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Interrupted experience</td>
+
+                  <td>
+                    The original transaction
+                    remains identifiable and
+                    can be reconciled through
+                    the applicable interface.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Expired funding session</td>
+
+                  <td>
+                    The application handles
+                    the unavailable session
+                    without blindly recreating
+                    the financial operation.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Client-side completion</td>
+
+                  <td>
+                    Financial completion is
+                    established through the
+                    applicable backend status.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Unauthorized session access</td>
+
+                  <td>
+                    Private financial context
+                    remains restricted to
+                    the authorized customer
+                    and partner.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Credential exposure</td>
+
+                  <td>
+                    Private backend credentials
+                    are not exposed through
+                    client configuration or logs.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p>
+            These scenarios describe integration
+            validation objectives. They do not
+            establish that every embedded
+            configuration has completed
+            production validation.
+          </p>
+
+          <p>
+            Complete the applicable requirements
+            in the
+            <a href="/developers/testing/go-live.html">
+              Go-live checklist
+            </a>
+            before enabling live financial operations.
+          </p>
+
+        </section>
+
+        <!-- Related Documentation -->
+
+        <section id="resources">
+
+          <h2>Related documentation</h2>
+
+          <div class="grid">
+
+            <article class="card">
+
+              <h3>Operating Model</h3>
+
+              <p>
+                Understand the shared financial
+                infrastructure and integration
+                responsibility boundaries.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/getting-started/operating-model.html"
+              >
+                Operating Model &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Authentication</h3>
+
+              <p>
+                Understand backend credentials
+                and supported authentication
+                mechanisms.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/authentication.html"
+              >
+                Authentication reference &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Status &amp; Polling</h3>
+
+              <p>
+                Retrieve and reconcile
+                financial transaction outcomes.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/status.html"
+              >
+                Status &amp; Polling &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Security</h3>
+
+              <p>
+                Protect private credentials,
+                customer information and
+                financial operations.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/resources/security.html"
+              >
+                Security guide &rarr;
+              </a>
+
+            </article>
+
+          </div>
+
+        </section>
+
+        <!-- Shared Previous / Next Navigation -->
+
+        <nav
+          class="pager"
+          data-developers-pager
+          aria-label="Documentation pagination"
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Shared Footer -->
+
+  <footer class="developers-footer">
+
+    <div class="wrap footer-inner">
+
+      <span>
+        &copy; <span data-current-year></span>
+        UniBridge · Developer documentation
+      </span>
+
+      <div class="footer-links">
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
