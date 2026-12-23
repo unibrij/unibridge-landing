@@ -12,7 +12,7 @@
 
   <meta
     name="description"
-    content="Integrate supported hosted financial experiences into your product using UniBridge transaction and payment infrastructure."
+    content="Access licensed financial infrastructure through UniBridge-hosted experiences without building every financial interface yourself."
   >
 
   <title>Hosted Integration | UniBridge Developers</title>
@@ -232,6 +232,10 @@
             Integration flow
           </a>
 
+          <a class="nav-link" href="#customer-context">
+            Customer context
+          </a>
+
           <a class="nav-link" href="#receive-links">
             Receive payment links
           </a>
@@ -312,21 +316,21 @@
           <h1>Hosted Integration</h1>
 
           <p>
-            Financial experiences without building
-            every financial interface.
+            Your product. Ready-to-use
+            financial experiences.
           </p>
 
           <p>
-            Direct customers to supported hosted
-            financial interactions while retaining
-            control of your product's transaction
-            context and customer journey.
+            Access licensed financial infrastructure
+            through supported UniBridge-hosted
+            experiences without building every
+            financial interface yourself.
           </p>
 
           <div class="hero-actions">
 
             <span class="tag">
-              Hosted experiences
+              UniBridge-hosted experiences
             </span>
 
             <span class="tag">
@@ -348,18 +352,26 @@
           <h2>Overview</h2>
 
           <p>
-            Hosted integration allows customers
-            to complete supported financial
-            interactions outside the partner's
+            Hosted integration allows your
+            application to direct customers
+            to supported financial experiences
+            hosted by UniBridge outside your
             own application interface.
           </p>
 
           <p>
-            Depending on the financial capability,
-            the hosted experience may be a payment
-            page, a shared payment link or an
-            external financial authorization
-            interface.
+            Your product manages its customer
+            journey and application context.
+            UniBridge provides the supported
+            hosted interface and coordinates
+            the underlying financial lifecycle.
+          </p>
+
+          <p>
+            Access supported financial capabilities
+            across markets through shared financial
+            infrastructure designed to reduce
+            operational and regulatory complexity.
           </p>
 
           <div class="grid grid-3">
@@ -369,9 +381,9 @@
               <h3>Prepare</h3>
 
               <p>
-                Establish the financial context
-                or obtain the supported payment
-                access mechanism.
+                Establish the required customer
+                or financial context and obtain
+                the supported hosted access mechanism.
               </p>
 
             </article>
@@ -382,8 +394,8 @@
 
               <p>
                 Direct the customer to the
-                supported hosted experience
-                associated with the operation.
+                supported UniBridge-hosted
+                experience.
               </p>
 
             </article>
@@ -404,15 +416,32 @@
 
           <h3>Integration architecture</h3>
 
-          <pre><code class="language-text">Partner application / payment link
+          <pre><code class="language-text">Your application / supported payment link
                 |
-     Supported hosted experience
+     UniBridge-hosted experience
                 |
-      Financial interaction
+     UniBridge financial infrastructure
                 |
-     UniBridge financial lifecycle
+        Financial execution
+
+Your backend
                 |
    Authorized status / reconciliation</code></pre>
+
+          <p>
+            Required bank authorization,
+            verification or external financial
+            interactions may occur during the
+            hosted experience.
+          </p>
+
+          <p>
+            An external financial authorization
+            page is not, by itself, a UniBridge-hosted
+            integration. Such interactions may
+            also be required in Direct API
+            and Embedded integrations.
+          </p>
 
           <div class="note">
 
@@ -428,6 +457,48 @@
 
           </div>
 
+          <h3>Customer relationship and regulatory responsibilities</h3>
+
+          <p>
+            UniBridge provides access to licensed
+            financial infrastructure across supported
+            markets through a unified integration.
+          </p>
+
+          <p>
+            The operating model is designed to
+            simplify financial integration and
+            reduce operational and regulatory
+            complexity for businesses.
+          </p>
+
+          <p>
+            Where an integration partner provides
+            regulated financial services under its
+            own applicable permissions, it retains
+            the contractual financial relationship
+            and regulatory responsibilities
+            associated with that role.
+          </p>
+
+          <p>
+            Hosting the financial interface does
+            not, by itself, establish or transfer
+            contractual financial relationships
+            or regulatory responsibilities between
+            participants.
+          </p>
+
+          <p>
+            See the
+            <a href="/developers/getting-started/operating-model.html#regulatory-model">
+              Operating Model
+            </a>
+            for licensed financial infrastructure,
+            participant responsibilities and
+            applicable customer relationship principles.
+          </p>
+
         </section>
 
         <!-- Availability -->
@@ -439,8 +510,10 @@
           <p>
             Hosted integration availability
             depends on the selected financial
-            capability, market and approved
-            integration configuration.
+            capability, supported markets,
+            application configuration, the applicable
+            operating arrangement and operational
+            requirements.
           </p>
 
           <div class="table-wrap">
@@ -451,7 +524,7 @@
 
                 <tr>
                   <th scope="col">Capability</th>
-                  <th scope="col">Hosted interaction</th>
+                  <th scope="col">Hosted integration considerations</th>
                 </tr>
 
               </thead>
@@ -465,8 +538,9 @@
                   <td>
                     Public payment experiences
                     accessed through supported
-                    Receive links and payment
-                    access mechanisms.
+                    Receive links. Partner-hosted
+                    integration access depends on
+                    the applicable integration contract.
                   </td>
 
                 </tr>
@@ -476,10 +550,12 @@
                   <td>Payment Initiation</td>
 
                   <td>
-                    External bank authorization
-                    where required by the
-                    supported payment initiation
-                    flow.
+                    UniBridge-hosted payment
+                    experiences require an explicitly
+                    supported integration configuration.
+                    External bank authorization alone
+                    does not establish Hosted
+                    integration availability.
                   </td>
 
                 </tr>
@@ -489,11 +565,10 @@
                   <td>Fiat On-ramp</td>
 
                   <td>
-                    Hosted funding interactions
-                    only where explicitly supported
-                    by the assigned funding
-                    configuration and integration
-                    contract.
+                    Hosted financial experiences
+                    depend on the supported integration
+                    contract and assigned funding
+                    configuration.
                   </td>
 
                 </tr>
@@ -504,10 +579,10 @@
 
                   <td>
                     Payout creation and tracking
-                    use backend APIs. Any hosted
-                    customer interaction depends
-                    on the assigned funding
-                    method and supported contract.
+                    use the applicable backend APIs.
+                    A UniBridge-hosted customer
+                    experience requires an explicitly
+                    supported integration configuration.
                   </td>
 
                 </tr>
@@ -523,12 +598,19 @@
             <strong>Hosted support is capability-specific.</strong>
 
             <p>
-              The availability of a hosted
-              payment or authorization experience
-              does not establish the availability
-              of a universal hosted checkout
-              interface for every financial
-              capability.
+              The availability of a public payment
+              link, external authorization page
+              or funding interaction does not
+              establish the availability of a
+              partner-integrated hosted experience
+              for every financial capability.
+            </p>
+
+            <p>
+              Use only the hosted experiences,
+              markets and financial capabilities
+              enabled for your integration under
+              the applicable operating arrangement.
             </p>
 
           </div>
@@ -552,8 +634,8 @@
           <p>
             The following sequence describes
             the responsibilities associated
-            with supported hosted financial
-            experiences.
+            with supported UniBridge-hosted
+            financial experiences.
           </p>
 
           <ol>
@@ -562,9 +644,9 @@
 
               <strong>Confirm integration access.</strong>
 
-              Establish the supported financial
-              capability and hosted interaction
-              available to your application.
+              Establish the enabled financial
+              capability, supported hosted experience
+              and applicable operating arrangement.
 
             </li>
 
@@ -572,9 +654,10 @@
 
               <strong>Establish the required context.</strong>
 
-              Prepare the customer, transaction
-              or payment profile context required
-              by the selected capability.
+              Prepare the partner, customer,
+              transaction or payment profile
+              context required by the selected
+              capability.
 
             </li>
 
@@ -583,8 +666,9 @@
               <strong>Obtain the hosted access mechanism.</strong>
 
               Use the supported payment link,
-              authorization URL or other assigned
-              access mechanism.
+              hosted access session or other
+              assigned access mechanism where
+              available under the integration contract.
 
             </li>
 
@@ -592,9 +676,9 @@
 
               <strong>Direct the customer.</strong>
 
-              Present or open the supported
-              hosted experience without modifying
-              its assigned financial context.
+              Open the supported UniBridge-hosted
+              experience without modifying its
+              assigned customer or financial context.
 
             </li>
 
@@ -604,7 +688,8 @@
 
               Allow the customer to perform
               the applicable payment, verification
-              or authorization action.
+              or authorization action, including
+              required external interactions.
 
             </li>
 
@@ -638,6 +723,106 @@
             </p>
 
           </div>
+
+          <h3>Hosted access and financial sessions</h3>
+
+          <p>
+            Access to a hosted interface and
+            authorization to perform a financial
+            operation serve different purposes.
+          </p>
+
+          <p>
+            Where the integration uses a hosted
+            access session, follow its supported
+            authentication, authorization and
+            expiration requirements.
+          </p>
+
+          <p>
+            Do not treat a transaction preparation
+            session, settlement identifier or
+            funding session as a hosted access
+            credential unless explicitly supported
+            by the applicable integration contract.
+          </p>
+
+        </section>
+
+        <!-- Customer Context -->
+
+        <section id="customer-context">
+
+          <h2>Customer context</h2>
+
+          <p>
+            Hosted integration uses the customer
+            identity and authorization mechanisms
+            supported by the selected financial
+            capability.
+          </p>
+
+          <p>
+            Where partner-defined customer
+            identity is supported, preserve the
+            established association between
+            your application customer and
+            the applicable financial records.
+          </p>
+
+          <p>
+            Where multiple integration models
+            are supported, changing the customer
+            interface must not, by itself, change
+            customer identity, transaction ownership
+            or the contractual financial relationship.
+          </p>
+
+          <h3>Customer access and authorization</h3>
+
+          <p>
+            Establish the customer context
+            through the supported identity
+            and access mechanisms.
+          </p>
+
+          <p>
+            A customer reference, public payment
+            token or transaction identifier does
+            not independently establish authorization
+            to access private customer information
+            or financial operations.
+          </p>
+
+          <p>
+            Do not assume that credentials or
+            customer identifiers used by Direct API
+            or Embedded integrations can be used
+            interchangeably for hosted access.
+          </p>
+
+          <div class="note">
+
+            <strong>One ownership model, multiple integration models.</strong>
+
+            <p>
+              Hosted integration does not require
+              a separate customer ownership model.
+              Preserve the established customer
+              and transaction associations through
+              the applicable supported contracts.
+            </p>
+
+          </div>
+
+          <p>
+            See the
+            <a href="/developers/integrations/customer-identity.html">
+              Customer Identity guide
+            </a>
+            for customer resolution, partner-scoped
+            identity and transaction ownership.
+          </p>
 
         </section>
 
@@ -681,8 +866,9 @@
 
               <p>
                 Share the supported payment
-                link or its associated QR code
-                with the intended payer.
+                link or its associated QR code,
+                where available, with the intended
+                payer.
               </p>
 
             </article>
@@ -809,6 +995,14 @@
           </p>
 
           <p>
+            The availability of public Receive
+            payment links does not independently
+            establish support for partner-managed
+            hosted sessions, delegated customer
+            authentication or customized branding.
+          </p>
+
+          <p>
             Do not assume that public payment
             access provides partner-level
             profile management or settlement
@@ -862,7 +1056,8 @@
 
                   <td>
                     Identifies the associated
-                    funding session.
+                    funding session, not a
+                    hosted interface access session.
                   </td>
 
                 </tr>
@@ -944,7 +1139,7 @@
             These fields describe selected
             funding session information,
             not a universal hosted payment
-            response schema.
+            response or hosted access schema.
           </p>
 
           <h3>Action selection</h3>
@@ -964,6 +1159,14 @@
             integration contract.
           </p>
 
+          <p>
+            A funding action describes an
+            interaction within the financial
+            lifecycle. It does not independently
+            establish access to a UniBridge-hosted
+            interface.
+          </p>
+
           <div class="note warning">
 
             <strong>Do not assume a hosted funding URL exists.</strong>
@@ -979,9 +1182,9 @@
               A null
               <code>widget_url</code>
               must not cause your application
-              to construct a provider URL
-              or automatically launch an
-              alternative funding experience.
+              to construct an alternative
+              funding URL or automatically launch
+              an unsupported funding experience.
             </p>
 
           </div>
@@ -1135,16 +1338,26 @@
           <h3>Interrupted experiences</h3>
 
           <p>
-            Preserve the original transaction
-            identifiers if the customer closes
-            the hosted page, loses connectivity
-            or does not return to your application.
+            Where a financial operation has
+            been established, preserve its
+            original transaction identifiers
+            if the customer closes the hosted
+            page, loses connectivity or does
+            not return to your application.
           </p>
 
           <p>
             Retrieve the applicable financial
             state before resuming or attempting
             another financial operation.
+          </p>
+
+          <p>
+            Where hosted access has expired,
+            follow the supported access recovery
+            mechanism without independently
+            recreating an existing financial
+            transaction.
           </p>
 
           <p>
@@ -1198,6 +1411,18 @@
             </li>
 
             <li>
+              Preserve the authorized partner,
+              customer and transaction context
+              associated with hosted access.
+            </li>
+
+            <li>
+              Follow the applicable hosted
+              access authentication, authorization
+              and expiration requirements.
+            </li>
+
+            <li>
               Do not append private credentials
               or unnecessary personal information
               to payment or authorization URLs.
@@ -1220,7 +1445,7 @@
             <li>
               Preserve required customer
               verification, financial disclosures
-              and third-party authorization
+              and external authorization
               interactions.
             </li>
 
@@ -1232,6 +1457,13 @@
 
           </ul>
 
+          <p>
+            Hosted access does not bypass
+            applicable customer authorization,
+            capability permissions, market
+            restrictions or regulatory requirements.
+          </p>
+
           <h3>Branding and hosted experiences</h3>
 
           <p>
@@ -1241,16 +1473,23 @@
           </p>
 
           <p>
-            Customization of a hosted financial
-            experience depends on the approved
-            branding configuration and applicable
-            financial requirements.
+            Customization of a UniBridge-hosted
+            financial experience depends on
+            the supported branding configuration
+            and applicable financial requirements.
           </p>
 
           <p>
             Hosted integration does not
             independently establish unrestricted
             white-label support.
+          </p>
+
+          <p>
+            Applicable compliance, verification
+            and financial disclosure requirements
+            remain part of the relevant financial
+            service and operating arrangement.
           </p>
 
           <p>
@@ -1297,9 +1536,68 @@
 
                   <td>
                     The customer reaches the
-                    intended financial experience
-                    using the assigned access
-                    mechanism.
+                    intended UniBridge-hosted
+                    experience using the assigned
+                    access mechanism.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Hosted access authorization</td>
+
+                  <td>
+                    Where hosted access requires
+                    authentication or a restricted
+                    access session, invalid,
+                    unauthorized or expired access
+                    is rejected without exposing
+                    private financial information.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Customer and partner ownership</td>
+
+                  <td>
+                    Hosted access preserves
+                    the authorized partner,
+                    customer and transaction
+                    associations without exposing
+                    records outside that context.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Integration model continuity</td>
+
+                  <td>
+                    Where multiple integration
+                    models are supported, changing
+                    the customer interface preserves
+                    established customer identity,
+                    transaction ownership and
+                    authorization requirements.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Operating arrangement compliance</td>
+
+                  <td>
+                    Hosted financial operations
+                    remain within the markets,
+                    capabilities and configurations
+                    authorized under the applicable
+                    operating arrangement, including
+                    relevant regulatory requirements.
                   </td>
 
                 </tr>
@@ -1374,10 +1672,11 @@
                   <td>Interrupted hosted experience</td>
 
                   <td>
-                    The financial operation
-                    can be identified and
-                    reconciled without blindly
-                    creating another transaction.
+                    Where a financial operation
+                    exists, it can be identified
+                    and reconciled without
+                    unintentionally creating
+                    another transaction.
                   </td>
 
                 </tr>
@@ -1459,9 +1758,10 @@
               <h3>Operating Model</h3>
 
               <p>
-                Understand shared financial
-                infrastructure and integration
-                responsibility boundaries.
+                Licensed financial infrastructure,
+                customer relationships,
+                regulatory responsibilities
+                and integration models.
               </p>
 
               <a
@@ -1469,6 +1769,25 @@
                 href="/developers/getting-started/operating-model.html"
               >
                 Operating Model &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Customer Identity</h3>
+
+              <p>
+                Understand customer resolution,
+                partner-scoped identity and
+                transaction ownership.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/integrations/customer-identity.html"
+              >
+                Customer Identity guide &rarr;
               </a>
 
             </article>
