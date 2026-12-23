@@ -12,7 +12,7 @@
 
   <meta
     name="description"
-    content="Understand customer identity, partner-scoped customer references and transaction ownership across UniBridge financial capabilities."
+    content="Understand customer identity, partner-scoped customer references, customer relationships and transaction ownership across UniBridge financial capabilities and integration models."
   >
 
   <title>Customer Identity | UniBridge Developers</title>
@@ -317,7 +317,7 @@
 
           <p>
             Your customers. Your customer identifiers.
-            Consistent financial ownership.
+            Consistent transaction ownership.
           </p>
 
           <p>
@@ -330,7 +330,7 @@
           <div class="hero-actions">
 
             <span class="tag">
-              Customer ownership
+              Transaction ownership
             </span>
 
             <span class="tag">
@@ -360,9 +360,18 @@
           <p>
             Authentication mechanisms may differ
             across products and integration models.
-            The underlying financial ownership
+            The underlying transaction ownership
             model remains independent of the
             authentication provider.
+          </p>
+
+          <p>
+            Customer identity within UniBridge
+            establishes an association between
+            a customer and financial records.
+            It does not, by itself, establish
+            or transfer the contractual financial
+            relationship with that customer.
           </p>
 
           <div class="grid grid-3">
@@ -426,10 +435,11 @@
           <h2>Identity model</h2>
 
           <p>
-            Authentication, customer identity
-            and transaction ownership serve
-            different purposes within a
-            financial integration.
+            Customer relationships, authentication,
+            customer identity, authorization,
+            transaction ownership and regulatory
+            responsibilities serve different purposes
+            within a financial integration.
           </p>
 
           <div class="table-wrap">
@@ -446,6 +456,20 @@
               </thead>
 
               <tbody>
+
+                <tr>
+
+                  <td>Customer relationship</td>
+
+                  <td>
+                    Identifies the entity responsible
+                    for the contractual financial
+                    relationship with the customer
+                    under the applicable operating
+                    arrangement.
+                  </td>
+
+                </tr>
 
                 <tr>
 
@@ -485,11 +509,25 @@
 
                 <tr>
 
+                  <td>Authorization</td>
+
+                  <td>
+                    Determines whether the
+                    authenticated context is
+                    permitted to access a financial
+                    operation or associated record.
+                  </td>
+
+                </tr>
+
+                <tr>
+
                   <td>Transaction ownership</td>
 
                   <td>
                     Associates a financial operation
-                    with its resolved customer owner.
+                    with its resolved customer owner
+                    within the infrastructure.
                   </td>
 
                 </tr>
@@ -510,9 +548,23 @@
                   <td>Customer verification</td>
 
                   <td>
-                    Establishes the applicable
-                    verification status and
-                    financial eligibility.
+                    Establishes applicable
+                    verification information
+                    and status.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Regulatory responsibility</td>
+
+                  <td>
+                    Defines the obligations of
+                    each participant under the
+                    applicable legal requirements
+                    and approved operating
+                    arrangement.
                   </td>
 
                 </tr>
@@ -551,6 +603,20 @@
             existing transaction.
           </p>
 
+          <div class="note">
+
+            <strong>Transaction ownership is an infrastructure association.</strong>
+
+            <p>
+              It does not, by itself, determine
+              legal ownership of funds, the
+              contractual financial relationship
+              or the allocation of regulatory
+              responsibilities.
+            </p>
+
+          </div>
+
         </section>
 
         <!-- Partner Customers -->
@@ -586,7 +652,35 @@ External customer identifier
         |
 Canonical customer resolution
         |
-Financial customer ownership</code></pre>
+Transaction ownership</code></pre>
+
+          <h3>Customer relationship</h3>
+
+          <p>
+            Under a licensed partner arrangement,
+            the partner retains the contractual
+            financial relationship with its customers
+            and the regulatory responsibilities
+            associated with its role.
+          </p>
+
+          <p>
+            Resolving a partner-defined customer
+            within UniBridge does not, by itself,
+            transfer that relationship to UniBridge.
+            Additional customer relationships or
+            verification requirements may apply
+            under the approved operating arrangement.
+          </p>
+
+          <p>
+            See the
+            <a href="/developers/getting-started/operating-model.html#regulatory-model">
+              Operating Model
+            </a>
+            for the applicable customer relationship
+            and regulatory responsibility principles.
+          </p>
 
           <h3>Partner namespace</h3>
 
@@ -1049,6 +1143,42 @@ Financial customer ownership</code></pre>
 
           </div>
 
+          <h3>Ownership across integration models</h3>
+
+          <p>
+            Direct API, Hosted and Embedded
+            describe how a financial experience
+            is delivered to the customer.
+            They do not independently define
+            customer identity or transaction
+            ownership.
+          </p>
+
+          <p>
+            Where multiple integration models
+            are supported for the same partner
+            and financial capability, the
+            established customer and transaction
+            associations must remain consistent
+            with the approved operating arrangement.
+          </p>
+
+          <p>
+            A change in the customer interface
+            must not, by itself, require a new
+            canonical customer identity or
+            reassignment of existing transactions.
+          </p>
+
+          <p>
+            Use the supported identity and
+            authorization mechanisms for each
+            integration model. Identity continuity
+            does not imply that credentials,
+            sessions or customer identifiers
+            are interchangeable across interfaces.
+          </p>
+
           <h3>Customer and beneficiary</h3>
 
           <p>
@@ -1188,6 +1318,20 @@ Financial customer ownership</code></pre>
 
                 </tr>
 
+                <tr>
+
+                  <td>Partner regulatory eligibility</td>
+
+                  <td>
+                    Determines whether the
+                    partner may access the
+                    financial capability under
+                    the applicable market and
+                    operating arrangement.
+                  </td>
+
+                </tr>
+
               </tbody>
 
             </table>
@@ -1199,8 +1343,9 @@ Financial customer ownership</code></pre>
           <p>
             Follow the verification requirements
             associated with the selected
-            financial capability, market and
-            transaction configuration.
+            financial capability, market,
+            transaction configuration and
+            approved operating arrangement.
           </p>
 
           <p>
@@ -1217,6 +1362,15 @@ Financial customer ownership</code></pre>
             every financial capability.
           </p>
 
+          <p>
+            Verification responsibilities depend
+            on the applicable legal requirements,
+            participating financial providers and
+            approved operating arrangement.
+            Changing the integration model does
+            not, by itself, remove those requirements.
+          </p>
+
           <div class="note">
 
             <strong>Identity resolution is not KYC approval.</strong>
@@ -1224,8 +1378,9 @@ Financial customer ownership</code></pre>
             <p>
               A successfully resolved customer
               identity does not guarantee
-              completed KYC, transaction approval
-              or unrestricted financial access.
+              completed KYC, transaction approval,
+              partner regulatory eligibility or
+              unrestricted financial access.
             </p>
 
           </div>
@@ -1239,10 +1394,12 @@ Financial customer ownership</code></pre>
           <h2>Security and privacy</h2>
 
           <p>
-            Your backend is responsible for
-            associating authenticated application
-            customers with the appropriate
-            external customer identifiers.
+            Where partner-defined customer
+            identity is supported, your backend
+            is responsible for associating
+            authenticated application customers
+            with the appropriate external
+            customer identifiers.
           </p>
 
           <ul>
@@ -1285,6 +1442,12 @@ Financial customer ownership</code></pre>
               transaction information according
               to the applicable authorization
               requirements.
+            </li>
+
+            <li>
+              Do not use customer identity resolution
+              to bypass partner, capability, market
+              or transaction authorization requirements.
             </li>
 
           </ul>
@@ -1433,6 +1596,21 @@ Financial customer ownership</code></pre>
 
                 <tr>
 
+                  <td>Integration model continuity</td>
+
+                  <td>
+                    Where multiple integration
+                    models are supported, changing
+                    the customer interface preserves
+                    the established customer and
+                    transaction associations without
+                    bypassing authorization requirements.
+                  </td>
+
+                </tr>
+
+                <tr>
+
                   <td>Unauthorized record access</td>
 
                   <td>
@@ -1455,6 +1633,21 @@ Financial customer ownership</code></pre>
 
                 </tr>
 
+                <tr>
+
+                  <td>Partner regulatory eligibility</td>
+
+                  <td>
+                    A valid customer identity
+                    does not enable financial
+                    operations outside the
+                    partner's approved markets,
+                    capabilities or operating
+                    arrangements.
+                  </td>
+
+                </tr>
+
               </tbody>
 
             </table>
@@ -1466,8 +1659,8 @@ Financial customer ownership</code></pre>
             objectives for the applicable
             integration contract. They do not
             establish that every financial
-            capability has completed
-            production validation.
+            capability or integration model
+            has completed production validation.
           </p>
 
           <p>
@@ -1495,8 +1688,8 @@ Financial customer ownership</code></pre>
 
               <p>
                 Understand financial infrastructure,
-                integration responsibilities
-                and capability boundaries.
+                customer relationships, regulatory
+                responsibilities and integration models.
               </p>
 
               <a
