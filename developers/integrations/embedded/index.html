@@ -12,7 +12,7 @@
 
   <meta
     name="description"
-    content="Integrate supported embedded financial experiences into your product using UniBridge transaction and funding infrastructure."
+    content="Understand how supported UniBridge financial interfaces can be embedded within partner applications while preserving customer relationships, transaction ownership and shared financial infrastructure."
   >
 
   <title>Embedded Integration | UniBridge Developers</title>
@@ -236,16 +236,20 @@
             Integration flow
           </a>
 
+          <a class="nav-link" href="#customer-context">
+            Customer context
+          </a>
+
+          <a class="nav-link" href="#customer-experience">
+            Customer experience
+          </a>
+
           <a class="nav-link" href="#funding-session">
             Funding session
           </a>
 
           <a class="nav-link" href="#next-action">
             Client-side actions
-          </a>
-
-          <a class="nav-link" href="#customer-experience">
-            Customer experience
           </a>
 
           <a class="nav-link" href="#status-and-recovery">
@@ -320,24 +324,25 @@
           <h1>Embedded Integration</h1>
 
           <p>
-            Financial experiences within your product.
+            Your product. Your customers.
+            UniBridge financial experiences.
           </p>
 
           <p>
-            Integrate supported customer-facing
-            financial interactions into your
-            application while using UniBridge
-            transaction and funding infrastructure.
+            Bring supported UniBridge financial
+            interfaces into your application
+            without building every financial
+            interaction yourself.
           </p>
 
           <div class="hero-actions">
 
             <span class="tag">
-              Embedded experiences
+              UniBridge-provided interfaces
             </span>
 
             <span class="tag">
-              Session-driven actions
+              Partner-controlled experience
             </span>
 
             <span class="tag">
@@ -355,54 +360,54 @@
           <h2>Overview</h2>
 
           <p>
-            Embedded integration combines
-            backend financial APIs with supported
-            client-side financial experiences.
+            Embedded integration is a delivery
+            model in which a supported
+            UniBridge-provided financial interface
+            is presented within the partner's
+            own application.
           </p>
 
           <p>
-            Your application manages the customer
-            journey and transaction context.
-            Required financial interactions are
-            presented through the supported
-            embedded or SDK-based mechanism
-            where available.
+            The partner controls the surrounding
+            product experience. The embedded
+            interface presents the supported
+            financial functionality using
+            UniBridge financial infrastructure.
           </p>
 
           <div class="grid grid-3">
 
             <article class="card">
 
-              <h3>Prepare on your backend</h3>
+              <h3>Connect your product</h3>
 
               <p>
-                Establish the authorized customer
-                and transaction context using
-                the applicable API contract.
+                Establish the approved partner
+                integration and customer context.
               </p>
 
             </article>
 
             <article class="card">
 
-              <h3>Present within your product</h3>
+              <h3>Present financial functionality</h3>
 
               <p>
-                Launch supported client-side
-                financial interactions using
-                the assigned transaction context.
+                Integrate a supported UniBridge
+                financial interface within
+                your application.
               </p>
 
             </article>
 
             <article class="card">
 
-              <h3>Track through UniBridge</h3>
+              <h3>Track the outcome</h3>
 
               <p>
-                Retrieve transaction information
-                and reconcile financial outcomes
-                through authorized backend interfaces.
+                Retrieve authorized transaction
+                information and reconcile
+                financial outcomes.
               </p>
 
             </article>
@@ -411,13 +416,14 @@
 
           <div class="note">
 
-            <strong>One financial operation, multiple presentation models.</strong>
+            <strong>One financial infrastructure, multiple delivery models.</strong>
 
             <p>
               Embedded integration changes
-              how supported customer interactions
-              are presented. It does not require
-              a separate settlement or funding
+              how financial functionality
+              is presented. It does not require
+              a separate customer ownership,
+              settlement, funding or execution
               infrastructure.
             </p>
 
@@ -432,23 +438,28 @@
           <h2>Integration architecture</h2>
 
           <p>
-            The partner backend establishes
-            the authorized financial context.
-            The client presents the supported
-            interaction associated with that context.
+            The embedded integration model
+            separates the partner's application,
+            the UniBridge-provided financial
+            interface and the underlying
+            financial infrastructure.
           </p>
 
           <pre><code class="language-text">Partner application
         |
-Partner backend
+Embedded UniBridge interface
         |
-UniBridge financial API
+Shared UniBridge infrastructure
         |
-Transaction / funding context
-        |
-Supported client-side action
-        |
-Financial status and reconciliation</code></pre>
+Supported financial participants</code></pre>
+
+          <p>
+            The partner backend establishes
+            the applicable integration access
+            and authorized customer context
+            through the approved integration
+            contract.
+          </p>
 
           <div class="table-wrap">
 
@@ -467,49 +478,66 @@ Financial status and reconciliation</code></pre>
 
                 <tr>
 
+                  <td>Partner application</td>
+
+                  <td>
+                    Surrounding product experience,
+                    navigation and presentation
+                    of the supported UniBridge
+                    financial interface.
+                  </td>
+
+                </tr>
+
+                <tr>
+
                   <td>Partner backend</td>
 
                   <td>
                     Private credentials,
-                    customer mapping,
-                    transaction preparation
-                    and authorized status retrieval.
+                    authorized customer mapping,
+                    integration access and
+                    application-level reconciliation.
                   </td>
 
                 </tr>
 
                 <tr>
 
-                  <td>Partner application</td>
+                  <td>UniBridge interface</td>
 
                   <td>
-                    Customer journey,
-                    transaction presentation
-                    and supported client-side actions.
+                    Supported customer-facing
+                    financial interactions within
+                    the approved embedded
+                    integration contract.
                   </td>
 
                 </tr>
 
                 <tr>
 
-                  <td>Embedded runtime</td>
+                  <td>UniBridge infrastructure</td>
 
                   <td>
-                    Performs the supported
-                    customer-facing interaction
-                    using the assigned runtime context.
+                    Shared customer and transaction
+                    context, financial coordination
+                    and capability-specific
+                    transaction information.
                   </td>
 
                 </tr>
 
                 <tr>
 
-                  <td>UniBridge</td>
+                  <td>Financial participants</td>
 
                   <td>
-                    Financial transaction context,
-                    supported funding and execution
-                    operations, and transaction information.
+                    Applicable authorization,
+                    verification, payment,
+                    custody, settlement or payout
+                    functions according to their
+                    respective roles.
                   </td>
 
                 </tr>
@@ -520,11 +548,64 @@ Financial status and reconciliation</code></pre>
 
           </div>
 
+          <h3>Embedded interfaces and provider runtimes</h3>
+
           <p>
-            Client-side interaction does not
-            replace backend authentication,
-            customer ownership or financial
-            transaction processing.
+            A UniBridge-provided interface
+            may itself use supported third-party
+            authorization, verification or
+            funding components.
+          </p>
+
+          <p>
+            These components are part of
+            the applicable financial interaction.
+            They are distinct from the
+            partner-facing embedded integration
+            model.
+          </p>
+
+          <div class="note">
+
+            <strong>A provider runtime is not a partner integration contract.</strong>
+
+            <p>
+              The availability of a provider SDK,
+              widget or client-side funding action
+              does not independently establish
+              that a UniBridge financial interface
+              is available for embedding within
+              a partner application.
+            </p>
+
+          </div>
+
+          <h3>Customer relationship and regulatory responsibilities</h3>
+
+          <p>
+            Under a licensed partner arrangement,
+            the partner retains the contractual
+            financial relationship with its customers
+            and the regulatory responsibilities
+            associated with its role.
+          </p>
+
+          <p>
+            Embedding a UniBridge-provided
+            interface does not, by itself,
+            transfer that relationship or
+            change the applicable regulatory
+            responsibilities.
+          </p>
+
+          <p>
+            See the
+            <a href="/developers/getting-started/operating-model.html#regulatory-model">
+              Operating Model
+            </a>
+            for participant responsibilities,
+            regulatory eligibility and
+            customer relationship principles.
           </p>
 
         </section>
@@ -537,9 +618,10 @@ Financial status and reconciliation</code></pre>
 
           <p>
             Embedded integration availability
-            depends on the selected financial
-            capability, market, funding method
-            and approved integration configuration.
+            depends on the financial capability,
+            supported interface, market,
+            partner regulatory eligibility and
+            approved integration configuration.
           </p>
 
           <div class="table-wrap">
@@ -559,13 +641,29 @@ Financial status and reconciliation</code></pre>
 
                 <tr>
 
+                  <td>Receive</td>
+
+                  <td>
+                    An existing UniBridge
+                    customer-facing payment
+                    experience that may be
+                    considered for embedded
+                    partner distribution under
+                    an approved integration contract.
+                  </td>
+
+                </tr>
+
+                <tr>
+
                   <td>Fiat On-ramp</td>
 
                   <td>
-                    Supported SDK-based funding
-                    experiences may be available
-                    through the transaction-specific
-                    funding action.
+                    Customer-facing funding
+                    interfaces may use supported
+                    provider runtimes. Partner
+                    embedding requires a separately
+                    supported interface contract.
                   </td>
 
                 </tr>
@@ -575,25 +673,12 @@ Financial status and reconciliation</code></pre>
                   <td>Payment Initiation</td>
 
                   <td>
-                    Bank selection and payment
-                    preparation may form part of
-                    the partner experience.
+                    Embedded presentation of
+                    supported payment preparation
+                    functionality depends on
+                    the approved integration.
                     Required bank authorization
-                    follows the supported flow.
-                  </td>
-
-                </tr>
-
-                <tr>
-
-                  <td>Receive</td>
-
-                  <td>
-                    Use the supported Receive
-                    payment experience.
-                    Embedded partner distribution
-                    requires an approved integration
-                    contract.
+                    follows the applicable flow.
                   </td>
 
                 </tr>
@@ -604,9 +689,10 @@ Financial status and reconciliation</code></pre>
 
                   <td>
                     Payout creation and tracking
-                    use backend APIs.
-                    Funding interactions depend
-                    on the assigned funding method.
+                    use the applicable financial
+                    APIs. Embedded presentation
+                    requires a supported
+                    customer-facing interface.
                   </td>
 
                 </tr>
@@ -619,19 +705,20 @@ Financial status and reconciliation</code></pre>
 
           <div class="note">
 
-            <strong>Embedded support is capability-specific.</strong>
+            <strong>Interface availability is capability-specific.</strong>
 
             <p>
-              The availability of an embedded
-              experience in one financial flow
-              does not establish availability
-              for every product, market or partner.
+              The existence of a UniBridge
+              customer-facing interface does not
+              independently establish that it
+              supports external partner embedding.
             </p>
 
             <p>
-              Confirm the supported client
-              integration mechanism before
-              implementing an embedded experience.
+              Confirm the supported interface,
+              integration mechanism, authorized
+              markets and operating arrangement
+              before implementation.
             </p>
 
           </div>
@@ -645,9 +732,10 @@ Financial status and reconciliation</code></pre>
           <h2>Integration flow</h2>
 
           <p>
-            The following sequence applies
-            to financial flows that expose
-            a supported client-side interaction.
+            The following sequence describes
+            the integration responsibilities
+            for a supported embedded
+            UniBridge financial interface.
           </p>
 
           <ol>
@@ -657,8 +745,8 @@ Financial status and reconciliation</code></pre>
               <strong>Establish integration access.</strong>
 
               Confirm the authorized financial
-              capability and supported embedded
-              integration mechanism.
+              capability, supported interface,
+              markets and operating arrangement.
 
             </li>
 
@@ -667,48 +755,49 @@ Financial status and reconciliation</code></pre>
               <strong>Establish customer context.</strong>
 
               Resolve the customer identity
-              required by the selected
-              financial operation.
+              and authorization required by
+              the approved integration contract.
 
             </li>
 
             <li>
 
-              <strong>Prepare the financial operation.</strong>
+              <strong>Obtain authorized interface access.</strong>
 
-              Use the applicable backend
-              API contract and preserve the
-              returned transaction identifiers.
-
-            </li>
-
-            <li>
-
-              <strong>Retrieve the assigned action.</strong>
-
-              Obtain the transaction-specific
-              funding or authorization information
-              through the supported interface.
+              Use the supported mechanism
+              to establish access to the
+              UniBridge financial interface.
 
             </li>
 
             <li>
 
-              <strong>Present the supported interaction.</strong>
+              <strong>Present the interface.</strong>
 
-              Initialize the approved client-side
-              runtime using the assigned action
-              and required client configuration.
+              Integrate the supported interface
+              within the partner application
+              using the approved delivery mechanism.
 
             </li>
 
             <li>
 
-              <strong>Retrieve the financial outcome.</strong>
+              <strong>Complete financial interactions.</strong>
 
-              Use authorized backend interfaces
-              to track and reconcile the original
-              financial operation.
+              Allow the customer to complete
+              the applicable financial workflow,
+              including required authorization,
+              verification or funding interactions.
+
+            </li>
+
+            <li>
+
+              <strong>Track and reconcile.</strong>
+
+              Preserve the associated financial
+              identifiers and retrieve the
+              outcome through authorized interfaces.
 
             </li>
 
@@ -717,11 +806,221 @@ Financial status and reconciliation</code></pre>
           <div class="note">
 
             <p>
-              This sequence describes integration
-              responsibilities rather than a
-              universal endpoint sequence.
-              Follow the selected capability's
-              documented operation order.
+              This sequence describes the
+              embedded integration model.
+              It is not a universal endpoint
+              sequence or a specification
+              for an existing SDK.
+            </p>
+
+            <p>
+              Some experiences may begin
+              with an authorized customer
+              or profile context before
+              an individual financial
+              transaction is created.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Customer Context -->
+
+        <section id="customer-context">
+
+          <h2>Customer context</h2>
+
+          <p>
+            An embedded financial interface
+            must operate within the applicable
+            authorized partner and customer
+            context.
+          </p>
+
+          <p>
+            Where partner-defined customer
+            identity is supported, use the
+            established customer association
+            through the approved integration
+            contract.
+          </p>
+
+          <p>
+            The embedded interface must not
+            independently assign a different
+            customer to an existing financial
+            operation solely because its
+            presentation model has changed.
+          </p>
+
+          <h3>Identity continuity</h3>
+
+          <p>
+            Where multiple integration models
+            are supported for the same partner
+            and capability, preserve the
+            established customer identity
+            and transaction associations.
+          </p>
+
+          <p>
+            Identity continuity does not
+            imply that private credentials,
+            customer identifiers or sessions
+            are interchangeable across
+            integration interfaces.
+          </p>
+
+          <h3>Customer authorization</h3>
+
+          <p>
+            Partner authentication, customer
+            identity and authorization to
+            access an embedded interface
+            are separate concerns.
+          </p>
+
+          <p>
+            An external customer identifier
+            is not an access credential.
+            Required customer authentication
+            and authorization must follow
+            the supported integration contract.
+          </p>
+
+          <div class="note">
+
+            <strong>Presentation does not determine ownership.</strong>
+
+            <p>
+              Embedding a financial interface
+              does not, by itself, establish
+              a new customer identity, transfer
+              transaction ownership or change
+              the contractual financial relationship.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Customer Experience -->
+
+        <section id="customer-experience">
+
+          <h2>Customer experience</h2>
+
+          <p>
+            The partner controls the surrounding
+            application experience while the
+            UniBridge-provided interface presents
+            the supported financial functionality.
+          </p>
+
+          <div class="grid">
+
+            <article class="card">
+
+              <h3>Product continuity</h3>
+
+              <p>
+                Present supported financial
+                functionality within the
+                partner's application.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Shared financial workflows</h3>
+
+              <p>
+                Reuse supported UniBridge
+                financial functionality rather
+                than independently rebuilding
+                the underlying financial workflow.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Required customer interactions</h3>
+
+              <p>
+                Preserve applicable authorization,
+                verification and funding
+                interactions.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Clear financial outcomes</h3>
+
+              <p>
+                Distinguish interface completion
+                from funding confirmation and
+                completed financial settlement.
+              </p>
+
+            </article>
+
+          </div>
+
+          <h3>Branding and disclosures</h3>
+
+          <p>
+            The partner retains control of
+            its surrounding product interface
+            and customer experience.
+          </p>
+
+          <p>
+            Customization of the embedded
+            UniBridge interface depends on
+            the supported branding configuration
+            and applicable financial requirements.
+          </p>
+
+          <p>
+            Required financial disclosures,
+            identification of responsible
+            financial participants and
+            customer authorization must
+            remain available where applicable.
+          </p>
+
+          <h3>External financial interactions</h3>
+
+          <p>
+            Certain financial workflows
+            may require external bank
+            authorization, identity verification
+            or provider-specific interactions.
+          </p>
+
+          <p>
+            These requirements may apply
+            to Direct API, Hosted and
+            Embedded integrations.
+            They do not, by themselves,
+            change the partner's
+            integration model.
+          </p>
+
+          <div class="note">
+
+            <strong>Embedded does not mean unrestricted white-label.</strong>
+
+            <p>
+              Interface delivery, branding
+              configuration, customer relationships
+              and regulatory responsibilities
+              are separate concerns.
             </p>
 
           </div>
@@ -735,19 +1034,23 @@ Financial status and reconciliation</code></pre>
           <h2>Funding session</h2>
 
           <p>
-            For financial flows using the shared
-            funding infrastructure, the funding
-            session provides the transaction-specific
-            funding context.
+            Where an embedded financial
+            experience uses the shared
+            funding infrastructure, the
+            existing funding session provides
+            the transaction-specific funding
+            context.
           </p>
 
           <p>
-            Retrieve the existing funding session
-            through the authorized interface
-            associated with the financial operation.
+            The funding session belongs to
+            the associated financial operation.
+            It is not, by itself, an access
+            session for a partner-embedded
+            UniBridge interface.
           </p>
 
-          <h3>Relevant response fields</h3>
+          <h3>Relevant funding response fields</h3>
 
           <div class="table-wrap">
 
@@ -837,7 +1140,7 @@ Financial status and reconciliation</code></pre>
 
                   <td>
                     Describes the assigned
-                    client-side action when present.
+                    financial action when present.
                   </td>
 
                 </tr>
@@ -850,9 +1153,10 @@ Financial status and reconciliation</code></pre>
 
                   <td>
                     Returned as null by the
-                    funding session retrieval contract.
-                    It is not the embedded
-                    runtime launch mechanism.
+                    funding session retrieval
+                    contract. It is not a
+                    partner interface embedding
+                    mechanism.
                   </td>
 
                 </tr>
@@ -864,10 +1168,11 @@ Financial status and reconciliation</code></pre>
           </div>
 
           <p>
-            This table describes selected
-            fields relevant to embedded
-            integration. It is not the
-            complete funding API response schema.
+            These fields belong to the
+            applicable funding API contract.
+            They do not define a universal
+            embedded interface initialization
+            schema.
           </p>
 
           <div class="note">
@@ -877,9 +1182,10 @@ Financial status and reconciliation</code></pre>
             <p>
               Funding session retrieval is
               a read-only operation.
-              It does not generate a new widget,
-              create a new financial transaction
-              or initiate a new funding operation.
+              It does not create another
+              financial transaction, generate
+              a partner embedding session
+              or initiate another funding operation.
             </p>
 
           </div>
@@ -893,64 +1199,45 @@ Financial status and reconciliation</code></pre>
           <h2>Client-side actions</h2>
 
           <p>
-            The canonical funding session
-            exposes
+            Supported financial workflows
+            may expose transaction-specific
+            actions through the canonical
             <code>next_action</code>
-            when a supported client-side
-            action is associated with the session.
+            field.
           </p>
 
           <p>
-            For SDK-based or embedded funding
-            experiences, this action provides
-            the runtime launch context.
+            These actions may describe
+            required customer interactions
+            or other supported funding steps.
+            Their interpretation depends
+            on the applicable financial
+            contract and runtime.
           </p>
 
-          <h3>Action handling</h3>
+          <h3>Financial actions and interface delivery</h3>
 
-          <ol>
+          <p>
+            A UniBridge-provided interface
+            may handle provider-specific
+            actions as part of its
+            supported financial workflow.
+          </p>
 
-            <li>
+          <p>
+            The partner should implement
+            only the client-side interactions
+            explicitly assigned to it by
+            the approved integration contract.
+          </p>
 
-              Retrieve the funding session
-              through the applicable authorized
-              backend interface.
-
-            </li>
-
-            <li>
-
-              Determine whether an assigned
-              <code>next_action</code>
-              is present.
-
-            </li>
-
-            <li>
-
-              Validate that the action is
-              supported by your approved
-              client integration.
-
-            </li>
-
-            <li>
-
-              Pass only the required client-safe
-              configuration to the supported
-              runtime.
-
-            </li>
-
-            <li>
-
-              Present the required customer
-              interaction and preserve the
-              original transaction association.
-
-            </li>
-
-          </ol>
+          <p>
+            Do not independently recreate
+            provider-specific funding or
+            verification integrations solely
+            because the UniBridge interface
+            is embedded within your application.
+          </p>
 
           <h3>Action availability</h3>
 
@@ -962,7 +1249,7 @@ Financial status and reconciliation</code></pre>
 
                 <tr>
                   <th scope="col">Condition</th>
-                  <th scope="col">Application behavior</th>
+                  <th scope="col">Expected behavior</th>
                 </tr>
 
               </thead>
@@ -975,8 +1262,8 @@ Financial status and reconciliation</code></pre>
 
                   <td>
                     Follow the approved
-                    client-side integration
-                    mechanism for that action.
+                    financial interaction
+                    mechanism.
                   </td>
 
                 </tr>
@@ -986,10 +1273,9 @@ Financial status and reconciliation</code></pre>
                   <td>No action present</td>
 
                   <td>
-                    Follow the applicable funding
-                    instructions and transaction
-                    state. Do not assume that
-                    an embedded runtime is required.
+                    Follow the applicable
+                    transaction state and
+                    funding instructions.
                   </td>
 
                 </tr>
@@ -999,22 +1285,23 @@ Financial status and reconciliation</code></pre>
                   <td>Unsupported action</td>
 
                   <td>
-                    Stop the client-side launch
-                    and handle the unsupported
+                    Handle the unsupported
                     configuration without
-                    creating another transaction.
+                    creating another financial
+                    transaction.
                   </td>
 
                 </tr>
 
                 <tr>
 
-                  <td>Unavailable or expired session</td>
+                  <td>Unavailable or expired context</td>
 
                   <td>
                     Follow the applicable
                     recovery procedure before
-                    attempting another financial action.
+                    attempting another
+                    financial action.
                   </td>
 
                 </tr>
@@ -1032,138 +1319,37 @@ Financial status and reconciliation</code></pre>
             <p>
               A null
               <code>widget_url</code>
-              does not indicate that an embedded
-              funding experience is unavailable.
+              does not independently establish
+              that a supported client-side
+              funding interaction is unavailable.
             </p>
 
             <p>
-              Follow the assigned
-              <code>next_action</code>
-              and the supported runtime contract
-              rather than constructing a provider
-              URL or assuming a hosted fallback.
+              Follow the assigned financial
+              action and approved runtime
+              contract rather than constructing
+              provider URLs or assuming a
+              hosted or embedded fallback.
             </p>
 
           </div>
 
-          <h3>Runtime integration</h3>
+          <h3>Runtime boundaries</h3>
 
           <p>
-            Client-side action interpretation
-            depends on the approved runtime
-            and financial configuration.
+            Provider SDKs, funding actions
+            and verification components
+            do not define the external
+            UniBridge embedded integration
+            mechanism.
           </p>
 
           <p>
-            Do not assume that every action
-            uses the same SDK, initialization
-            method, client configuration
-            or completion event.
+            Do not assume that all supported
+            financial interfaces use the same
+            SDK, initialization mechanism,
+            client configuration or event contract.
           </p>
-
-        </section>
-
-        <!-- Customer Experience -->
-
-        <section id="customer-experience">
-
-          <h2>Customer experience</h2>
-
-          <p>
-            Embedded integration allows
-            supported financial interactions
-            to form part of your application's
-            customer journey.
-          </p>
-
-          <div class="grid">
-
-            <article class="card">
-
-              <h3>Product continuity</h3>
-
-              <p>
-                Maintain the transaction context
-                as the customer moves between
-                your application and required
-                financial interactions.
-              </p>
-
-            </article>
-
-            <article class="card">
-
-              <h3>Required authorization</h3>
-
-              <p>
-                Present supported bank,
-                identity verification or payment
-                authorization experiences
-                where required.
-              </p>
-
-            </article>
-
-            <article class="card">
-
-              <h3>Consistent presentation</h3>
-
-              <p>
-                Display transaction information
-                using the applicable financial
-                response and assigned funding
-                instructions.
-              </p>
-
-            </article>
-
-            <article class="card">
-
-              <h3>Clear transaction outcome</h3>
-
-              <p>
-                Distinguish customer interaction
-                completion from funding confirmation
-                and completed financial settlement.
-              </p>
-
-            </article>
-
-          </div>
-
-          <h3>Branding and disclosures</h3>
-
-          <p>
-            Your application retains control
-            of its own interface and surrounding
-            customer experience.
-          </p>
-
-          <p>
-            Customization of the embedded
-            financial interaction depends
-            on the supported runtime and
-            applicable financial requirements.
-          </p>
-
-          <p>
-            Required verification, authorization,
-            financial disclosures and third-party
-            identification must remain available
-            where applicable.
-          </p>
-
-          <div class="note">
-
-            <strong>Embedded does not mean unrestricted white-label.</strong>
-
-            <p>
-              The integration presentation model
-              and the available branding
-              configuration are separate concerns.
-            </p>
-
-          </div>
 
         </section>
 
@@ -1174,24 +1360,20 @@ Financial status and reconciliation</code></pre>
           <h2>Status and recovery</h2>
 
           <p>
-            Track the original financial operation
-            independently of the embedded
-            runtime's presentation state.
+            Track the underlying financial
+            operation independently of
+            the embedded interface's
+            presentation state.
           </p>
 
           <h3>Financial confirmation</h3>
 
           <p>
-            A successful client-side interaction
-            may indicate that the customer
-            completed a required action.
-          </p>
-
-          <p>
-            It does not independently establish
-            that funding has been confirmed
-            or that the financial transaction
-            has completed.
+            Completion of a customer-facing
+            interaction does not independently
+            establish that funding has been
+            confirmed or that the financial
+            transaction has completed.
           </p>
 
           <p>
@@ -1200,35 +1382,55 @@ Financial status and reconciliation</code></pre>
             backend interface.
           </p>
 
+          <p>
+            Where the approved embedded
+            contract exposes client-side
+            events, use them according to
+            their documented purpose.
+            Do not treat presentation events
+            as authoritative financial
+            confirmation.
+          </p>
+
           <h3>Interrupted customer experience</h3>
 
           <p>
-            If the customer closes the embedded
-            experience, refreshes the application
-            or loses connectivity, preserve
-            the existing transaction identifiers.
+            If the customer closes the
+            embedded interface, refreshes
+            the application or loses
+            connectivity, preserve the
+            existing transaction identifiers
+            where a financial operation
+            has already been created.
           </p>
 
           <p>
-            Retrieve the current transaction
-            and funding state before deciding
-            whether the interaction can be resumed.
+            Retrieve the current financial
+            state before deciding whether
+            the interaction can be resumed.
           </p>
 
           <p>
-            Resume only through a supported
-            action and a valid transaction context.
-            Do not assume that every embedded
-            runtime supports automatic resumption.
+            Resume only through the supported
+            integration mechanism and a
+            valid authorized context.
           </p>
 
           <h3>Expired or failed operations</h3>
 
           <p>
-            If a funding session is unavailable
-            or expired, reconcile the financial
-            state before attempting another
-            funding operation.
+            Expiration of interface access
+            and expiration of an underlying
+            financial session are separate
+            concerns.
+          </p>
+
+          <p>
+            Re-establish interface access
+            only through the supported
+            mechanism. Reconcile the
+            financial state before attempting
+            another financial operation.
           </p>
 
           <div class="note warning">
@@ -1236,7 +1438,7 @@ Financial status and reconciliation</code></pre>
             <strong>Do not duplicate financial operations.</strong>
 
             <p>
-              Closing an embedded experience
+              Closing an embedded interface
               does not independently cancel
               the underlying financial transaction.
             </p>
@@ -1272,9 +1474,11 @@ Financial status and reconciliation</code></pre>
           <h2>Security</h2>
 
           <p>
-            Maintain a clear security boundary
-            between the partner backend
-            and the client-side financial runtime.
+            Maintain clear security boundaries
+            between the partner backend,
+            partner application, embedded
+            UniBridge interface and
+            underlying financial infrastructure.
           </p>
 
           <ul>
@@ -1286,53 +1490,81 @@ Financial status and reconciliation</code></pre>
             </li>
 
             <li>
-              Establish the authorized customer
-              and transaction context before
-              retrieving client-side actions.
+              Establish the authorized partner
+              and customer context through
+              the supported integration contract.
             </li>
 
             <li>
-              Expose only the configuration
-              required by the approved
-              client-side runtime.
+              Restrict interface access to
+              the authorized customer,
+              partner and permitted functionality.
+            </li>
+
+            <li>
+              Use only approved interface
+              delivery mechanisms and
+              application origins where applicable.
+            </li>
+
+            <li>
+              Expose only the client-safe
+              configuration required by
+              the supported interface.
             </li>
 
             <li>
               Do not forward complete private
               funding or settlement responses
-              to the browser without filtering
-              unnecessary server-side information.
+              to untrusted client environments.
             </li>
 
             <li>
-              Use only supported action types
-              and approved runtime integrations.
+              Protect temporary access
+              credentials and runtime
+              configuration where applicable.
             </li>
 
             <li>
-              Treat temporary runtime credentials
-              and session configuration as
-              sensitive information.
+              Where cross-origin communication
+              is supported, validate message
+              origins and follow the approved
+              communication contract.
             </li>
 
             <li>
-              Preserve required authorization
-              and verification interactions.
+              Preserve required customer
+              authorization, verification
+              and financial disclosures.
             </li>
 
             <li>
-              Confirm financial outcomes through
-              authorized backend interfaces.
+              Confirm financial outcomes
+              through authorized backend
+              interfaces.
             </li>
 
           </ul>
 
-          <p>
-            Do not embed arbitrary financial
-            pages in an iframe or assume
-            that a hosted URL supports
-            cross-origin embedding.
-          </p>
+          <div class="note warning">
+
+            <strong>Use only the supported embedding mechanism.</strong>
+
+            <p>
+              Do not embed arbitrary financial
+              pages in an iframe or assume
+              that an existing UniBridge
+              hosted URL supports external
+              cross-origin embedding.
+            </p>
+
+            <p>
+              Interface access must not bypass
+              partner, customer, capability,
+              market or transaction authorization.
+            </p>
+
+          </div>
 
           <p>
             See the
@@ -1351,8 +1583,8 @@ Financial status and reconciliation</code></pre>
           <h2>Integration validation</h2>
 
           <p>
-            Validate the complete embedded
-            experience and its associated
+            Validate the supported embedded
+            interface and its associated
             financial lifecycle before
             enabling live customer transactions.
           </p>
@@ -1374,74 +1606,116 @@ Financial status and reconciliation</code></pre>
 
                 <tr>
 
-                  <td>Valid transaction context</td>
+                  <td>Authorized interface access</td>
 
                   <td>
-                    The assigned client-side
-                    action corresponds to the
-                    intended financial operation.
+                    The supported interface
+                    is available only within
+                    the approved partner
+                    and customer context.
                   </td>
 
                 </tr>
 
                 <tr>
 
-                  <td>Supported runtime action</td>
+                  <td>Interface initialization</td>
 
                   <td>
-                    The approved embedded
-                    runtime initializes using
-                    the assigned client configuration.
+                    The UniBridge interface
+                    initializes through the
+                    approved embedding mechanism.
                   </td>
 
                 </tr>
 
                 <tr>
 
-                  <td>Null widget URL</td>
+                  <td>Partner isolation</td>
 
                   <td>
-                    The application follows
-                    the supported next action
-                    without requiring a hosted URL.
+                    One partner cannot access
+                    another partner's private
+                    customer or financial context.
                   </td>
 
                 </tr>
 
                 <tr>
 
-                  <td>No client-side action</td>
+                  <td>Customer isolation</td>
 
                   <td>
-                    The application handles
-                    the applicable funding
-                    instructions and transaction state.
+                    The interface does not
+                    expose financial records
+                    belonging to an unauthorized
+                    customer.
                   </td>
 
                 </tr>
 
                 <tr>
 
-                  <td>Unsupported action</td>
+                  <td>Application origin</td>
 
                   <td>
-                    The application stops
-                    the unsupported launch
-                    without duplicating the
-                    financial operation.
+                    Where origin restrictions
+                    apply, unauthorized origins
+                    cannot initialize or interact
+                    with the protected interface.
                   </td>
 
                 </tr>
 
                 <tr>
 
-                  <td>Customer authorization</td>
+                  <td>Identity continuity</td>
 
                   <td>
-                    Required customer interactions
-                    are presented without
-                    bypassing applicable
-                    authorization requirements.
+                    Changing the supported
+                    presentation model preserves
+                    established customer and
+                    transaction associations
+                    without bypassing authorization.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Regulatory eligibility</td>
+
+                  <td>
+                    Interface access does not
+                    enable financial operations
+                    outside the approved markets,
+                    capabilities or operating
+                    arrangements.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Branding and disclosures</td>
+
+                  <td>
+                    Supported branding preserves
+                    required financial disclosures
+                    and participant identification.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Required customer action</td>
+
+                  <td>
+                    Applicable authorization,
+                    verification and funding
+                    interactions follow the
+                    approved financial workflow.
                   </td>
 
                 </tr>
@@ -1451,23 +1725,23 @@ Financial status and reconciliation</code></pre>
                   <td>Interrupted experience</td>
 
                   <td>
-                    The original transaction
-                    remains identifiable and
+                    Existing financial operations
+                    remain identifiable and
                     can be reconciled through
-                    the applicable interface.
+                    authorized interfaces.
                   </td>
 
                 </tr>
 
                 <tr>
 
-                  <td>Expired funding session</td>
+                  <td>Expired access or funding context</td>
 
                   <td>
-                    The application handles
-                    the unavailable session
-                    without blindly recreating
-                    the financial operation.
+                    Expiration is handled through
+                    the applicable recovery
+                    mechanism without unintended
+                    duplicate transactions.
                   </td>
 
                 </tr>
@@ -1486,25 +1760,13 @@ Financial status and reconciliation</code></pre>
 
                 <tr>
 
-                  <td>Unauthorized session access</td>
-
-                  <td>
-                    Private financial context
-                    remains restricted to
-                    the authorized customer
-                    and partner.
-                  </td>
-
-                </tr>
-
-                <tr>
-
                   <td>Credential exposure</td>
 
                   <td>
                     Private backend credentials
                     are not exposed through
-                    client configuration or logs.
+                    interface configuration,
+                    client communication or logs.
                   </td>
 
                 </tr>
@@ -1516,11 +1778,12 @@ Financial status and reconciliation</code></pre>
           </div>
 
           <p>
-            These scenarios describe integration
-            validation objectives. They do not
-            establish that every embedded
-            configuration has completed
-            production validation.
+            These scenarios describe
+            integration validation objectives.
+            They do not establish that
+            every financial interface or
+            embedded configuration is
+            implemented or production-ready.
           </p>
 
           <p>
@@ -1547,9 +1810,9 @@ Financial status and reconciliation</code></pre>
               <h3>Operating Model</h3>
 
               <p>
-                Understand the shared financial
-                infrastructure and integration
-                responsibility boundaries.
+                Understand financial infrastructure,
+                customer relationships, regulatory
+                responsibilities and integration models.
               </p>
 
               <a
