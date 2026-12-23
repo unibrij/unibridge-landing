@@ -1,0 +1,1618 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Understand customer identity, partner-scoped customer references and transaction ownership across UniBridge financial capabilities."
+  >
+
+  <title>Customer Identity | UniBridge Developers</title>
+
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+  <!-- Shared Developer Header -->
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+
+        <a href="/developers/">
+          Overview
+        </a>
+
+        <a
+          href="/developers/guides/"
+          class="active"
+          aria-current="location"
+        >
+          Guides
+        </a>
+
+        <a href="/developers/api-reference/">
+          API Reference
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-controls="developers-sidebar"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+
+    </div>
+
+  </header>
+
+  <!-- Documentation Shell -->
+
+  <div class="docs-shell">
+
+    <aside
+      class="docs-sidebar"
+      id="developers-sidebar"
+      aria-label="Guides navigation"
+    >
+
+      <div class="docs-topbar">
+
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-close
+          aria-label="Close developer navigation"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <strong>Navigation</strong>
+
+      </div>
+
+      <div class="docs-brand">
+
+        <div class="docs-brand-text">
+
+          <span class="docs-brand-title">
+            UniBridge Guides
+          </span>
+
+          <span class="docs-brand-subtitle">
+            Integration documentation
+          </span>
+
+        </div>
+
+      </div>
+
+      <nav
+        aria-label="Developer platform navigation"
+        data-developers-mobile-navigation
+      ></nav>
+
+      <a
+        class="docs-back-home"
+        href="/developers/"
+      >
+        &larr; Developers Home
+      </a>
+
+      <!-- Shared Navigation Registry -->
+
+      <nav
+        data-developers-navigation
+        aria-label="Guides documentation"
+      >
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Getting Started
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/guides/"
+          >
+            Guides Overview
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/getting-started/operating-model.html"
+          >
+            Operating Model
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Integration Guides
+          </div>
+
+          <a
+            class="nav-link active"
+            href="/developers/integrations/customer-identity.html"
+            aria-current="page"
+          >
+            Customer Identity
+          </a>
+
+        </div>
+
+      </nav>
+
+      <!-- Page-specific Navigation -->
+
+      <nav aria-label="On this page">
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a class="nav-link" href="#overview">
+            Overview
+          </a>
+
+          <a class="nav-link" href="#identity-model">
+            Identity model
+          </a>
+
+          <a class="nav-link" href="#partner-customers">
+            Partner customers
+          </a>
+
+          <a class="nav-link" href="#external-customer-id">
+            External customer identifiers
+          </a>
+
+          <a class="nav-link" href="#capability-context">
+            Capability-specific identity
+          </a>
+
+          <a class="nav-link" href="#ownership">
+            Transaction ownership
+          </a>
+
+          <a class="nav-link" href="#verification">
+            Identity and verification
+          </a>
+
+          <a class="nav-link" href="#security">
+            Security and privacy
+          </a>
+
+          <a class="nav-link" href="#validation">
+            Integration validation
+          </a>
+
+          <a class="nav-link" href="#resources">
+            Related documentation
+          </a>
+
+        </div>
+
+      </nav>
+
+    </aside>
+
+    <div
+      class="docs-overlay"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Main Documentation -->
+
+    <main
+      class="docs-main"
+      id="main-content"
+      tabindex="-1"
+    >
+
+      <div class="docs-content">
+
+        <nav
+          class="breadcrumbs"
+          data-developers-breadcrumbs
+          aria-label="Breadcrumb"
+        >
+
+          <a href="/developers/">
+            Developers
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <a href="/developers/guides/">
+            Guides
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">
+            Customer Identity
+          </span>
+
+        </nav>
+
+        <!-- Hero -->
+
+        <section class="hero">
+
+          <span class="eyebrow">
+            Integration Guides
+          </span>
+
+          <h1>Customer Identity</h1>
+
+          <p>
+            Your customers. Your customer identifiers.
+            Consistent financial ownership.
+          </p>
+
+          <p>
+            Associate financial operations with
+            the appropriate customer while retaining
+            control of your application's customer
+            identity and authentication experience.
+          </p>
+
+          <div class="hero-actions">
+
+            <span class="tag">
+              Customer ownership
+            </span>
+
+            <span class="tag">
+              Partner-scoped identity
+            </span>
+
+            <span class="tag">
+              Shared financial infrastructure
+            </span>
+
+          </div>
+
+        </section>
+
+        <!-- Overview -->
+
+        <section id="overview">
+
+          <h2>Overview</h2>
+
+          <p>
+            UniBridge uses a canonical customer
+            model to associate financial operations
+            with their appropriate customer owner.
+          </p>
+
+          <p>
+            Authentication mechanisms may differ
+            across products and integration models.
+            The underlying financial ownership
+            model remains independent of the
+            authentication provider.
+          </p>
+
+          <div class="grid grid-3">
+
+            <article class="card">
+
+              <h3>Identify</h3>
+
+              <p>
+                Establish the customer through
+                the identity mechanism supported
+                by the selected financial capability.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Associate</h3>
+
+              <p>
+                Associate the financial operation
+                with its resolved customer owner.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Preserve</h3>
+
+              <p>
+                Maintain consistent customer
+                ownership throughout the
+                applicable financial lifecycle.
+              </p>
+
+            </article>
+
+          </div>
+
+          <div class="note">
+
+            <strong>One ownership model, multiple identity mechanisms.</strong>
+
+            <p>
+              A shared customer model does not
+              mean that every financial capability
+              accepts the same authentication
+              mechanism or customer identifier.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Identity Model -->
+
+        <section id="identity-model">
+
+          <h2>Identity model</h2>
+
+          <p>
+            Authentication, customer identity
+            and transaction ownership serve
+            different purposes within a
+            financial integration.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Concept</th>
+                  <th scope="col">Purpose</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Partner authentication</td>
+
+                  <td>
+                    Establishes the identity of
+                    the integration partner
+                    making an API request.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Customer authentication</td>
+
+                  <td>
+                    Establishes an authenticated
+                    customer identity where
+                    required by the selected flow.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Customer resolution</td>
+
+                  <td>
+                    Associates a supported identity
+                    with a canonical UniBridge
+                    customer.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Transaction ownership</td>
+
+                  <td>
+                    Associates a financial operation
+                    with its resolved customer owner.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Beneficiary</td>
+
+                  <td>
+                    Identifies the intended recipient
+                    or destination of funds.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Customer verification</td>
+
+                  <td>
+                    Establishes the applicable
+                    verification status and
+                    financial eligibility.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Canonical customer ownership</h3>
+
+          <p>
+            The ownership architecture resolves
+            the applicable customer identity
+            before creating a money-moving session.
+          </p>
+
+          <pre><code class="language-text">Authenticated or trusted identity
+                |
+        Customer resolution
+                |
+         Customer context
+                |
+         Session ownership
+                |
+            Settlement
+                |
+      KYC / Funding / Receipt</code></pre>
+
+          <p>
+            Downstream financial operations
+            use the established customer
+            ownership rather than independently
+            assigning a new customer to an
+            existing transaction.
+          </p>
+
+        </section>
+
+        <!-- Partner Customers -->
+
+        <section id="partner-customers">
+
+          <h2>Partner customers</h2>
+
+          <p>
+            Where partner-defined customer
+            identity is supported, your product
+            can use its existing customer
+            identifiers without requiring a
+            separate UniBridge customer login
+            solely for identity resolution.
+          </p>
+
+          <p>
+            Your backend supplies the stable
+            identifier of the customer associated
+            with the financial operation.
+          </p>
+
+          <p>
+            UniBridge resolves that identifier
+            within the authenticated partner's
+            namespace.
+          </p>
+
+          <pre><code class="language-text">Partner identity
+        +
+External customer identifier
+        |
+Canonical customer resolution
+        |
+Financial customer ownership</code></pre>
+
+          <h3>Partner namespace</h3>
+
+          <p>
+            The same external customer identifier
+            may exist in different partner
+            applications without representing
+            the same UniBridge customer identity.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Partner</th>
+                  <th scope="col">External customer</th>
+                  <th scope="col">Identity scope</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Partner A</td>
+
+                  <td>
+                    <code>customer_001</code>
+                  </td>
+
+                  <td>Partner A customer</td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Partner B</td>
+
+                  <td>
+                    <code>customer_001</code>
+                  </td>
+
+                  <td>Partner B customer</td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p>
+            These references are resolved within
+            separate partner namespaces.
+            Identical external identifiers do not
+            establish a shared customer identity
+            across partners.
+          </p>
+
+          <div class="note">
+
+            <strong>Identity scope is not access authorization.</strong>
+
+            <p>
+              A partner-scoped customer identifier
+              establishes an identity association.
+              Access to financial operations and
+              records remains subject to the
+              applicable authentication and
+              authorization requirements.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- External Customer Identifiers -->
+
+        <section id="external-customer-id">
+
+          <h2>External customer identifiers</h2>
+
+          <p>
+            The Global Payouts creation contract
+            requires an
+            <code>external_customer_id</code>
+            identifying the customer associated
+            with the payout operation.
+          </p>
+
+          <h3>Identifier requirements</h3>
+
+          <ul>
+
+            <li>
+              Supply a non-empty string.
+            </li>
+
+            <li>
+              Use a stable identifier for the
+              same customer across transactions.
+            </li>
+
+            <li>
+              Assign distinct identifiers to
+              distinct customers within your
+              partner namespace.
+            </li>
+
+            <li>
+              Do not use the partner identifier
+              itself as a shared customer
+              identifier for unrelated customers.
+            </li>
+
+            <li>
+              Do not reassign an existing customer
+              identifier to a different customer.
+            </li>
+
+          </ul>
+
+          <p>
+            Leading and trailing whitespace
+            is removed from the supplied
+            identifier. Identifier case is
+            preserved.
+          </p>
+
+          <h3>Customer and transaction references</h3>
+
+          <p>
+            The customer reference identifies
+            the customer. The transaction reference
+            correlates an individual financial
+            operation with your application records.
+          </p>
+
+          <pre><code class="language-json">{
+  "external_customer_id": "customer_001",
+  "external_reference": "payout_001"
+}</code></pre>
+
+          <p>
+            A subsequent transaction for the
+            same customer can retain the same
+            customer identifier while using
+            a different transaction reference.
+          </p>
+
+          <pre><code class="language-json">{
+  "external_customer_id": "customer_001",
+  "external_reference": "payout_002"
+}</code></pre>
+
+          <p>
+            These examples illustrate identity
+            and transaction reference fields only.
+            They are not complete payout
+            creation requests.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Meaning</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    <code>external_customer_id</code>
+                  </td>
+
+                  <td>
+                    Stable partner-defined
+                    customer reference.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>external_reference</code>
+                  </td>
+
+                  <td>
+                    Partner-defined transaction
+                    correlation reference.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>route_id</code>
+                  </td>
+
+                  <td>
+                    UniBridge payout transaction
+                    identifier when returned by
+                    the Global Payouts creation
+                    operation.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="note warning">
+
+            <strong>Customer identity is not transaction idempotency.</strong>
+
+            <p>
+              Reusing an external customer identifier
+              associates operations with the same
+              customer identity. It does not prevent
+              duplicate financial transactions.
+            </p>
+
+            <p>
+              A transaction correlation reference
+              is also not, by itself, a guarantee
+              of idempotent execution.
+            </p>
+
+          </div>
+
+          <p>
+            See the
+            <a href="/developers/api-reference/idempotency.html">
+              Idempotency reference
+            </a>
+            for duplicate prevention guidance.
+          </p>
+
+        </section>
+
+        <!-- Capability-specific Identity -->
+
+        <section id="capability-context">
+
+          <h2>Capability-specific identity</h2>
+
+          <p>
+            Use the customer identity mechanism
+            defined by the selected financial
+            capability.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Capability or channel</th>
+                  <th scope="col">Identity mechanism</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Global Payouts</td>
+
+                  <td>
+                    Authenticated partner context
+                    and partner-defined
+                    <code>external_customer_id</code>
+                    in the payout creation request.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Receive</td>
+
+                  <td>
+                    Authenticated customer context
+                    for profile management.
+                    Public payment access uses
+                    the applicable Receive token.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Customer-facing fiat flows</td>
+
+                  <td>
+                    Customer identity established
+                    through the applicable
+                    authenticated customer experience.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Connect</td>
+
+                  <td>
+                    Wallet identity established
+                    through the supported wallet
+                    authentication mechanism.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Payment Initiation</td>
+
+                  <td>
+                    Follow the identity and
+                    authorization requirements
+                    defined for the approved
+                    payment initiation integration.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Global Payouts</h3>
+
+          <p>
+            The payout creation operation resolves
+            the partner-defined customer identifier
+            through the shared customer identity
+            infrastructure.
+          </p>
+
+          <p>
+            The resolved customer context is
+            associated with the transaction session
+            and its resulting settlement.
+          </p>
+
+          <h3>Receive</h3>
+
+          <p>
+            Receive profile ownership is associated
+            with the authenticated customer context
+            used to manage the profile.
+          </p>
+
+          <p>
+            A public Receive token identifies
+            the associated payment experience.
+            It is not a substitute for customer
+            authentication or profile management
+            authorization.
+          </p>
+
+          <div class="note">
+
+            <strong>Use the approved identity contract.</strong>
+
+            <p>
+              Support for
+              <code>external_customer_id</code>
+              in Global Payouts does not imply
+              that the same field establishes
+              customer ownership in Receive,
+              Payment Initiation or every other
+              integration interface.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Transaction Ownership -->
+
+        <section id="ownership">
+
+          <h2>Transaction ownership</h2>
+
+          <p>
+            The transaction session establishes
+            the persistent customer ownership
+            boundary for the applicable
+            financial operation.
+          </p>
+
+          <p>
+            The ownership model requires
+            downstream financial records
+            to preserve the established
+            customer association.
+          </p>
+
+          <div class="grid grid-3">
+
+            <article class="card">
+
+              <h3>Session</h3>
+
+              <p>
+                Establishes the customer owner
+                of the financial operation.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Settlement</h3>
+
+              <p>
+                Inherits customer ownership
+                from the originating session
+                or trusted customer-owned context.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Financial lifecycle</h3>
+
+              <p>
+                Uses the established ownership
+                for applicable verification,
+                funding and receipt operations.
+              </p>
+
+            </article>
+
+          </div>
+
+          <h3>Customer and beneficiary</h3>
+
+          <p>
+            The customer associated with a
+            financial operation is not necessarily
+            the recipient of funds.
+          </p>
+
+          <p>
+            For example, a customer of your
+            application may initiate a payout
+            to another person or financial
+            destination.
+          </p>
+
+          <p>
+            Preserve the initiating customer's
+            identity while supplying the
+            beneficiary information required
+            by the payout contract.
+          </p>
+
+          <h3>Internal customer identifiers</h3>
+
+          <p>
+            Canonical UniBridge customer identifiers
+            are established through trusted
+            server-side identity resolution.
+          </p>
+
+          <p>
+            Do not attempt to assign or override
+            internal customer ownership through
+            arbitrary transaction request fields.
+          </p>
+
+          <div class="note warning">
+
+            <strong>Do not transfer transaction ownership.</strong>
+
+            <p>
+              Changing a customer reference
+              in your application does not
+              transfer ownership of an existing
+              UniBridge financial transaction.
+            </p>
+
+            <p>
+              Preserve the original customer
+              and transaction association
+              during reconciliation and recovery.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Identity and Verification -->
+
+        <section id="verification">
+
+          <h2>Identity and verification</h2>
+
+          <p>
+            Customer identity and customer
+            verification are separate concerns.
+          </p>
+
+          <p>
+            Resolving a customer identifier
+            establishes which customer is
+            associated with the financial
+            operation. It does not independently
+            establish that the customer has
+            completed the required verification.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Process</th>
+                  <th scope="col">Purpose</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Authentication</td>
+
+                  <td>
+                    Establishes an authenticated
+                    identity or integration context.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Customer resolution</td>
+
+                  <td>
+                    Associates the identity
+                    with a canonical customer.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Customer verification</td>
+
+                  <td>
+                    Establishes applicable
+                    verification information
+                    and status.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Transaction eligibility</td>
+
+                  <td>
+                    Determines whether the
+                    applicable financial operation
+                    can proceed under the
+                    supported configuration.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Verification requirements</h3>
+
+          <p>
+            Follow the verification requirements
+            associated with the selected
+            financial capability, market and
+            transaction configuration.
+          </p>
+
+          <p>
+            Where customer verification is required,
+            it must remain associated with the
+            appropriate customer context.
+          </p>
+
+          <p>
+            The use of a partner-defined customer
+            identifier does not establish that
+            verification performed by the partner
+            will automatically be accepted by
+            every financial capability.
+          </p>
+
+          <div class="note">
+
+            <strong>Identity resolution is not KYC approval.</strong>
+
+            <p>
+              A successfully resolved customer
+              identity does not guarantee
+              completed KYC, transaction approval
+              or unrestricted financial access.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Security and Privacy -->
+
+        <section id="security">
+
+          <h2>Security and privacy</h2>
+
+          <p>
+            Your backend is responsible for
+            associating authenticated application
+            customers with the appropriate
+            external customer identifiers.
+          </p>
+
+          <ul>
+
+            <li>
+              Derive customer references from
+              trusted application records.
+            </li>
+
+            <li>
+              Do not accept arbitrary customer
+              identifiers from an untrusted client
+              without verifying customer authorization.
+            </li>
+
+            <li>
+              Keep private partner credentials
+              on your backend.
+            </li>
+
+            <li>
+              Prefer opaque, stable customer
+              identifiers over sensitive personal
+              information.
+            </li>
+
+            <li>
+              Do not treat a customer identifier
+              as a password or access credential.
+            </li>
+
+            <li>
+              Preserve the association between
+              customer records and financial
+              transaction identifiers.
+            </li>
+
+            <li>
+              Restrict access to customer and
+              transaction information according
+              to the applicable authorization
+              requirements.
+            </li>
+
+          </ul>
+
+          <h3>Customer record changes</h3>
+
+          <p>
+            Changes to customer information
+            within your application should not
+            require a new external customer
+            identifier for the same customer.
+          </p>
+
+          <p>
+            If your application changes its
+            customer identifier scheme, preserve
+            the existing identity association
+            where possible.
+          </p>
+
+          <p>
+            Do not assume that submitting a new
+            identifier automatically merges,
+            migrates or deletes an existing
+            UniBridge customer identity.
+          </p>
+
+          <p>
+            Customer data management and
+            retention requirements remain
+            subject to the applicable
+            integration and legal obligations.
+          </p>
+
+          <p>
+            See the
+            <a href="/developers/resources/security.html">
+              Security guide
+            </a>
+            for additional guidance.
+          </p>
+
+        </section>
+
+        <!-- Integration Validation -->
+
+        <section id="validation">
+
+          <h2>Integration validation</h2>
+
+          <p>
+            Validate customer identity and
+            transaction ownership before
+            enabling live financial operations.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Scenario</th>
+                  <th scope="col">Validation objective</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Existing customer identifier</td>
+
+                  <td>
+                    Repeated use of the same
+                    partner-scoped identifier
+                    resolves the same customer
+                    identity.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Distinct customer identifiers</td>
+
+                  <td>
+                    Different customer identifiers
+                    remain distinct within the
+                    partner namespace.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Same identifier across partners</td>
+
+                  <td>
+                    Identical external identifiers
+                    in different partner namespaces
+                    do not collide.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Concurrent customer resolution</td>
+
+                  <td>
+                    Concurrent operations using
+                    the same partner-scoped
+                    identifier do not create
+                    unintended duplicate identities.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Missing or invalid identifier</td>
+
+                  <td>
+                    The Global Payouts creation
+                    request is rejected when
+                    the required external customer
+                    identifier is missing or invalid.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Customer ownership propagation</td>
+
+                  <td>
+                    The session and resulting
+                    settlement preserve the
+                    established customer ownership.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Unauthorized record access</td>
+
+                  <td>
+                    Customer and transaction
+                    records remain restricted
+                    to the authorized context.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Verification requirements</td>
+
+                  <td>
+                    Customer identity resolution
+                    does not bypass applicable
+                    verification requirements.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p>
+            These scenarios describe validation
+            objectives for the applicable
+            integration contract. They do not
+            establish that every financial
+            capability has completed
+            production validation.
+          </p>
+
+          <p>
+            Complete the applicable requirements
+            in the
+            <a href="/developers/testing/go-live.html">
+              Go-live checklist
+            </a>
+            before enabling live financial operations.
+          </p>
+
+        </section>
+
+        <!-- Related Documentation -->
+
+        <section id="resources">
+
+          <h2>Related documentation</h2>
+
+          <div class="grid">
+
+            <article class="card">
+
+              <h3>Operating Model</h3>
+
+              <p>
+                Understand financial infrastructure,
+                integration responsibilities
+                and capability boundaries.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/getting-started/operating-model.html"
+              >
+                Operating Model &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Authentication</h3>
+
+              <p>
+                Understand integration credentials
+                and supported authentication
+                mechanisms.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/authentication.html"
+              >
+                Authentication reference &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Idempotency</h3>
+
+              <p>
+                Understand transaction correlation
+                and duplicate prevention.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/idempotency.html"
+              >
+                Idempotency reference &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Security</h3>
+
+              <p>
+                Protect customer information,
+                private credentials and
+                financial operations.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/resources/security.html"
+              >
+                Security guide &rarr;
+              </a>
+
+            </article>
+
+          </div>
+
+        </section>
+
+        <!-- Shared Previous / Next Navigation -->
+
+        <nav
+          class="pager"
+          data-developers-pager
+          aria-label="Documentation pagination"
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Shared Footer -->
+
+  <footer class="developers-footer">
+
+    <div class="wrap footer-inner">
+
+      <span>
+        &copy; <span data-current-year></span>
+        UniBridge · Developer documentation
+      </span>
+
+      <div class="footer-links">
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
