@@ -372,9 +372,10 @@
           <p>
             Your product controls its customer-facing
             interface, business workflows and internal
-            transaction records. UniBridge handles
-            the supported financial operations
-            exposed through the selected capability.
+            transaction records. UniBridge provides
+            the supported financial infrastructure
+            and coordination capabilities exposed
+            through the selected API.
           </p>
 
           <div class="grid grid-3">
@@ -502,10 +503,11 @@ Supported financial infrastructure</code></pre>
                   <td>UniBridge</td>
 
                   <td>
-                    Supported financial operations,
-                    transaction processing and
+                    Integration interfaces,
+                    financial coordination and
                     capability-specific transaction
-                    information.
+                    information within the approved
+                    operating arrangement.
                   </td>
 
                 </tr>
@@ -528,6 +530,34 @@ Supported financial infrastructure</code></pre>
             </table>
 
           </div>
+
+          <h3>Customer relationship and regulatory responsibilities</h3>
+
+          <p>
+            Under a licensed partner arrangement,
+            the partner retains the contractual
+            financial relationship with its customers
+            and the regulatory responsibilities
+            associated with its role.
+          </p>
+
+          <p>
+            Direct API integration determines how
+            the partner accesses UniBridge infrastructure.
+            It does not, by itself, determine or change
+            the applicable regulatory model or
+            contractual financial relationship.
+          </p>
+
+          <p>
+            See the
+            <a href="/developers/getting-started/operating-model.html#regulatory-model">
+              Operating Model
+            </a>
+            for participant responsibilities,
+            regulatory eligibility and the
+            applicable customer relationship principles.
+          </p>
 
           <h3>Customer experience and branding</h3>
 
@@ -661,14 +691,16 @@ Supported financial infrastructure</code></pre>
             <p>
               The existence of an API operation
               does not independently establish
-              production access, market availability
-              or authorization for a particular partner.
+              production access, market availability,
+              regulatory eligibility or authorization
+              for a particular partner.
             </p>
 
             <p>
               Use only the capabilities, markets
               and transaction configurations enabled
-              for your integration.
+              for your integration under the approved
+              operating arrangement.
             </p>
 
           </div>
@@ -770,6 +802,14 @@ Supported financial infrastructure</code></pre>
             financial capability.
           </p>
 
+          <p>
+            Valid API credentials establish technical
+            access under the applicable authorization
+            mechanism. They do not, by themselves,
+            establish regulatory eligibility to provide
+            a financial service.
+          </p>
+
           <div class="note warning">
 
             <strong>Keep private credentials on your backend.</strong>
@@ -808,8 +848,9 @@ Supported financial infrastructure</code></pre>
           </p>
 
           <p>
-            Customer identity, transaction ownership
-            and beneficiary information are separate
+            Customer identity, transaction ownership,
+            beneficiary information and the contractual
+            financial relationship are separate
             concepts and must not be treated as
             interchangeable.
           </p>
@@ -902,6 +943,25 @@ Supported financial infrastructure</code></pre>
             other API operation.
           </p>
 
+          <h3>Identity across integration models</h3>
+
+          <p>
+            Where multiple integration models
+            are supported, changing the customer
+            interface must not, by itself, change
+            customer identity, transaction ownership
+            or the contractual financial relationship.
+          </p>
+
+          <p>
+            Preserve the established customer and
+            transaction associations through the
+            applicable supported integration contracts.
+            Do not assume that customer identifiers
+            or credentials are interchangeable
+            across different interfaces.
+          </p>
+
           <div class="note">
 
             <strong>Identity is not verification.</strong>
@@ -944,7 +1004,8 @@ Supported financial infrastructure</code></pre>
 
               Obtain the assigned credentials
               and confirm the enabled financial
-              capabilities and markets.
+              capabilities, markets and applicable
+              operating arrangement.
 
             </li>
 
@@ -1083,6 +1144,14 @@ Supported financial infrastructure</code></pre>
             a transaction may require customer
             authorization, verification, an embedded
             experience or direct funding instructions.
+          </p>
+
+          <p>
+            Required external authorization or
+            provider-specific client-side interactions
+            do not, by themselves, change the
+            partner's integration model or
+            regulatory responsibilities.
           </p>
 
           <h3>Funding session</h3>
@@ -1484,10 +1553,38 @@ Supported financial infrastructure</code></pre>
                   <td>Unsupported configuration</td>
 
                   <td>
-                    Unsupported markets or
+                    Unsupported markets,
+                    unauthorized capabilities or
                     transaction options are handled
                     without initiating an unintended
                     financial operation.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Regulatory eligibility</td>
+
+                  <td>
+                    Live operations remain within
+                    the approved markets, capabilities
+                    and operating arrangements,
+                    even where API credentials are valid.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Integration continuity</td>
+
+                  <td>
+                    Where multiple integration models
+                    are supported, customer identity,
+                    transaction ownership and authorization
+                    remain consistent when the customer
+                    interface changes.
                   </td>
 
                 </tr>
@@ -1628,8 +1725,9 @@ Supported financial infrastructure</code></pre>
 
               <p>
                 Financial infrastructure,
-                integration responsibilities
-                and capability boundaries.
+                customer relationships,
+                regulatory responsibilities
+                and integration models.
               </p>
 
               <a
