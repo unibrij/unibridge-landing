@@ -1,0 +1,1749 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Integrate UniBridge financial capabilities directly through server-to-server APIs while retaining control of your product and customer experience."
+  >
+
+  <title>Direct API Integration | UniBridge Developers</title>
+
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+  <!-- Shared Developer Header -->
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+
+        <a href="/developers/">
+          Overview
+        </a>
+
+        <a
+          href="/developers/guides/"
+          class="active"
+          aria-current="location"
+        >
+          Guides
+        </a>
+
+        <a href="/developers/api-reference/">
+          API Reference
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-controls="developers-sidebar"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+
+    </div>
+
+  </header>
+
+  <!-- Documentation Shell -->
+
+  <div class="docs-shell">
+
+    <aside
+      class="docs-sidebar"
+      id="developers-sidebar"
+      aria-label="Guides navigation"
+    >
+
+      <div class="docs-topbar">
+
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-close
+          aria-label="Close developer navigation"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <strong>Navigation</strong>
+
+      </div>
+
+      <div class="docs-brand">
+
+        <div class="docs-brand-text">
+
+          <span class="docs-brand-title">
+            UniBridge Guides
+          </span>
+
+          <span class="docs-brand-subtitle">
+            Integration documentation
+          </span>
+
+        </div>
+
+      </div>
+
+      <nav
+        aria-label="Developer platform navigation"
+        data-developers-mobile-navigation
+      ></nav>
+
+      <a
+        class="docs-back-home"
+        href="/developers/"
+      >
+        &larr; Developers Home
+      </a>
+
+      <!-- Shared Navigation Registry -->
+
+      <nav
+        data-developers-navigation
+        aria-label="Guides documentation"
+      >
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Getting Started
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/guides/"
+          >
+            Guides Overview
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/getting-started/quickstart.html"
+          >
+            Quickstart
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/getting-started/operating-model.html"
+          >
+            Operating Model
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Integration Guides
+          </div>
+
+          <a
+            class="nav-link active"
+            href="/developers/integrations/api/"
+            aria-current="page"
+          >
+            Direct API
+          </a>
+
+        </div>
+
+      </nav>
+
+      <!-- Page-specific Navigation -->
+
+      <nav aria-label="On this page">
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a class="nav-link" href="#overview">
+            Overview
+          </a>
+
+          <a class="nav-link" href="#architecture">
+            Integration architecture
+          </a>
+
+          <a class="nav-link" href="#capabilities">
+            Financial capabilities
+          </a>
+
+          <a class="nav-link" href="#authentication">
+            Authentication
+          </a>
+
+          <a class="nav-link" href="#customer-context">
+            Customer context
+          </a>
+
+          <a class="nav-link" href="#transaction-flow">
+            Transaction flow
+          </a>
+
+          <a class="nav-link" href="#funding">
+            Funding and customer actions
+          </a>
+
+          <a class="nav-link" href="#tracking">
+            Tracking and reconciliation
+          </a>
+
+          <a class="nav-link" href="#security">
+            Security
+          </a>
+
+          <a class="nav-link" href="#validation">
+            Integration validation
+          </a>
+
+          <a class="nav-link" href="#resources">
+            Related documentation
+          </a>
+
+        </div>
+
+      </nav>
+
+    </aside>
+
+    <div
+      class="docs-overlay"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Main Documentation -->
+
+    <main
+      class="docs-main"
+      id="main-content"
+      tabindex="-1"
+    >
+
+      <div class="docs-content">
+
+        <nav
+          class="breadcrumbs"
+          data-developers-breadcrumbs
+          aria-label="Breadcrumb"
+        >
+
+          <a href="/developers/">
+            Developers
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <a href="/developers/guides/">
+            Guides
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">
+            Direct API
+          </span>
+
+        </nav>
+
+        <!-- Hero -->
+
+        <section class="hero">
+
+          <span class="eyebrow">
+            Integration Guides
+          </span>
+
+          <h1>Direct API Integration</h1>
+
+          <p>
+            Your product. Your customer experience.
+            UniBridge financial infrastructure.
+          </p>
+
+          <p>
+            Integrate supported financial capabilities
+            directly through backend APIs while retaining
+            control of your application, interface
+            and transaction workflows.
+          </p>
+
+          <div class="hero-actions">
+
+            <span class="tag">
+              Server-to-server
+            </span>
+
+            <span class="tag">
+              Partner-controlled experience
+            </span>
+
+            <span class="tag">
+              Capability-specific APIs
+            </span>
+
+          </div>
+
+        </section>
+
+        <!-- Overview -->
+
+        <section id="overview">
+
+          <h2>Overview</h2>
+
+          <p>
+            Direct API integration enables your
+            application to communicate with
+            UniBridge financial infrastructure
+            through authorized backend interfaces.
+          </p>
+
+          <p>
+            Your product controls its customer-facing
+            interface, business workflows and internal
+            transaction records. UniBridge handles
+            the supported financial operations
+            exposed through the selected capability.
+          </p>
+
+          <div class="grid grid-3">
+
+            <article class="card">
+
+              <h3>Build your experience</h3>
+
+              <p>
+                Present financial functionality
+                within your own product and
+                customer journey.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Integrate financial operations</h3>
+
+              <p>
+                Use the authorized API contract
+                for the selected financial capability.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Track the outcome</h3>
+
+              <p>
+                Maintain transaction references,
+                retrieve supported status information
+                and reconcile financial outcomes.
+              </p>
+
+            </article>
+
+          </div>
+
+          <div class="note">
+
+            <strong>Direct integration does not require a universal financial workflow.</strong>
+
+            <p>
+              Payment initiation, fiat funding,
+              Receive and Global Payouts retain
+              their own integration contracts,
+              authentication requirements and
+              transaction lifecycles.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Integration Architecture -->
+
+        <section id="architecture">
+
+          <h2>Integration architecture</h2>
+
+          <p>
+            Your backend acts as the authenticated
+            integration boundary between your
+            customer-facing application and
+            UniBridge APIs.
+          </p>
+
+          <pre><code class="language-text">Customer
+    |
+Partner application
+    |
+Partner backend
+    |
+UniBridge API
+    |
+Supported financial infrastructure</code></pre>
+
+          <h3>Responsibility boundaries</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Layer</th>
+                  <th scope="col">Responsibilities</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Partner application</td>
+
+                  <td>
+                    Customer-facing interface,
+                    transaction presentation and
+                    supported customer interactions.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Partner backend</td>
+
+                  <td>
+                    Customer mapping, credential
+                    protection, authorized API requests,
+                    transaction correlation and
+                    application-level reconciliation.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>UniBridge</td>
+
+                  <td>
+                    Supported financial operations,
+                    transaction processing and
+                    capability-specific transaction
+                    information.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Customer authorization interfaces</td>
+
+                  <td>
+                    Required bank authorization,
+                    verification or funding interactions
+                    where applicable to the selected
+                    financial flow.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Customer experience and branding</h3>
+
+          <p>
+            Direct API integration allows your
+            product to present its own interface
+            and branding without requiring a
+            UniBridge-hosted page for every
+            transaction step.
+          </p>
+
+          <p>
+            Required customer authorization,
+            verification and financial disclosures
+            remain applicable. Certain transaction
+            steps may still require a supported
+            external or embedded experience.
+          </p>
+
+          <div class="note">
+
+            <p>
+              Control of your application interface
+              does not imply that every underlying
+              financial interaction supports
+              unrestricted branding customization.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Financial Capabilities -->
+
+        <section id="capabilities">
+
+          <h2>Financial capabilities</h2>
+
+          <p>
+            Select the capability that corresponds
+            to the financial operation required
+            by your product.
+          </p>
+
+          <div class="grid">
+
+            <article class="card">
+
+              <h3>Payment Initiation</h3>
+
+              <p>
+                Initiate supported bank payment
+                flows through the applicable
+                fiat collection integration.
+              </p>
+
+              <p>
+                Collection destinations and bank
+                authorization requirements depend
+                on the approved configuration.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/pis/"
+              >
+                Payment Initiation guide &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Fiat On-ramp</h3>
+
+              <p>
+                Integrate supported fiat funding
+                operations and transaction-specific
+                funding instructions.
+              </p>
+
+              <p>
+                Required customer actions depend
+                on the selected funding configuration.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Receive</h3>
+
+              <p>
+                Integrate supported Receive profile
+                and payment operations.
+              </p>
+
+              <p>
+                Profile management requires the
+                applicable authenticated customer
+                context. Partner access depends
+                on the approved integration contract.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Global Payouts</h3>
+
+              <p>
+                Create payout routes, fund transactions
+                using the assigned funding instructions
+                and track supported local payouts.
+              </p>
+
+              <p>
+                Route creation and transaction
+                retrieval use the applicable
+                partner API credentials.
+              </p>
+
+            </article>
+
+          </div>
+
+          <div class="note">
+
+            <strong>Capability availability</strong>
+
+            <p>
+              The existence of an API operation
+              does not independently establish
+              production access, market availability
+              or authorization for a particular partner.
+            </p>
+
+            <p>
+              Use only the capabilities, markets
+              and transaction configurations enabled
+              for your integration.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Authentication -->
+
+        <section id="authentication">
+
+          <h2>Authentication</h2>
+
+          <p>
+            UniBridge supports different authentication
+            mechanisms across its integration interfaces.
+            Use the credentials required by the
+            specific API operation.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Interface</th>
+                  <th scope="col">Authentication</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Partner Execution API</td>
+
+                  <td>
+                    Assigned integration API credential,
+                    subject to application, environment
+                    and operation authorization.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Global Payouts — creation</td>
+
+                  <td>
+                    Partner identifier and
+                    HMAC request signature.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Global Payouts — retrieval and listing</td>
+
+                  <td>
+                    Partner identifier and
+                    partner read token.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Receive — profile management</td>
+
+                  <td>
+                    Authenticated customer context
+                    and applicable upstream request
+                    authentication.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Credential separation</h3>
+
+          <p>
+            Integration API keys, partner signing
+            secrets, partner read tokens and customer
+            credentials serve different purposes.
+          </p>
+
+          <p>
+            Do not substitute one credential type
+            for another or assume that authorization
+            for one API grants access to every
+            financial capability.
+          </p>
+
+          <div class="note warning">
+
+            <strong>Keep private credentials on your backend.</strong>
+
+            <p>
+              Never expose partner signing secrets,
+              private integration API keys or
+              partner read tokens in browser code,
+              mobile application bundles or
+              public repositories.
+            </p>
+
+          </div>
+
+          <p>
+            See the
+            <a href="/developers/api-reference/authentication.html">
+              Authentication reference
+            </a>
+            for the supported credential mechanisms.
+          </p>
+
+        </section>
+
+        <!-- Customer Context -->
+
+        <section id="customer-context">
+
+          <h2>Customer context</h2>
+
+          <p>
+            Maintain a stable customer reference
+            within your own application and establish
+            the customer context required by the
+            selected financial capability.
+          </p>
+
+          <p>
+            Customer identity, transaction ownership
+            and beneficiary information are separate
+            concepts and must not be treated as
+            interchangeable.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Concept</th>
+                  <th scope="col">Purpose</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Partner identity</td>
+
+                  <td>
+                    Identifies the authenticated
+                    integration partner.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Customer identity</td>
+
+                  <td>
+                    Establishes the customer associated
+                    with the applicable financial operation.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Beneficiary</td>
+
+                  <td>
+                    Identifies the intended recipient
+                    or financial destination.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Transaction reference</td>
+
+                  <td>
+                    Identifies or correlates an
+                    individual financial operation.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Capability-specific identity</h3>
+
+          <p>
+            The Global Payouts contract uses a
+            partner-defined
+            <code>external_customer_id</code>
+            to identify the associated customer
+            within the partner's namespace.
+          </p>
+
+          <p>
+            Receive profile management uses
+            the applicable authenticated
+            customer context.
+          </p>
+
+          <p>
+            Do not assume that the customer
+            identity mechanism used by one
+            capability is accepted by every
+            other API operation.
+          </p>
+
+          <div class="note">
+
+            <strong>Identity is not verification.</strong>
+
+            <p>
+              Establishing a customer reference
+              does not independently establish
+              completed identity verification,
+              compliance approval or transaction
+              eligibility.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Transaction Flow -->
+
+        <section id="transaction-flow">
+
+          <h2>Transaction flow</h2>
+
+          <p>
+            The following sequence describes
+            the general responsibilities of
+            a direct API integration.
+          </p>
+
+          <p>
+            It is not a universal endpoint sequence.
+            Use the operation order defined by
+            the selected capability.
+          </p>
+
+          <ol>
+
+            <li>
+
+              <strong>Establish integration access.</strong>
+
+              Obtain the assigned credentials
+              and confirm the enabled financial
+              capabilities and markets.
+
+            </li>
+
+            <li>
+
+              <strong>Establish customer context.</strong>
+
+              Identify the customer and collect
+              the information required by the
+              applicable financial operation.
+
+            </li>
+
+            <li>
+
+              <strong>Prepare the financial operation.</strong>
+
+              Resolve available options, obtain
+              pricing or create the required
+              transaction context where supported.
+
+            </li>
+
+            <li>
+
+              <strong>Create or initiate the transaction.</strong>
+
+              Submit the request defined by
+              the selected financial capability
+              and preserve the returned identifiers.
+
+            </li>
+
+            <li>
+
+              <strong>Complete required financial actions.</strong>
+
+              Follow the applicable funding
+              instructions, customer authorization
+              or verification requirements.
+
+            </li>
+
+            <li>
+
+              <strong>Track and reconcile.</strong>
+
+              Retrieve the transaction information
+              exposed by the authorized interface
+              and reconcile it with your own records.
+
+            </li>
+
+          </ol>
+
+          <h3>Partner Execution API</h3>
+
+          <p>
+            The Partner Execution API exposes
+            session registration, route resolution
+            and quotation operations, together
+            with supported settlement and funding
+            interfaces.
+          </p>
+
+          <p>
+            Follow the Quickstart to establish
+            integration access and prepare an
+            initial transaction session.
+          </p>
+
+          <p>
+            <a href="/developers/getting-started/quickstart.html">
+              View Quickstart &rarr;
+            </a>
+          </p>
+
+          <h3>Global Payouts API</h3>
+
+          <p>
+            Global Payouts exposes a higher-level
+            payout route creation operation
+            together with partner-scoped route
+            retrieval and listing.
+          </p>
+
+          <p>
+            The payout route creation operation
+            prepares its associated transaction
+            and funding session through the
+            shared financial infrastructure.
+          </p>
+
+          <p>
+            Do not independently recreate the
+            underlying transaction or funding
+            session solely because you are
+            using the Direct API integration model.
+          </p>
+
+          <div class="note">
+
+            <strong>Independent financial lifecycles</strong>
+
+            <p>
+              A bank payment initiation operation
+              does not necessarily require a
+              digital asset funding step.
+            </p>
+
+            <p>
+              A digital asset-funded payout
+              does not necessarily require a
+              fiat collection or on-ramp operation.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Funding and Customer Actions -->
+
+        <section id="funding">
+
+          <h2>Funding and customer actions</h2>
+
+          <p>
+            Direct API integration does not
+            require every financial interaction
+            to occur exclusively through
+            backend requests.
+          </p>
+
+          <p>
+            Depending on the financial capability,
+            a transaction may require customer
+            authorization, verification, an embedded
+            experience or direct funding instructions.
+          </p>
+
+          <h3>Funding session</h3>
+
+          <p>
+            Where the transaction uses the shared
+            funding infrastructure, obtain the
+            transaction-specific funding information
+            through the authorized funding interface.
+          </p>
+
+          <p>
+            Use the instructions returned for
+            that transaction rather than deriving
+            funding requirements from route-level
+            asset or network information.
+          </p>
+
+          <h3>Client-side actions</h3>
+
+          <p>
+            The funding session contract may
+            return a canonical
+            <code>next_action</code>
+            describing a supported client-side action.
+          </p>
+
+          <p>
+            When such an action is required,
+            follow the supported integration
+            mechanism. Do not replace it with
+            an independently constructed provider
+            request or funding URL.
+          </p>
+
+          <h3>Customer authorization</h3>
+
+          <p>
+            Where required, direct the customer
+            through the supported authorization
+            or verification experience.
+          </p>
+
+          <p>
+            Your application remains responsible
+            for presenting the customer journey
+            and reconciling the transaction outcome.
+          </p>
+
+          <div class="note warning">
+
+            <strong>Customer actions are not financial confirmation.</strong>
+
+            <p>
+              A completed browser interaction,
+              submitted funding operation or
+              successful API response does not
+              independently establish completed
+              financial settlement.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Tracking and Reconciliation -->
+
+        <section id="tracking">
+
+          <h2>Tracking and reconciliation</h2>
+
+          <p>
+            Maintain a correlation between your
+            application records and the UniBridge
+            identifiers returned by the selected
+            financial capability.
+          </p>
+
+          <h3>Transaction identifiers</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Identifier</th>
+                  <th scope="col">Purpose</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    <code>external_reference</code>
+                  </td>
+
+                  <td>
+                    Partner-defined transaction
+                    correlation reference where
+                    supported by the applicable API.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>session_id</code>
+                  </td>
+
+                  <td>
+                    Identifies a transaction
+                    preparation session.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>route_id</code>
+                  </td>
+
+                  <td>
+                    Identifies a route within
+                    the applicable API contract.
+                    In the Global Payouts response,
+                    it identifies the created payout
+                    transaction.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>settlement_id</code>
+                  </td>
+
+                  <td>
+                    Identifies a settlement
+                    transaction within the
+                    applicable financial flow.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>funding_session_id</code>
+                  </td>
+
+                  <td>
+                    Identifies the associated
+                    funding session where exposed
+                    by the funding contract.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="note">
+
+            <strong>Identifier semantics depend on the API.</strong>
+
+            <p>
+              Do not assume that identifiers with
+              similar field names have identical
+              meanings across every integration
+              interface.
+            </p>
+
+            <p>
+              Preserve the identifiers returned
+              by the relevant operation and
+              use them according to that
+              operation's documented contract.
+            </p>
+
+          </div>
+
+          <h3>Status retrieval</h3>
+
+          <p>
+            Retrieve transaction status through
+            the authorized capability-specific
+            interface.
+          </p>
+
+          <p>
+            Apply appropriate polling intervals
+            and backoff. Do not assume that
+            every intermediate transaction state
+            will be observable.
+          </p>
+
+          <p>
+            See
+            <a href="/developers/api-reference/status.html">
+              Status &amp; Polling
+            </a>
+            for general tracking guidance.
+          </p>
+
+          <h3>Interrupted requests</h3>
+
+          <p>
+            If an API request times out or its
+            response is lost, reconcile the
+            original operation before attempting
+            another financial request.
+          </p>
+
+          <p>
+            A partner-defined transaction
+            reference is not, by itself,
+            a guarantee of idempotent execution.
+          </p>
+
+          <p>
+            See the
+            <a href="/developers/api-reference/idempotency.html">
+              Idempotency reference
+            </a>
+            for duplicate prevention guidance.
+          </p>
+
+          <div class="note warning">
+
+            <strong>Do not infer the disposition of funds.</strong>
+
+            <p>
+              A failed, expired or interrupted
+              transaction does not independently
+              establish whether funds have been
+              received, returned or otherwise
+              resolved.
+            </p>
+
+            <p>
+              Follow the applicable recovery
+              and reconciliation procedure before
+              initiating another financial operation.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Security -->
+
+        <section id="security">
+
+          <h2>Security</h2>
+
+          <p>
+            Protect the integration boundary
+            between your application and
+            UniBridge financial APIs.
+          </p>
+
+          <ul>
+
+            <li>
+              Store private integration credentials
+              securely on your backend.
+            </li>
+
+            <li>
+              Use the assigned API base URL
+              and secure transport.
+            </li>
+
+            <li>
+              Validate customer authorization
+              within your own application before
+              initiating financial operations.
+            </li>
+
+            <li>
+              Maintain the relationship between
+              customers and their associated
+              transaction records.
+            </li>
+
+            <li>
+              Expose only the customer-facing
+              information required by your
+              application.
+            </li>
+
+            <li>
+              Avoid logging private credentials,
+              sensitive beneficiary information
+              or unnecessary financial data.
+            </li>
+
+            <li>
+              Verify transaction outcomes through
+              authorized backend interfaces.
+            </li>
+
+          </ul>
+
+          <p>
+            Direct API integration does not
+            remove applicable compliance,
+            verification or financial disclosure
+            requirements.
+          </p>
+
+          <p>
+            See the
+            <a href="/developers/resources/security.html">
+              Security guide
+            </a>
+            for additional guidance.
+          </p>
+
+        </section>
+
+        <!-- Integration Validation -->
+
+        <section id="validation">
+
+          <h2>Integration validation</h2>
+
+          <p>
+            Validate the complete financial
+            lifecycle for each enabled capability
+            before introducing live customer
+            transactions.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Scenario</th>
+                  <th scope="col">Validation objective</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Valid credentials</td>
+
+                  <td>
+                    Authorized operations succeed
+                    within the approved integration
+                    configuration.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Invalid credentials</td>
+
+                  <td>
+                    Unauthorized requests are
+                    rejected without exposing
+                    private financial information.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Customer and partner ownership</td>
+
+                  <td>
+                    Financial operations and private
+                    records remain restricted to
+                    the authorized context.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Unsupported configuration</td>
+
+                  <td>
+                    Unsupported markets or
+                    transaction options are handled
+                    without initiating an unintended
+                    financial operation.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Successful transaction</td>
+
+                  <td>
+                    The complete supported financial
+                    lifecycle is reconciled with
+                    the partner's application records.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Required customer action</td>
+
+                  <td>
+                    The application follows the
+                    supported authorization or
+                    funding mechanism.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Lost API response</td>
+
+                  <td>
+                    The integration reconciles
+                    the original request before
+                    attempting another operation.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Funding or execution failure</td>
+
+                  <td>
+                    The transaction follows the
+                    applicable recovery procedure
+                    without unintended duplicate
+                    financial operations.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Rate limiting</td>
+
+                  <td>
+                    The application handles
+                    rate-limited responses using
+                    appropriate request backoff.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p>
+            These scenarios describe integration
+            validation objectives, not a guarantee
+            that every capability has already
+            completed production validation.
+          </p>
+
+          <p>
+            Complete the applicable requirements
+            in the
+            <a href="/developers/testing/go-live.html">
+              Go-live checklist
+            </a>
+            before enabling live financial operations.
+          </p>
+
+        </section>
+
+        <!-- Related Documentation -->
+
+        <section id="resources">
+
+          <h2>Related documentation</h2>
+
+          <div class="grid">
+
+            <article class="card">
+
+              <h3>Quickstart</h3>
+
+              <p>
+                Establish integration access
+                and prepare your first
+                transaction session.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/getting-started/quickstart.html"
+              >
+                Quickstart &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>API Reference</h3>
+
+              <p>
+                Authentication, request contracts
+                and supported API operations.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/"
+              >
+                API Reference &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Operating Model</h3>
+
+              <p>
+                Financial infrastructure,
+                integration responsibilities
+                and capability boundaries.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/getting-started/operating-model.html"
+              >
+                Operating Model &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Errors</h3>
+
+              <p>
+                API error handling and
+                integration failure responses.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/errors.html"
+              >
+                Errors reference &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Security</h3>
+
+              <p>
+                Credential protection and
+                secure financial integration.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/resources/security.html"
+              >
+                Security guide &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Go-live checklist</h3>
+
+              <p>
+                Integration validation
+                and production readiness.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/testing/go-live.html"
+              >
+                Go-live checklist &rarr;
+              </a>
+
+            </article>
+
+          </div>
+
+        </section>
+
+        <!-- Shared Previous / Next Navigation -->
+
+        <nav
+          class="pager"
+          data-developers-pager
+          aria-label="Documentation pagination"
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Shared Footer -->
+
+  <footer class="developers-footer">
+
+    <div class="wrap footer-inner">
+
+      <span>
+        &copy; <span data-current-year></span>
+        UniBridge · Developer documentation
+      </span>
+
+      <div class="footer-links">
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
