@@ -1,0 +1,1622 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Integrate supported hosted financial experiences into your product using UniBridge transaction and payment infrastructure."
+  >
+
+  <title>Hosted Integration | UniBridge Developers</title>
+
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+  <!-- Shared Developer Header -->
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+
+        <a href="/developers/">
+          Overview
+        </a>
+
+        <a
+          href="/developers/guides/"
+          class="active"
+          aria-current="location"
+        >
+          Guides
+        </a>
+
+        <a href="/developers/api-reference/">
+          API Reference
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-controls="developers-sidebar"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+
+    </div>
+
+  </header>
+
+  <!-- Documentation Shell -->
+
+  <div class="docs-shell">
+
+    <aside
+      class="docs-sidebar"
+      id="developers-sidebar"
+      aria-label="Guides navigation"
+    >
+
+      <div class="docs-topbar">
+
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-close
+          aria-label="Close developer navigation"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <strong>Navigation</strong>
+
+      </div>
+
+      <div class="docs-brand">
+
+        <div class="docs-brand-text">
+
+          <span class="docs-brand-title">
+            UniBridge Guides
+          </span>
+
+          <span class="docs-brand-subtitle">
+            Integration documentation
+          </span>
+
+        </div>
+
+      </div>
+
+      <nav
+        aria-label="Developer platform navigation"
+        data-developers-mobile-navigation
+      ></nav>
+
+      <a
+        class="docs-back-home"
+        href="/developers/"
+      >
+        &larr; Developers Home
+      </a>
+
+      <!-- Shared Navigation Registry -->
+
+      <nav
+        data-developers-navigation
+        aria-label="Guides documentation"
+      >
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Getting Started
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/guides/"
+          >
+            Guides Overview
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/getting-started/operating-model.html"
+          >
+            Operating Model
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Integration Guides
+          </div>
+
+          <a
+            class="nav-link active"
+            href="/developers/integrations/hosted/"
+            aria-current="page"
+          >
+            Hosted
+          </a>
+
+        </div>
+
+      </nav>
+
+      <!-- Page-specific Navigation -->
+
+      <nav aria-label="On this page">
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a class="nav-link" href="#overview">
+            Overview
+          </a>
+
+          <a class="nav-link" href="#availability">
+            Availability
+          </a>
+
+          <a class="nav-link" href="#integration-flow">
+            Integration flow
+          </a>
+
+          <a class="nav-link" href="#receive-links">
+            Receive payment links
+          </a>
+
+          <a class="nav-link" href="#funding">
+            Hosted funding interactions
+          </a>
+
+          <a class="nav-link" href="#return-and-status">
+            Return and transaction status
+          </a>
+
+          <a class="nav-link" href="#security">
+            Security
+          </a>
+
+          <a class="nav-link" href="#validation">
+            Integration validation
+          </a>
+
+          <a class="nav-link" href="#resources">
+            Related documentation
+          </a>
+
+        </div>
+
+      </nav>
+
+    </aside>
+
+    <div
+      class="docs-overlay"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Main Documentation -->
+
+    <main
+      class="docs-main"
+      id="main-content"
+      tabindex="-1"
+    >
+
+      <div class="docs-content">
+
+        <nav
+          class="breadcrumbs"
+          data-developers-breadcrumbs
+          aria-label="Breadcrumb"
+        >
+
+          <a href="/developers/">
+            Developers
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <a href="/developers/guides/">
+            Guides
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">
+            Hosted
+          </span>
+
+        </nav>
+
+        <!-- Hero -->
+
+        <section class="hero">
+
+          <span class="eyebrow">
+            Integration Guides
+          </span>
+
+          <h1>Hosted Integration</h1>
+
+          <p>
+            Financial experiences without building
+            every financial interface.
+          </p>
+
+          <p>
+            Direct customers to supported hosted
+            financial interactions while retaining
+            control of your product's transaction
+            context and customer journey.
+          </p>
+
+          <div class="hero-actions">
+
+            <span class="tag">
+              Hosted experiences
+            </span>
+
+            <span class="tag">
+              Payment links
+            </span>
+
+            <span class="tag">
+              Shared financial infrastructure
+            </span>
+
+          </div>
+
+        </section>
+
+        <!-- Overview -->
+
+        <section id="overview">
+
+          <h2>Overview</h2>
+
+          <p>
+            Hosted integration allows customers
+            to complete supported financial
+            interactions outside the partner's
+            own application interface.
+          </p>
+
+          <p>
+            Depending on the financial capability,
+            the hosted experience may be a payment
+            page, a shared payment link or an
+            external financial authorization
+            interface.
+          </p>
+
+          <div class="grid grid-3">
+
+            <article class="card">
+
+              <h3>Prepare</h3>
+
+              <p>
+                Establish the financial context
+                or obtain the supported payment
+                access mechanism.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Direct</h3>
+
+              <p>
+                Direct the customer to the
+                supported hosted experience
+                associated with the operation.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Track</h3>
+
+              <p>
+                Retrieve and reconcile the
+                financial outcome through the
+                applicable authorized interface.
+              </p>
+
+            </article>
+
+          </div>
+
+          <h3>Integration architecture</h3>
+
+          <pre><code class="language-text">Partner application / payment link
+                |
+     Supported hosted experience
+                |
+      Financial interaction
+                |
+     UniBridge financial lifecycle
+                |
+   Authorized status / reconciliation</code></pre>
+
+          <div class="note">
+
+            <strong>Shared infrastructure, different presentation.</strong>
+
+            <p>
+              Hosted integration changes how
+              supported customer interactions
+              are presented. It does not require
+              a separate financial processing
+              or settlement infrastructure.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Availability -->
+
+        <section id="availability">
+
+          <h2>Availability</h2>
+
+          <p>
+            Hosted integration availability
+            depends on the selected financial
+            capability, market and approved
+            integration configuration.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Capability</th>
+                  <th scope="col">Hosted interaction</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Receive</td>
+
+                  <td>
+                    Public payment experiences
+                    accessed through supported
+                    Receive links and payment
+                    access mechanisms.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Payment Initiation</td>
+
+                  <td>
+                    External bank authorization
+                    where required by the
+                    supported payment initiation
+                    flow.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Fiat On-ramp</td>
+
+                  <td>
+                    Hosted funding interactions
+                    only where explicitly supported
+                    by the assigned funding
+                    configuration and integration
+                    contract.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Global Payouts</td>
+
+                  <td>
+                    Payout creation and tracking
+                    use backend APIs. Any hosted
+                    customer interaction depends
+                    on the assigned funding
+                    method and supported contract.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="note">
+
+            <strong>Hosted support is capability-specific.</strong>
+
+            <p>
+              The availability of a hosted
+              payment or authorization experience
+              does not establish the availability
+              of a universal hosted checkout
+              interface for every financial
+              capability.
+            </p>
+
+          </div>
+
+          <p>
+            For payment initiation integration
+            considerations, see the
+            <a href="/developers/pis/">
+              Payment Initiation guide
+            </a>.
+          </p>
+
+        </section>
+
+        <!-- Integration Flow -->
+
+        <section id="integration-flow">
+
+          <h2>Integration flow</h2>
+
+          <p>
+            The following sequence describes
+            the responsibilities associated
+            with supported hosted financial
+            experiences.
+          </p>
+
+          <ol>
+
+            <li>
+
+              <strong>Confirm integration access.</strong>
+
+              Establish the supported financial
+              capability and hosted interaction
+              available to your application.
+
+            </li>
+
+            <li>
+
+              <strong>Establish the required context.</strong>
+
+              Prepare the customer, transaction
+              or payment profile context required
+              by the selected capability.
+
+            </li>
+
+            <li>
+
+              <strong>Obtain the hosted access mechanism.</strong>
+
+              Use the supported payment link,
+              authorization URL or other assigned
+              access mechanism.
+
+            </li>
+
+            <li>
+
+              <strong>Direct the customer.</strong>
+
+              Present or open the supported
+              hosted experience without modifying
+              its assigned financial context.
+
+            </li>
+
+            <li>
+
+              <strong>Complete the required interaction.</strong>
+
+              Allow the customer to perform
+              the applicable payment, verification
+              or authorization action.
+
+            </li>
+
+            <li>
+
+              <strong>Retrieve the financial outcome.</strong>
+
+              Track the original financial
+              operation through the applicable
+              authorized interface.
+
+            </li>
+
+          </ol>
+
+          <div class="note">
+
+            <strong>Follow the capability-specific lifecycle.</strong>
+
+            <p>
+              This sequence describes integration
+              responsibilities, not a universal
+              API endpoint sequence.
+            </p>
+
+            <p>
+              Some hosted experiences begin
+              with an existing payment profile
+              or shared link rather than a
+              pre-created financial transaction.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Receive Payment Links -->
+
+        <section id="receive-links">
+
+          <h2>Receive payment links</h2>
+
+          <p>
+            Receive supports public payment
+            experiences associated with
+            customer-owned Receive profiles.
+          </p>
+
+          <p>
+            A supported Receive link allows
+            a payer to access the associated
+            payment experience without receiving
+            private partner credentials or
+            customer profile management access.
+          </p>
+
+          <div class="grid grid-3">
+
+            <article class="card">
+
+              <h3>Payment profile</h3>
+
+              <p>
+                Establish the Receive profile
+                through the supported authenticated
+                customer context.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Payment access</h3>
+
+              <p>
+                Share the supported payment
+                link or its associated QR code
+                with the intended payer.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Financial operation</h3>
+
+              <p>
+                The payer follows the applicable
+                payment experience and its
+                supported financial lifecycle.
+              </p>
+
+            </article>
+
+          </div>
+
+          <h3>Public payment access</h3>
+
+          <p>
+            The Receive token identifies the
+            associated public payment experience.
+          </p>
+
+          <p>
+            Public payment access does not
+            establish authorization to modify
+            the Receive profile, change its
+            ownership or retrieve private
+            customer information.
+          </p>
+
+          <h3>Profile and transaction references</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Reference</th>
+                  <th scope="col">Purpose</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Receive profile</td>
+
+                  <td>
+                    Represents the customer-owned
+                    payment profile.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Receive token</td>
+
+                  <td>
+                    Identifies the associated
+                    public payment experience.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Payment link</td>
+
+                  <td>
+                    Provides customer-facing
+                    access to the supported
+                    payment experience.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Financial transaction</td>
+
+                  <td>
+                    Identifies an individual
+                    financial operation created
+                    through the applicable
+                    payment lifecycle.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="note">
+
+            <strong>A payment link is not a completed transaction.</strong>
+
+            <p>
+              Sharing or opening a Receive
+              link does not independently
+              establish that a payment has
+              been initiated, funded or completed.
+            </p>
+
+          </div>
+
+          <h3>Partner distribution</h3>
+
+          <p>
+            Partner-managed Receive distribution,
+            profile ownership and branding
+            must follow the approved partner
+            integration contract.
+          </p>
+
+          <p>
+            Do not assume that public payment
+            access provides partner-level
+            profile management or settlement
+            authorization.
+          </p>
+
+        </section>
+
+        <!-- Hosted Funding Interactions -->
+
+        <section id="funding">
+
+          <h2>Hosted funding interactions</h2>
+
+          <p>
+            For financial operations using
+            the shared funding infrastructure,
+            the assigned funding method
+            determines the required customer
+            interaction.
+          </p>
+
+          <p>
+            Retrieve the existing transaction
+            and funding context through the
+            applicable authorized interface.
+          </p>
+
+          <h3>Funding response fields</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Integration consideration</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    <code>funding_session_id</code>
+                  </td>
+
+                  <td>
+                    Identifies the associated
+                    funding session.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>settlement_id</code>
+                  </td>
+
+                  <td>
+                    Identifies the associated
+                    settlement transaction.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>funding</code>
+                  </td>
+
+                  <td>
+                    Contains the applicable
+                    funding instructions.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>next_action</code>
+                  </td>
+
+                  <td>
+                    Describes the assigned
+                    client-side action when
+                    present.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>widget_url</code>
+                  </td>
+
+                  <td>
+                    Returned as null by the
+                    canonical funding session
+                    retrieval contract.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>expires_at</code>
+                  </td>
+
+                  <td>
+                    Funding session expiration
+                    when provided.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p>
+            These fields describe selected
+            funding session information,
+            not a universal hosted payment
+            response schema.
+          </p>
+
+          <h3>Action selection</h3>
+
+          <p>
+            A financial operation may require
+            an SDK-based interaction, direct
+            funding instructions or another
+            supported customer action.
+          </p>
+
+          <p>
+            Follow the assigned
+            <code>next_action</code>
+            when present and interpret it
+            according to the supported
+            integration contract.
+          </p>
+
+          <div class="note warning">
+
+            <strong>Do not assume a hosted funding URL exists.</strong>
+
+            <p>
+              The canonical funding session
+              retrieval operation does not
+              generate hosted widgets or
+              provide a hosted-widget fallback.
+            </p>
+
+            <p>
+              A null
+              <code>widget_url</code>
+              must not cause your application
+              to construct a provider URL
+              or automatically launch an
+              alternative funding experience.
+            </p>
+
+          </div>
+
+          <h3>Funding instructions without a hosted action</h3>
+
+          <p>
+            Some financial operations provide
+            transaction-specific funding
+            instructions without requiring
+            a hosted customer interaction.
+          </p>
+
+          <p>
+            Follow the assigned funding
+            instructions and transaction state.
+            Do not create a second financial
+            operation solely to obtain a
+            hosted payment experience.
+          </p>
+
+        </section>
+
+        <!-- Return and Transaction Status -->
+
+        <section id="return-and-status">
+
+          <h2>Return and transaction status</h2>
+
+          <p>
+            Customer navigation and financial
+            transaction processing are separate
+            concerns.
+          </p>
+
+          <h3>Returning to your application</h3>
+
+          <p>
+            Where the selected hosted experience
+            supports a return or redirect
+            mechanism, use the configuration
+            defined by that integration.
+          </p>
+
+          <p>
+            Do not assume that every hosted
+            payment experience supports the
+            same return URL, callback parameters
+            or completion behavior.
+          </p>
+
+          <h3>Financial confirmation</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Customer event</th>
+                  <th scope="col">Financial interpretation</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Hosted page opened</td>
+
+                  <td>
+                    The customer accessed
+                    the hosted experience.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Customer action completed</td>
+
+                  <td>
+                    A required interaction
+                    may have completed.
+                    Financial status still
+                    requires confirmation.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Customer returned</td>
+
+                  <td>
+                    The customer returned
+                    to the application.
+                    This is not proof of
+                    financial completion.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Hosted page closed</td>
+
+                  <td>
+                    The customer left the
+                    experience. The underlying
+                    financial operation may
+                    remain active.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Backend status retrieved</td>
+
+                  <td>
+                    Provides the applicable
+                    financial transaction
+                    state for tracking
+                    and reconciliation.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="note warning">
+
+            <strong>A redirect is not a settlement confirmation.</strong>
+
+            <p>
+              Do not mark a financial operation
+              as completed solely because the
+              customer returned from a hosted
+              payment or authorization experience.
+            </p>
+
+          </div>
+
+          <h3>Interrupted experiences</h3>
+
+          <p>
+            Preserve the original transaction
+            identifiers if the customer closes
+            the hosted page, loses connectivity
+            or does not return to your application.
+          </p>
+
+          <p>
+            Retrieve the applicable financial
+            state before resuming or attempting
+            another financial operation.
+          </p>
+
+          <p>
+            An interrupted, failed or expired
+            customer experience does not
+            independently establish that
+            funds were never received or
+            have been returned.
+          </p>
+
+          <p>
+            See
+            <a href="/developers/api-reference/status.html">
+              Status &amp; Polling
+            </a>
+            and the
+            <a href="/developers/api-reference/idempotency.html">
+              Idempotency reference
+            </a>
+            for tracking and duplicate
+            prevention guidance.
+          </p>
+
+        </section>
+
+        <!-- Security -->
+
+        <section id="security">
+
+          <h2>Security</h2>
+
+          <p>
+            Hosted integration requires
+            appropriate separation between
+            public customer-facing access
+            and private financial operations.
+          </p>
+
+          <ul>
+
+            <li>
+              Keep private integration API keys,
+              partner signing secrets and
+              partner read tokens on your backend.
+            </li>
+
+            <li>
+              Use only hosted access mechanisms
+              supported by the selected
+              integration contract.
+            </li>
+
+            <li>
+              Do not append private credentials
+              or unnecessary personal information
+              to payment or authorization URLs.
+            </li>
+
+            <li>
+              Do not treat public payment
+              tokens as authorization for
+              private profile or transaction
+              management operations.
+            </li>
+
+            <li>
+              Validate supported return
+              destinations and preserve
+              transaction associations
+              where applicable.
+            </li>
+
+            <li>
+              Preserve required customer
+              verification, financial disclosures
+              and third-party authorization
+              interactions.
+            </li>
+
+            <li>
+              Retrieve financial outcomes
+              through the applicable authorized
+              interface.
+            </li>
+
+          </ul>
+
+          <h3>Branding and hosted experiences</h3>
+
+          <p>
+            Your application retains control
+            of its own interface and the
+            surrounding customer journey.
+          </p>
+
+          <p>
+            Customization of a hosted financial
+            experience depends on the approved
+            branding configuration and applicable
+            financial requirements.
+          </p>
+
+          <p>
+            Hosted integration does not
+            independently establish unrestricted
+            white-label support.
+          </p>
+
+          <p>
+            See the
+            <a href="/developers/resources/security.html">
+              Security guide
+            </a>
+            for additional guidance.
+          </p>
+
+        </section>
+
+        <!-- Integration Validation -->
+
+        <section id="validation">
+
+          <h2>Integration validation</h2>
+
+          <p>
+            Validate the supported hosted
+            experience and its associated
+            financial lifecycle before enabling
+            live customer transactions.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Scenario</th>
+                  <th scope="col">Validation objective</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Supported hosted access</td>
+
+                  <td>
+                    The customer reaches the
+                    intended financial experience
+                    using the assigned access
+                    mechanism.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Receive payment link</td>
+
+                  <td>
+                    The public payment experience
+                    corresponds to the intended
+                    Receive profile.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Invalid or unavailable link</td>
+
+                  <td>
+                    The application handles
+                    unavailable payment access
+                    without exposing private
+                    information.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Required customer authorization</td>
+
+                  <td>
+                    The customer completes
+                    the applicable financial
+                    authorization interaction
+                    through the supported flow.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Null widget URL</td>
+
+                  <td>
+                    The application follows
+                    the assigned funding
+                    instructions or supported
+                    next action without
+                    constructing a fallback URL.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Customer return</td>
+
+                  <td>
+                    Returning to the application
+                    preserves the original
+                    transaction association
+                    where supported.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Interrupted hosted experience</td>
+
+                  <td>
+                    The financial operation
+                    can be identified and
+                    reconciled without blindly
+                    creating another transaction.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Financial completion</td>
+
+                  <td>
+                    Completion is established
+                    through the applicable
+                    financial status rather
+                    than customer navigation.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Unauthorized access</td>
+
+                  <td>
+                    Public payment access
+                    does not authorize private
+                    profile or transaction
+                    management operations.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Credential exposure</td>
+
+                  <td>
+                    Private integration
+                    credentials remain outside
+                    public payment links and
+                    customer-facing navigation.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p>
+            These scenarios describe integration
+            validation objectives. They do not
+            establish that every hosted
+            configuration has completed
+            production validation.
+          </p>
+
+          <p>
+            Complete the applicable requirements
+            in the
+            <a href="/developers/testing/go-live.html">
+              Go-live checklist
+            </a>
+            before enabling live financial operations.
+          </p>
+
+        </section>
+
+        <!-- Related Documentation -->
+
+        <section id="resources">
+
+          <h2>Related documentation</h2>
+
+          <div class="grid">
+
+            <article class="card">
+
+              <h3>Operating Model</h3>
+
+              <p>
+                Understand shared financial
+                infrastructure and integration
+                responsibility boundaries.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/getting-started/operating-model.html"
+              >
+                Operating Model &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Payment Initiation</h3>
+
+              <p>
+                Explore supported payment
+                initiation and bank authorization
+                interactions.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/pis/"
+              >
+                Payment Initiation guide &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Authentication</h3>
+
+              <p>
+                Understand private integration
+                credentials and supported
+                authentication mechanisms.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/authentication.html"
+              >
+                Authentication reference &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Status &amp; Polling</h3>
+
+              <p>
+                Track financial transaction
+                outcomes independently of
+                customer navigation.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/status.html"
+              >
+                Status &amp; Polling &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Security</h3>
+
+              <p>
+                Protect customer information,
+                private credentials and
+                financial operations.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/resources/security.html"
+              >
+                Security guide &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Go-live Checklist</h3>
+
+              <p>
+                Validate your integration
+                before enabling live
+                financial operations.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/testing/go-live.html"
+              >
+                Go-live checklist &rarr;
+              </a>
+
+            </article>
+
+          </div>
+
+        </section>
+
+        <!-- Shared Previous / Next Navigation -->
+
+        <nav
+          class="pager"
+          data-developers-pager
+          aria-label="Documentation pagination"
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Shared Footer -->
+
+  <footer class="developers-footer">
+
+    <div class="wrap footer-inner">
+
+      <span>
+        &copy; <span data-current-year></span>
+        UniBridge · Developer documentation
+      </span>
+
+      <div class="footer-links">
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
