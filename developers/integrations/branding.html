@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,7 +11,7 @@
 
   <meta
     name="description"
-    content="Understand branding, white-label integration and customer experience responsibilities across UniBridge financial capabilities."
+    content="Understand branding, white-label integration, customer relationships and regulatory responsibility boundaries across UniBridge financial capabilities."
   >
 
   <title>Branding &amp; White-label | UniBridge Developers</title>
@@ -420,6 +419,17 @@
               is integrated.
             </p>
 
+            <p>
+              The regulatory model determines
+              the applicable framework and
+              allocation of financial service
+              responsibilities.
+              Branding does not, by itself,
+              determine that model or the
+              contractual financial relationship
+              with the customer.
+            </p>
+
           </div>
 
         </section>
@@ -465,16 +475,18 @@
               <h3>Embedded</h3>
 
               <p>
-                Present supported financial
-                interactions within your
-                application's customer journey.
+                Present a supported
+                UniBridge-provided financial
+                interface within your
+                own application.
               </p>
 
               <p>
                 Customization of the embedded
-                interaction depends on the
-                supported runtime and approved
-                configuration.
+                UniBridge interface depends
+                on the supported branding
+                configuration and approved
+                integration contract.
               </p>
 
             </article>
@@ -484,9 +496,10 @@
               <h3>Hosted</h3>
 
               <p>
-                Direct customers to supported
-                hosted payment or financial
-                authorization experiences.
+                Direct customers to a supported
+                UniBridge-hosted financial
+                interface outside your
+                own application interface.
               </p>
 
               <p>
@@ -518,6 +531,16 @@ UniBridge financial infrastructure</code></pre>
             or customer-facing interactions.
           </p>
 
+          <p>
+            External bank authorization,
+            verification and provider-specific
+            interactions may be required
+            under any integration model.
+            They do not, by themselves,
+            establish a Hosted or Embedded
+            UniBridge integration.
+          </p>
+
         </section>
 
         <!-- Branding Scope -->
@@ -530,8 +553,10 @@ UniBridge financial infrastructure</code></pre>
             Distinguish the parts of the
             customer experience controlled
             by your application from financial
-            interactions controlled by the
-            applicable integration runtime.
+            interfaces and interactions
+            controlled by UniBridge or
+            other applicable financial
+            participants.
           </p>
 
           <div class="table-wrap">
@@ -577,24 +602,25 @@ UniBridge financial infrastructure</code></pre>
 
                 <tr>
 
-                  <td>Embedded interaction</td>
+                  <td>Embedded UniBridge interface</td>
 
                   <td>
                     Customization limited to
-                    the options supported
-                    by the approved runtime.
+                    the branding options
+                    supported by the approved
+                    embedded integration.
                   </td>
 
                 </tr>
 
                 <tr>
 
-                  <td>Hosted payment experience</td>
+                  <td>UniBridge-hosted interface</td>
 
                   <td>
                     Customization depends on
                     the available hosted
-                    configuration.
+                    branding configuration.
                   </td>
 
                 </tr>
@@ -607,7 +633,7 @@ UniBridge financial infrastructure</code></pre>
                     Presentation may be
                     controlled by the bank
                     or other applicable
-                    financial service.
+                    financial participant.
                   </td>
 
                 </tr>
@@ -840,9 +866,11 @@ UniBridge financial infrastructure</code></pre>
             <p>
               Displaying a partner brand
               or distributing a payment link
-              does not grant profile management,
-              customer ownership or settlement
-              authorization.
+              does not grant profile management
+              or settlement authorization,
+              transfer profile ownership
+              or establish a new contractual
+              financial relationship.
             </p>
 
           </div>
@@ -888,11 +916,20 @@ UniBridge financial infrastructure</code></pre>
           </p>
 
           <p>
-            Customer authentication and
-            financial ownership remain
-            subject to the identity contract
-            associated with the selected
-            financial operation.
+            Under a licensed partner arrangement,
+            the partner retains the contractual
+            financial relationship with its customers
+            and the regulatory responsibilities
+            associated with its role.
+          </p>
+
+          <p>
+            Customer identity, transaction
+            ownership, financial authorization
+            and contractual financial relationships
+            are separate concerns.
+            Each follows its applicable
+            integration and operating arrangement.
           </p>
 
           <div class="table-wrap">
@@ -924,26 +961,56 @@ UniBridge financial infrastructure</code></pre>
 
                 <tr>
 
-                  <td>Customer identity</td>
+                  <td>Contractual financial relationship</td>
 
                   <td>
-                    Established through the
-                    supported authentication
-                    and customer resolution
-                    mechanism.
+                    Established under the
+                    applicable financial service
+                    and regulatory arrangement.
+                    Under a licensed partner model,
+                    the partner retains this
+                    relationship with its customers.
                   </td>
 
                 </tr>
 
                 <tr>
 
-                  <td>Financial ownership</td>
+                  <td>Customer identity</td>
 
                   <td>
-                    Associated with the
-                    established customer
-                    context and financial
-                    transaction.
+                    Established through the
+                    supported customer
+                    resolution mechanism.
+                    Customer authentication
+                    and authorization remain
+                    separate requirements.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Transaction ownership</td>
+
+                  <td>
+                    Financial transaction records
+                    remain associated with
+                    their established customer
+                    and applicable partner context.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Regulatory responsibilities</td>
+
+                  <td>
+                    Allocated according to
+                    applicable law, participant
+                    roles and the approved
+                    operating arrangement.
                   </td>
 
                 </tr>
@@ -981,17 +1048,31 @@ UniBridge financial infrastructure</code></pre>
 
           <div class="note">
 
-            <strong>Branding does not change customer ownership.</strong>
+            <strong>Branding does not determine customer relationships or transaction ownership.</strong>
 
             <p>
               Changes to visual identity,
               application presentation or
-              distribution channels do not
-              transfer ownership of existing
+              distribution channels do not,
+              by themselves, transfer the
+              contractual financial relationship,
+              change regulatory responsibilities
+              or transfer ownership of existing
               financial transactions.
             </p>
 
           </div>
+
+          <p>
+            See the
+            <a href="/developers/getting-started/operating-model.html#regulatory-model">
+              Operating Model
+            </a>
+            for regulatory eligibility,
+            participant responsibilities
+            and customer relationship
+            principles.
+          </p>
 
         </section>
 
@@ -1037,8 +1118,9 @@ UniBridge financial infrastructure</code></pre>
 
             <li>
               Required identification of
-              financial service providers
-              and responsible parties.
+              financial service providers,
+              licensed entities and other
+              responsible parties.
             </li>
 
             <li>
@@ -1078,6 +1160,13 @@ UniBridge financial infrastructure</code></pre>
               entity responsible for a financial
               service solely to maintain
               visual brand consistency.
+            </p>
+
+            <p>
+              Branding does not establish
+              regulatory eligibility or
+              extend a participant's financial
+              permissions to another entity.
             </p>
 
           </div>
@@ -1225,7 +1314,8 @@ UniBridge financial infrastructure</code></pre>
           <p>
             Branding configuration must not
             be used to override customer
-            ownership, transaction amounts,
+            identity, transaction ownership,
+            transaction amounts,
             funding instructions, settlement
             destinations or authorization
             requirements.
@@ -1234,7 +1324,10 @@ UniBridge financial infrastructure</code></pre>
           <p>
             Changes to presentation must
             preserve the established financial
-            transaction context.
+            transaction context and must not
+            bypass the applicable market,
+            capability or regulatory
+            eligibility requirements.
           </p>
 
           <p>
@@ -1303,7 +1396,8 @@ UniBridge financial infrastructure</code></pre>
                   <td>
                     Customization remains
                     within the supported
-                    runtime configuration.
+                    interface branding
+                    configuration.
                   </td>
 
                 </tr>
@@ -1335,13 +1429,27 @@ UniBridge financial infrastructure</code></pre>
 
                 <tr>
 
-                  <td>Customer ownership</td>
+                  <td>Customer identity and transaction ownership</td>
 
                   <td>
                     Presentation changes
                     preserve the established
                     customer and transaction
                     association.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Customer relationship and regulatory responsibilities</td>
+
+                  <td>
+                    Branding preserves the
+                    approved contractual
+                    financial relationship
+                    and allocation of
+                    regulatory responsibilities.
                   </td>
 
                 </tr>
@@ -1380,6 +1488,20 @@ UniBridge financial infrastructure</code></pre>
                     funding instructions,
                     settlement destinations
                     or transaction ownership.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Regulatory eligibility</td>
+
+                  <td>
+                    Branding does not enable
+                    financial operations outside
+                    the approved markets,
+                    capabilities or operating
+                    arrangements.
                   </td>
 
                 </tr>
@@ -1454,8 +1576,9 @@ UniBridge financial infrastructure</code></pre>
 
               <p>
                 Understand financial infrastructure,
-                partner responsibilities
-                and capability boundaries.
+                customer relationships,
+                regulatory responsibilities
+                and integration models.
               </p>
 
               <a
