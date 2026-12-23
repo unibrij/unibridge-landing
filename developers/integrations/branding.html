@@ -1,0 +1,1616 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Understand branding, white-label integration and customer experience responsibilities across UniBridge financial capabilities."
+  >
+
+  <title>Branding &amp; White-label | UniBridge Developers</title>
+
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+  <!-- Shared Developer Header -->
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+
+        <a href="/developers/">
+          Overview
+        </a>
+
+        <a
+          href="/developers/guides/"
+          class="active"
+          aria-current="location"
+        >
+          Guides
+        </a>
+
+        <a href="/developers/api-reference/">
+          API Reference
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-controls="developers-sidebar"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+
+    </div>
+
+  </header>
+
+  <!-- Documentation Shell -->
+
+  <div class="docs-shell">
+
+    <aside
+      class="docs-sidebar"
+      id="developers-sidebar"
+      aria-label="Guides navigation"
+    >
+
+      <div class="docs-topbar">
+
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-close
+          aria-label="Close developer navigation"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <strong>Navigation</strong>
+
+      </div>
+
+      <div class="docs-brand">
+
+        <div class="docs-brand-text">
+
+          <span class="docs-brand-title">
+            UniBridge Guides
+          </span>
+
+          <span class="docs-brand-subtitle">
+            Integration documentation
+          </span>
+
+        </div>
+
+      </div>
+
+      <nav
+        aria-label="Developer platform navigation"
+        data-developers-mobile-navigation
+      ></nav>
+
+      <a
+        class="docs-back-home"
+        href="/developers/"
+      >
+        &larr; Developers Home
+      </a>
+
+      <!-- Shared Navigation Registry -->
+
+      <nav
+        data-developers-navigation
+        aria-label="Guides documentation"
+      >
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Getting Started
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/guides/"
+          >
+            Guides Overview
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/getting-started/operating-model.html"
+          >
+            Operating Model
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Integration Guides
+          </div>
+
+          <a
+            class="nav-link active"
+            href="/developers/integrations/branding.html"
+            aria-current="page"
+          >
+            Branding
+          </a>
+
+        </div>
+
+      </nav>
+
+      <!-- Page-specific Navigation -->
+
+      <nav aria-label="On this page">
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a class="nav-link" href="#overview">
+            Overview
+          </a>
+
+          <a class="nav-link" href="#integration-models">
+            Integration models
+          </a>
+
+          <a class="nav-link" href="#branding-scope">
+            Branding scope
+          </a>
+
+          <a class="nav-link" href="#capabilities">
+            Capability-specific branding
+          </a>
+
+          <a class="nav-link" href="#receive">
+            Receive branding
+          </a>
+
+          <a class="nav-link" href="#customer-relationship">
+            Customer relationship
+          </a>
+
+          <a class="nav-link" href="#disclosures">
+            Financial disclosures
+          </a>
+
+          <a class="nav-link" href="#configuration">
+            Branding configuration
+          </a>
+
+          <a class="nav-link" href="#validation">
+            Integration validation
+          </a>
+
+          <a class="nav-link" href="#resources">
+            Related documentation
+          </a>
+
+        </div>
+
+      </nav>
+
+    </aside>
+
+    <div
+      class="docs-overlay"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Main Documentation -->
+
+    <main
+      class="docs-main"
+      id="main-content"
+      tabindex="-1"
+    >
+
+      <div class="docs-content">
+
+        <nav
+          class="breadcrumbs"
+          data-developers-breadcrumbs
+          aria-label="Breadcrumb"
+        >
+
+          <a href="/developers/">
+            Developers
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <a href="/developers/guides/">
+            Guides
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">
+            Branding
+          </span>
+
+        </nav>
+
+        <!-- Hero -->
+
+        <section class="hero">
+
+          <span class="eyebrow">
+            Integration Guides
+          </span>
+
+          <h1>Branding &amp; White-label</h1>
+
+          <p>
+            Your brand. Your customer experience.
+            UniBridge financial infrastructure.
+          </p>
+
+          <p>
+            Build financial experiences around
+            your product while preserving
+            the applicable financial, operational
+            and regulatory requirements.
+          </p>
+
+          <div class="hero-actions">
+
+            <span class="tag">
+              Partner-controlled experience
+            </span>
+
+            <span class="tag">
+              Capability-specific branding
+            </span>
+
+            <span class="tag">
+              Shared financial infrastructure
+            </span>
+
+          </div>
+
+        </section>
+
+        <!-- Overview -->
+
+        <section id="overview">
+
+          <h2>Overview</h2>
+
+          <p>
+            UniBridge separates financial
+            infrastructure from the presentation
+            of financial services within
+            a partner's product.
+          </p>
+
+          <p>
+            Partners can retain control of
+            their own application interface
+            while integrating supported
+            financial capabilities through
+            the applicable integration model.
+          </p>
+
+          <div class="grid grid-3">
+
+            <article class="card">
+
+              <h3>Your product</h3>
+
+              <p>
+                Maintain your application's
+                visual identity, customer
+                journey and product experience.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Supported financial interactions</h3>
+
+              <p>
+                Present financial interactions
+                using the integration and
+                branding configuration available
+                for the selected capability.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Shared infrastructure</h3>
+
+              <p>
+                Use UniBridge financial
+                infrastructure without creating
+                separate processing systems
+                for each presentation model.
+              </p>
+
+            </article>
+
+          </div>
+
+          <div class="note">
+
+            <strong>Branding is not a separate integration model.</strong>
+
+            <p>
+              Branding describes how a
+              financial experience is presented.
+              Hosted, Embedded and Direct API
+              describe how that experience
+              is integrated.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Integration Models -->
+
+        <section id="integration-models">
+
+          <h2>Integration models</h2>
+
+          <p>
+            The available degree of presentation
+            control depends on the selected
+            integration model and the supported
+            financial interaction.
+          </p>
+
+          <div class="grid grid-3">
+
+            <article class="card">
+
+              <h3>Direct API</h3>
+
+              <p>
+                Build and maintain your own
+                customer-facing application
+                while integrating supported
+                backend financial APIs.
+              </p>
+
+              <p>
+                Your application controls its
+                own interface, subject to
+                required financial information,
+                verification and authorization
+                interactions.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Embedded</h3>
+
+              <p>
+                Present supported financial
+                interactions within your
+                application's customer journey.
+              </p>
+
+              <p>
+                Customization of the embedded
+                interaction depends on the
+                supported runtime and approved
+                configuration.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Hosted</h3>
+
+              <p>
+                Direct customers to supported
+                hosted payment or financial
+                authorization experiences.
+              </p>
+
+              <p>
+                Branding of the hosted experience
+                depends on the applicable
+                financial capability and
+                supported configuration.
+              </p>
+
+            </article>
+
+          </div>
+
+          <h3>Presentation and financial infrastructure</h3>
+
+          <pre><code class="language-text">Partner product and brand
+            |
+Hosted / Embedded / Direct API
+            |
+Supported financial interaction
+            |
+UniBridge financial infrastructure</code></pre>
+
+          <p>
+            Different presentation models
+            can use shared financial
+            infrastructure without requiring
+            identical financial lifecycles
+            or customer-facing interactions.
+          </p>
+
+        </section>
+
+        <!-- Branding Scope -->
+
+        <section id="branding-scope">
+
+          <h2>Branding scope</h2>
+
+          <p>
+            Distinguish the parts of the
+            customer experience controlled
+            by your application from financial
+            interactions controlled by the
+            applicable integration runtime.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Experience layer</th>
+                  <th scope="col">Branding responsibility</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Partner application</td>
+
+                  <td>
+                    Your application's name,
+                    visual identity, navigation
+                    and surrounding customer
+                    experience.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Partner-built financial interface</td>
+
+                  <td>
+                    Presentation controlled
+                    by your application,
+                    using the applicable
+                    financial API contract.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Embedded interaction</td>
+
+                  <td>
+                    Customization limited to
+                    the options supported
+                    by the approved runtime.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Hosted payment experience</td>
+
+                  <td>
+                    Customization depends on
+                    the available hosted
+                    configuration.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>External authorization</td>
+
+                  <td>
+                    Presentation may be
+                    controlled by the bank
+                    or other applicable
+                    financial service.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Financial disclosures</td>
+
+                  <td>
+                    Required information and
+                    identification must remain
+                    available where applicable.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="note">
+
+            <strong>Presentation control has defined boundaries.</strong>
+
+            <p>
+              Control of your own application
+              interface does not establish
+              unrestricted control over
+              every hosted, embedded or
+              third-party financial interaction.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Capability-specific Branding -->
+
+        <section id="capabilities">
+
+          <h2>Capability-specific branding</h2>
+
+          <p>
+            Branding availability must be
+            evaluated for each financial
+            capability and its supported
+            integration configuration.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Capability</th>
+                  <th scope="col">Branding considerations</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Payment Initiation</td>
+
+                  <td>
+                    The partner may control
+                    its own payment preparation
+                    interface. Required bank
+                    authorization follows the
+                    supported authorization flow.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Fiat On-ramp</td>
+
+                  <td>
+                    The surrounding customer
+                    experience may be partner-controlled.
+                    Customization of funding
+                    and verification interactions
+                    depends on the supported runtime.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Receive</td>
+
+                  <td>
+                    Public payment experiences
+                    are associated with Receive
+                    profiles. Partner-branded
+                    distribution requires a
+                    supported branding configuration
+                    and integration contract.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Global Payouts</td>
+
+                  <td>
+                    Partners can present payout
+                    creation and transaction
+                    tracking within their own
+                    applications using supported
+                    backend APIs.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p>
+            Branding support in one capability
+            does not establish equivalent
+            customization support across
+            every other financial capability.
+          </p>
+
+          <p>
+            For payment initiation considerations,
+            see the
+            <a href="/developers/pis/">
+              Payment Initiation guide
+            </a>.
+          </p>
+
+        </section>
+
+        <!-- Receive Branding -->
+
+        <section id="receive">
+
+          <h2>Receive branding</h2>
+
+          <p>
+            Receive provides public payment
+            experiences associated with
+            customer-owned Receive profiles.
+          </p>
+
+          <p>
+            Supported payment links can be
+            distributed through customer-facing
+            channels, including a partner's
+            own application where the
+            applicable integration permits.
+          </p>
+
+          <h3>Partner distribution</h3>
+
+          <p>
+            A partner may present access
+            to a supported Receive payment
+            experience within its own
+            branded product.
+          </p>
+
+          <p>
+            Branding the surrounding partner
+            interface does not automatically
+            customize the public Receive
+            payment page itself.
+          </p>
+
+          <h3>Profile and payment experience</h3>
+
+          <div class="grid grid-3">
+
+            <article class="card">
+
+              <h3>Profile ownership</h3>
+
+              <p>
+                The Receive profile remains
+                associated with its established
+                customer ownership context.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Payment access</h3>
+
+              <p>
+                The supported payment link
+                identifies the associated
+                public payment experience.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Branding configuration</h3>
+
+              <p>
+                Customization of the public
+                payment experience requires
+                an explicitly supported
+                branding configuration.
+              </p>
+
+            </article>
+
+          </div>
+
+          <div class="note warning">
+
+            <strong>Branding does not establish financial authorization.</strong>
+
+            <p>
+              Displaying a partner brand
+              or distributing a payment link
+              does not grant profile management,
+              customer ownership or settlement
+              authorization.
+            </p>
+
+          </div>
+
+          <h3>Settlement and commercial arrangements</h3>
+
+          <p>
+            Branding, settlement destination
+            and commercial arrangements
+            are separate concerns.
+          </p>
+
+          <p>
+            Any partner settlement arrangement,
+            revenue-sharing configuration
+            or managed payout arrangement
+            must follow its separately
+            approved financial and commercial
+            contract.
+          </p>
+
+          <p>
+            A branded payment experience
+            does not independently establish
+            entitlement to funds, commissions
+            or settlement control.
+          </p>
+
+        </section>
+
+        <!-- Customer Relationship -->
+
+        <section id="customer-relationship">
+
+          <h2>Customer relationship</h2>
+
+          <p>
+            Your application can maintain
+            its own customer relationship
+            and product experience while
+            using supported UniBridge
+            financial capabilities.
+          </p>
+
+          <p>
+            Customer authentication and
+            financial ownership remain
+            subject to the identity contract
+            associated with the selected
+            financial operation.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Concern</th>
+                  <th scope="col">Responsibility</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Product relationship</td>
+
+                  <td>
+                    Managed through the
+                    partner's application
+                    and customer experience.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Customer identity</td>
+
+                  <td>
+                    Established through the
+                    supported authentication
+                    and customer resolution
+                    mechanism.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Financial ownership</td>
+
+                  <td>
+                    Associated with the
+                    established customer
+                    context and financial
+                    transaction.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Customer verification</td>
+
+                  <td>
+                    Follows the applicable
+                    verification and financial
+                    eligibility requirements.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Customer support</td>
+
+                  <td>
+                    Follows the responsibilities
+                    established for the approved
+                    integration and financial
+                    service.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="note">
+
+            <strong>Branding does not change customer ownership.</strong>
+
+            <p>
+              Changes to visual identity,
+              application presentation or
+              distribution channels do not
+              transfer ownership of existing
+              financial transactions.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Financial Disclosures -->
+
+        <section id="disclosures">
+
+          <h2>Financial disclosures</h2>
+
+          <p>
+            A branded financial experience
+            must preserve the information
+            and interactions required by
+            the applicable financial service,
+            market and integration contract.
+          </p>
+
+          <p>
+            Where applicable, preserve:
+          </p>
+
+          <ul>
+
+            <li>
+              Transaction amounts, currencies
+              and applicable financial charges.
+            </li>
+
+            <li>
+              Funding instructions and
+              relevant payment conditions.
+            </li>
+
+            <li>
+              Required customer verification
+              and authorization interactions.
+            </li>
+
+            <li>
+              Applicable terms, consent
+              and privacy information.
+            </li>
+
+            <li>
+              Required identification of
+              financial service providers
+              and responsible parties.
+            </li>
+
+            <li>
+              Accurate transaction status
+              and financial outcome information.
+            </li>
+
+            <li>
+              Applicable support and
+              complaint-handling information.
+            </li>
+
+          </ul>
+
+          <h3>Provider abstraction</h3>
+
+          <p>
+            UniBridge abstracts supported
+            financial infrastructure behind
+            the applicable integration contracts.
+          </p>
+
+          <p>
+            Infrastructure abstraction does
+            not remove mandatory identification,
+            authorization or disclosure
+            requirements.
+          </p>
+
+          <div class="note warning">
+
+            <strong>White-label does not mean invisible financial responsibilities.</strong>
+
+            <p>
+              Do not remove required financial
+              information or misrepresent the
+              entity responsible for a financial
+              service solely to maintain
+              visual brand consistency.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Branding Configuration -->
+
+        <section id="configuration">
+
+          <h2>Branding configuration</h2>
+
+          <p>
+            Confirm the available branding
+            configuration before implementing
+            customization of a UniBridge-hosted
+            or embedded financial experience.
+          </p>
+
+          <h3>Configuration considerations</h3>
+
+          <p>
+            The following areas may be
+            relevant when evaluating a
+            partner branding arrangement.
+            They are not a list of currently
+            supported configuration fields.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Area</th>
+                  <th scope="col">Integration consideration</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Visual identity</td>
+
+                  <td>
+                    Confirm whether logos,
+                    colors and other visual
+                    elements can be customized
+                    for the selected experience.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Payment page identity</td>
+
+                  <td>
+                    Confirm which customer,
+                    partner and financial
+                    service information must
+                    appear on the payment page.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Domains and payment links</td>
+
+                  <td>
+                    Confirm the supported
+                    access mechanisms and
+                    whether domain customization
+                    is available.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Customer navigation</td>
+
+                  <td>
+                    Confirm supported entry,
+                    return and authorization
+                    interactions.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Financial communications</td>
+
+                  <td>
+                    Confirm responsibility
+                    for transaction information,
+                    receipts and customer
+                    communications.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Support and disclosures</td>
+
+                  <td>
+                    Confirm the applicable
+                    support responsibilities
+                    and mandatory financial
+                    information.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="note">
+
+            <strong>Use only supported configuration options.</strong>
+
+            <p>
+              Do not assume that logos,
+              themes, custom domains,
+              branded receipts or other
+              customization options are
+              available through a universal
+              branding API.
+            </p>
+
+          </div>
+
+          <h3>Financial configuration remains separate</h3>
+
+          <p>
+            Branding configuration must not
+            be used to override customer
+            ownership, transaction amounts,
+            funding instructions, settlement
+            destinations or authorization
+            requirements.
+          </p>
+
+          <p>
+            Changes to presentation must
+            preserve the established financial
+            transaction context.
+          </p>
+
+          <p>
+            Keep private integration credentials
+            and financial configuration within
+            the applicable trusted backend
+            environment.
+          </p>
+
+          <p>
+            See the
+            <a href="/developers/resources/security.html">
+              Security guide
+            </a>
+            for additional guidance.
+          </p>
+
+        </section>
+
+        <!-- Integration Validation -->
+
+        <section id="validation">
+
+          <h2>Integration validation</h2>
+
+          <p>
+            Validate the approved branding
+            configuration together with the
+            applicable financial integration
+            before enabling live customer
+            transactions.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Scenario</th>
+                  <th scope="col">Validation objective</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Partner-controlled interface</td>
+
+                  <td>
+                    The application presents
+                    the intended brand while
+                    preserving accurate
+                    financial information.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Hosted or embedded branding</td>
+
+                  <td>
+                    Customization remains
+                    within the supported
+                    runtime configuration.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Unsupported customization</td>
+
+                  <td>
+                    The application does
+                    not rely on undocumented
+                    branding fields or
+                    unsupported configuration.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Receive payment access</td>
+
+                  <td>
+                    The distributed payment
+                    link corresponds to the
+                    intended Receive profile.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Customer ownership</td>
+
+                  <td>
+                    Presentation changes
+                    preserve the established
+                    customer and transaction
+                    association.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Financial disclosures</td>
+
+                  <td>
+                    Required financial
+                    information and responsible
+                    party identification
+                    remain available.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Customer authorization</td>
+
+                  <td>
+                    Required verification
+                    and authorization interactions
+                    remain accessible.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Financial configuration</td>
+
+                  <td>
+                    Branding does not alter
+                    funding instructions,
+                    settlement destinations
+                    or transaction ownership.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Partner isolation</td>
+
+                  <td>
+                    Where partner-specific
+                    branding is supported,
+                    the experience uses
+                    the intended partner
+                    configuration.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Transaction outcome</td>
+
+                  <td>
+                    Financial completion
+                    is established through
+                    the applicable backend
+                    status rather than
+                    visual presentation.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p>
+            These scenarios describe validation
+            objectives for the approved
+            integration configuration.
+            They do not establish that
+            every branding option or
+            financial capability is
+            available in production.
+          </p>
+
+          <p>
+            Complete the applicable requirements
+            in the
+            <a href="/developers/testing/go-live.html">
+              Go-live checklist
+            </a>
+            before enabling live financial
+            operations.
+          </p>
+
+        </section>
+
+        <!-- Related Documentation -->
+
+        <section id="resources">
+
+          <h2>Related documentation</h2>
+
+          <div class="grid">
+
+            <article class="card">
+
+              <h3>Operating Model</h3>
+
+              <p>
+                Understand financial infrastructure,
+                partner responsibilities
+                and capability boundaries.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/getting-started/operating-model.html"
+              >
+                Operating Model &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Payment Initiation</h3>
+
+              <p>
+                Understand supported payment
+                initiation and financial
+                authorization interactions.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/pis/"
+              >
+                Payment Initiation guide &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Authentication</h3>
+
+              <p>
+                Understand integration credentials
+                and supported authentication
+                mechanisms.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/authentication.html"
+              >
+                Authentication reference &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Security</h3>
+
+              <p>
+                Protect customer information,
+                integration credentials
+                and financial operations.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/resources/security.html"
+              >
+                Security guide &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Status &amp; Polling</h3>
+
+              <p>
+                Track financial outcomes
+                independently of the
+                customer-facing presentation.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/status.html"
+              >
+                Status &amp; Polling &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Go-live Checklist</h3>
+
+              <p>
+                Validate the approved
+                integration before enabling
+                live financial operations.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/testing/go-live.html"
+              >
+                Go-live checklist &rarr;
+              </a>
+
+            </article>
+
+          </div>
+
+        </section>
+
+        <!-- Shared Previous / Next Navigation -->
+
+        <nav
+          class="pager"
+          data-developers-pager
+          aria-label="Documentation pagination"
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Shared Footer -->
+
+  <footer class="developers-footer">
+
+    <div class="wrap footer-inner">
+
+      <span>
+        &copy; <span data-current-year></span>
+        UniBridge · Developer documentation
+      </span>
+
+      <div class="footer-links">
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
