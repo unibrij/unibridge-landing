@@ -1,0 +1,1367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Integrate UniBridge Global Payouts to fund cross-border transactions with digital assets and deliver funds through supported local payout rails."
+  >
+
+  <title>Global Payouts | UniBridge Developers</title>
+
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+</head>
+
+<body>
+
+  <a
+    class="skip-link"
+    href="#main-content"
+  >
+    Skip to content
+  </a>
+
+  <!-- Shared Developer Header -->
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+
+        <a href="/developers/">
+          Overview
+        </a>
+
+        <a
+          href="/developers/guides/"
+          class="active"
+          aria-current="location"
+        >
+          Guides
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-controls="developers-sidebar"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+
+    </div>
+
+  </header>
+
+  <!-- Documentation Shell -->
+
+  <div class="docs-shell">
+
+    <!-- Shared Sidebar -->
+
+    <aside
+      class="docs-sidebar"
+      id="developers-sidebar"
+      aria-label="Guides navigation"
+    >
+
+      <div class="docs-topbar">
+
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-close
+          aria-label="Close developer navigation"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <strong>Navigation</strong>
+
+      </div>
+
+      <div class="docs-brand">
+
+        <div class="docs-brand-text">
+
+          <span class="docs-brand-title">
+            UniBridge Guides
+          </span>
+
+          <span class="docs-brand-subtitle">
+            Integration documentation
+          </span>
+
+        </div>
+
+      </div>
+
+      <nav
+        aria-label="Developer platform navigation"
+        data-developers-mobile-navigation
+      ></nav>
+
+      <a
+        class="docs-back-home"
+        href="/developers/"
+      >
+        &larr; Developers Home
+      </a>
+
+      <!-- Shared Navigation Registry -->
+
+      <nav
+        data-developers-navigation
+        aria-label="Guides documentation"
+      >
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Getting Started
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/guides/"
+          >
+            Guides Overview
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/getting-started/operating-model.html"
+          >
+            Operating Model
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Capabilities
+          </div>
+
+          <a
+            class="nav-link active"
+            href="/developers/payouts/"
+            aria-current="page"
+          >
+            Global Payouts
+          </a>
+
+        </div>
+
+      </nav>
+
+      <!-- Page-specific Navigation -->
+
+      <nav aria-label="On this page">
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a class="nav-link" href="#overview">
+            Overview
+          </a>
+
+          <a class="nav-link" href="#integration-models">
+            Integration models
+          </a>
+
+          <a class="nav-link" href="#payout-flow">
+            Payout flow
+          </a>
+
+          <a class="nav-link" href="#customer-identity">
+            Customer identity
+          </a>
+
+          <a class="nav-link" href="#funding">
+            Funding
+          </a>
+
+          <a class="nav-link" href="#status">
+            Status and tracking
+          </a>
+
+          <a class="nav-link" href="#recovery">
+            Recovery
+          </a>
+
+          <a class="nav-link" href="#api-resources">
+            API resources
+          </a>
+
+        </div>
+
+      </nav>
+
+    </aside>
+
+    <div
+      class="docs-overlay"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Main Documentation -->
+
+    <main
+      class="docs-main"
+      id="main-content"
+      tabindex="-1"
+    >
+
+      <div class="docs-content">
+
+        <nav
+          class="breadcrumbs"
+          data-developers-breadcrumbs
+          aria-label="Breadcrumb"
+        >
+
+          <a href="/developers/">
+            Developers
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <a href="/developers/guides/">
+            Guides
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">
+            Global Payouts
+          </span>
+
+        </nav>
+
+        <!-- Hero -->
+
+        <section class="hero">
+
+          <span class="eyebrow">
+            Financial Capabilities
+          </span>
+
+          <h1>Global Payouts</h1>
+
+          <p>
+            Fund transactions with digital assets and
+            deliver money through supported local
+            payout rails.
+          </p>
+
+          <p>
+            Integrate once with UniBridge to access
+            cross-border payout infrastructure without
+            building and maintaining separate integrations
+            for each local execution provider.
+          </p>
+
+          <div class="hero-actions">
+
+            <span class="tag">
+              Digital asset funding
+            </span>
+
+            <span class="tag">
+              Local payouts
+            </span>
+
+            <span class="tag">
+              Unified transaction tracking
+            </span>
+
+          </div>
+
+        </section>
+
+        <!-- Overview -->
+
+        <section id="overview">
+
+          <h2>Overview</h2>
+
+          <p>
+            Global Payouts enables partners to initiate
+            cross-border transactions funded with
+            supported digital assets and deliver funds
+            to beneficiaries through available local
+            payout methods.
+          </p>
+
+          <p>
+            Partners interact with a UniBridge transaction
+            contract. Route selection, funding coordination
+            and local execution are managed through the
+            underlying UniBridge infrastructure.
+          </p>
+
+          <div class="grid grid-3">
+
+            <article class="card">
+
+              <h3>Fund globally</h3>
+
+              <p>
+                Fund an eligible transaction using the
+                asset, network and funding instructions
+                assigned to that transaction.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Pay locally</h3>
+
+              <p>
+                Deliver funds to a beneficiary through
+                an available local payout rail in the
+                destination market.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Track centrally</h3>
+
+              <p>
+                Follow the transaction through funding,
+                execution and payout using a UniBridge
+                route reference and normalized status.
+              </p>
+
+            </article>
+
+          </div>
+
+          <div class="note">
+
+            <strong>Independent financial capability</strong>
+
+            <p>
+              Global Payouts does not require a separate
+              fiat collection transaction. Eligible partners
+              can initiate a payout funded with supported
+              digital assets.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Integration Models -->
+
+        <section id="integration-models">
+
+          <h2>Integration models</h2>
+
+          <p>
+            The available integration model depends on
+            the partner configuration, enabled markets
+            and approved transaction capabilities.
+          </p>
+
+          <div class="grid">
+
+            <article class="card">
+
+              <h3>Direct API</h3>
+
+              <p>
+                Create payout routes from your backend,
+                retrieve transaction information and
+                integrate payout tracking into your
+                existing product.
+              </p>
+
+              <p>
+                Your backend manages customer references,
+                beneficiary information and authenticated
+                requests to UniBridge.
+              </p>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Hosted funding experience</h3>
+
+              <p>
+                Where a transaction includes a hosted
+                funding URL, the returned URL can be
+                used to access the assigned funding
+                experience.
+              </p>
+
+              <p>
+                A hosted funding URL is conditional and
+                may not be present for transactions funded
+                directly with digital assets.
+              </p>
+
+            </article>
+
+          </div>
+
+          <div class="note">
+
+            <p>
+              Embedded integration and other customer-facing
+              experiences are subject to capability-specific
+              availability. Contact UniBridge before designing
+              an integration around an unconfirmed model.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Payout Flow -->
+
+        <section id="payout-flow">
+
+          <h2>Payout flow</h2>
+
+          <p>
+            A payout begins with a partner request and
+            progresses through route selection, funding,
+            execution and local delivery.
+          </p>
+
+          <ol>
+
+            <li>
+
+              <strong>Identify the customer.</strong>
+
+              Provide a stable customer reference within
+              your partner account.
+
+            </li>
+
+            <li>
+
+              <strong>Create the payout route.</strong>
+
+              Submit the source and destination markets,
+              requested amount, beneficiary details and,
+              where applicable, the preferred payout rail.
+
+            </li>
+
+            <li>
+
+              <strong>Resolve the transaction route.</strong>
+
+              UniBridge resolves available routes and
+              selects an eligible route based on the
+              request and partner configuration.
+
+            </li>
+
+            <li>
+
+              <strong>Obtain funding instructions.</strong>
+
+              Use the assigned funding experience or the
+              applicable funding session interface.
+
+            </li>
+
+            <li>
+
+              <strong>Fund the transaction.</strong>
+
+              Follow the transaction-specific funding
+              instructions, including the required amount,
+              asset and network.
+
+            </li>
+
+            <li>
+
+              <strong>Track execution and payout.</strong>
+
+              Retrieve the transaction status until
+              completion or until further attention
+              is required.
+
+            </li>
+
+          </ol>
+
+          <h3>Partner route operations</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Method</th>
+                  <th scope="col">Endpoint</th>
+                  <th scope="col">Purpose</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>POST</td>
+
+                  <td>
+                    <code>/v2/partner/routes</code>
+                  </td>
+
+                  <td>
+                    Create a payout route.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>GET</td>
+
+                  <td>
+                    <code>/v2/partner/routes/:route_id</code>
+                  </td>
+
+                  <td>
+                    Retrieve an individual payout route.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>GET</td>
+
+                  <td>
+                    <code>/v2/partner/routes</code>
+                  </td>
+
+                  <td>
+                    List partner-owned payout routes.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="note">
+
+            <strong>Route creation is not payout completion.</strong>
+
+            <p>
+              A successful creation response identifies
+              the transaction and its initial funding
+              state. It does not confirm that funds have
+              been received or delivered.
+            </p>
+
+          </div>
+
+          <h3>Authentication</h3>
+
+          <p>
+            Partner route creation uses authenticated
+            server-to-server requests with partner HMAC
+            credentials.
+          </p>
+
+          <p>
+            Route retrieval and listing use the partner
+            identifier and an authorized partner read token.
+            Keep all partner credentials on your backend.
+          </p>
+
+        </section>
+
+        <!-- Customer Identity -->
+
+        <section id="customer-identity">
+
+          <h2>Customer identity</h2>
+
+          <p>
+            Every payout must be associated with a
+            customer. Partners identify their customers
+            using a stable
+            <code>external_customer_id</code>.
+          </p>
+
+          <p>
+            UniBridge resolves this reference within
+            the authenticated partner's namespace and
+            associates the transaction with the
+            corresponding internal customer identity.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Reference</th>
+                  <th scope="col">Purpose</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    <code>external_customer_id</code>
+                  </td>
+
+                  <td>
+                    Stable customer reference assigned
+                    by the partner.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>external_reference</code>
+                  </td>
+
+                  <td>
+                    Partner-defined transaction reference
+                    used for correlation.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>route_id</code>
+                  </td>
+
+                  <td>
+                    UniBridge transaction reference
+                    returned after route creation.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p>
+            Reuse the same external customer identifier
+            for subsequent transactions belonging to
+            the same customer.
+          </p>
+
+          <p>
+            Beneficiary details identify the recipient
+            of the payout. They are distinct from the
+            customer identity associated with the
+            transaction.
+          </p>
+
+          <div class="note">
+
+            <p>
+              Customer identification does not replace
+              applicable identity verification, compliance
+              or transaction eligibility requirements.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Funding -->
+
+        <section id="funding">
+
+          <h2>Funding</h2>
+
+          <p>
+            Each payout route is associated with a
+            funding session created through the
+            UniBridge funding infrastructure.
+          </p>
+
+          <p>
+            The funding requirements are determined
+            by the selected route and enabled partner
+            configuration.
+          </p>
+
+          <h3>Transaction-specific funding</h3>
+
+          <p>
+            Always obtain the funding instructions
+            associated with the current transaction.
+            Do not reuse funding details from a
+            previous payout.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Funding detail</th>
+                  <th scope="col">Purpose</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>Asset</td>
+
+                  <td>
+                    The digital asset required to fund
+                    the transaction.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Network</td>
+
+                  <td>
+                    The network specified for the
+                    funding operation.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Amount</td>
+
+                  <td>
+                    The amount specified by the
+                    funding instructions.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Funding destination</td>
+
+                  <td>
+                    The transaction-specific destination,
+                    where applicable.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>Expiration</td>
+
+                  <td>
+                    The funding session validity period,
+                    when provided.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="note warning">
+
+            <strong>Funding and execution are distinct.</strong>
+
+            <p>
+              The asset and network used to fund a
+              transaction may differ from those used
+              internally for execution. Always follow
+              the assigned funding instructions rather
+              than inferring funding requirements from
+              route-level asset or network fields.
+            </p>
+
+          </div>
+
+          <h3>Funding confirmation</h3>
+
+          <p>
+            Submitting a funding transaction does not
+            by itself establish that funding has been
+            verified by UniBridge.
+          </p>
+
+          <p>
+            Continue tracking the payout route until
+            the transaction advances to the appropriate
+            funding or execution state.
+          </p>
+
+          <p>
+            Access to funding session interfaces is
+            subject to the approved partner integration
+            and its authorization requirements.
+          </p>
+
+        </section>
+
+        <!-- Status and Tracking -->
+
+        <section id="status">
+
+          <h2>Status and tracking</h2>
+
+          <p>
+            UniBridge exposes normalized transaction
+            statuses so partners can track payouts
+            without implementing provider-specific
+            status mappings.
+          </p>
+
+          <p>
+            Retrieve the current transaction using
+            its UniBridge <code>route_id</code>.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Status</th>
+                  <th scope="col">Stage</th>
+                  <th scope="col">Meaning</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+
+                  <td>
+                    <code>route_locked</code>
+                  </td>
+
+                  <td>route</td>
+
+                  <td>
+                    The transaction is in its initial
+                    route stage.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>funding_pending</code>
+                  </td>
+
+                  <td>funding</td>
+
+                  <td>
+                    The transaction is awaiting funding.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>funding_detected</code>
+                  </td>
+
+                  <td>funding</td>
+
+                  <td>
+                    Funding has been recorded as
+                    confirmed or funded.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>execution_submitted</code>
+                  </td>
+
+                  <td>execution</td>
+
+                  <td>
+                    The transaction has entered
+                    the execution stage.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>payout_pending</code>
+                  </td>
+
+                  <td>payout</td>
+
+                  <td>
+                    The payout is being processed.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>payout_completed</code>
+                  </td>
+
+                  <td>completed</td>
+
+                  <td>
+                    The payout has been recorded
+                    as completed.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>manual_review</code>
+                  </td>
+
+                  <td>review</td>
+
+                  <td>
+                    Further review or recovery
+                    may be required.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>payout_failed</code>
+                  </td>
+
+                  <td>failed</td>
+
+                  <td>
+                    The transaction has entered
+                    a failure state.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>expired</code>
+                  </td>
+
+                  <td>expired</td>
+
+                  <td>
+                    The transaction has expired
+                    or been cancelled.
+                  </td>
+
+                </tr>
+
+                <tr>
+
+                  <td>
+                    <code>processing</code>
+                  </td>
+
+                  <td>processing</td>
+
+                  <td>
+                    An intermediate state that
+                    does not have a more specific
+                    normalized mapping.
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Polling</h3>
+
+          <p>
+            Poll the individual route endpoint to
+            obtain the latest available transaction
+            information.
+          </p>
+
+          <p>
+            Use appropriate polling intervals and
+            backoff when requests are rate-limited.
+            Avoid creating a new payout simply because
+            the current transaction remains pending.
+          </p>
+
+          <p>
+            See
+            <a href="/developers/api-reference/status.html">
+              Status &amp; Polling
+            </a>
+            for general integration guidance.
+          </p>
+
+        </section>
+
+        <!-- Recovery -->
+
+        <section id="recovery">
+
+          <h2>Recovery and reconciliation</h2>
+
+          <p>
+            A delayed response, pending transaction
+            or interrupted connection does not
+            necessarily indicate that a payout has
+            failed.
+          </p>
+
+          <p>
+            Preserve the UniBridge route identifier
+            and your external transaction reference
+            for reconciliation and support.
+          </p>
+
+          <ul>
+
+            <li>
+              Retrieve the existing transaction before
+              attempting another funding operation.
+            </li>
+
+            <li>
+              If a creation response is lost, reconcile
+              the original request using the available
+              partner transaction records before
+              resubmitting it.
+            </li>
+
+            <li>
+              Do not assume that a failed or expired
+              status proves that no funds were received.
+            </li>
+
+            <li>
+              Do not automatically create a replacement
+              payout when a transaction requires review.
+            </li>
+
+            <li>
+              Follow the recovery procedure approved
+              for your partner integration.
+            </li>
+
+          </ul>
+
+          <div class="note warning">
+
+            <strong>Avoid duplicate financial operations.</strong>
+
+            <p>
+              An external transaction reference is a
+              correlation identifier. Do not assume that
+              reusing it guarantees idempotent route
+              creation unless that behavior is explicitly
+              established for the endpoint.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- API Resources -->
+
+        <section id="api-resources">
+
+          <h2>API resources</h2>
+
+          <p>
+            Use the common developer documentation
+            together with the capability-specific
+            contract approved for your integration.
+          </p>
+
+          <div class="grid">
+
+            <article class="card">
+
+              <h3>Payouts API</h3>
+
+              <p>
+                Route creation, transaction references,
+                route retrieval and payout tracking.
+              </p>
+
+              <span class="pill">
+                Capability reference
+              </span>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Funding API</h3>
+
+              <p>
+                Funding sessions, transaction-specific
+                instructions and funding recovery.
+              </p>
+
+              <span class="pill">
+                Shared financial infrastructure
+              </span>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Authentication</h3>
+
+              <p>
+                General credential management and
+                authentication guidance. Apply the
+                authentication scheme required by
+                the selected interface.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/authentication.html"
+              >
+                Authentication reference &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Status &amp; Polling</h3>
+
+              <p>
+                General guidance for transaction
+                tracking and polling behavior.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/status.html"
+              >
+                Status reference &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Errors</h3>
+
+              <p>
+                General API error handling and
+                integration failure guidance.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/errors.html"
+              >
+                Error reference &rarr;
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Go-live checklist</h3>
+
+              <p>
+                Prepare your integration for
+                validation and approved production
+                access.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/testing/go-live.html"
+              >
+                Go-live checklist &rarr;
+              </a>
+
+            </article>
+
+          </div>
+
+          <div class="note">
+
+            <strong>Integration availability</strong>
+
+            <p>
+              Global Payouts availability depends on
+              the approved partner configuration,
+              supported destination markets, payout
+              rails, funding assets and networks.
+            </p>
+
+            <p>
+              Confirm your integration scope and
+              complete the applicable validation
+              requirements before initiating live
+              financial transactions.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- Shared Previous / Next Navigation -->
+
+        <nav
+          class="pager"
+          data-developers-pager
+          aria-label="Documentation pagination"
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Shared Footer -->
+
+  <footer class="developers-footer">
+
+    <div class="wrap footer-inner">
+
+      <span>
+        &copy; <span data-current-year></span>
+        UniBridge · Developer documentation
+      </span>
+
+      <div class="footer-links">
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
