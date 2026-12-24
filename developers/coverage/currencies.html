@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Explore local currencies across UniBridge supported destination markets and understand funding, settlement, and payout currency relationships."
+  >
+
+  <title>Currencies | UniBridge Developers</title>
+
+  <link
+    rel="canonical"
+    href="https://unibrij.io/developers/coverage/currencies.html"
+  >
+
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+
+  <!-- Shared Developer Header -->
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+
+        <a href="/developers/">
+          Overview
+        </a>
+
+        <a
+          href="/developers/guides/"
+          class="active"
+          aria-current="location"
+        >
+          Guides
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-controls="developers-sidebar"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- Documentation Shell -->
+
+  <div class="docs-shell">
+
+    <aside
+      class="docs-sidebar"
+      id="developers-sidebar"
+      aria-label="Guides navigation"
+    >
+
+      <div class="docs-topbar">
+
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-close
+          aria-label="Close developer navigation"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <strong>Navigation</strong>
+
+      </div>
+
+
+      <div class="docs-brand">
+
+        <div class="docs-brand-text">
+
+          <span class="docs-brand-title">
+            UniBridge Guides
+          </span>
+
+          <span class="docs-brand-subtitle">
+            Integration documentation
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Mobile Primary Navigation -->
+
+      <nav
+        aria-label="Developer platform navigation"
+        data-developers-mobile-navigation
+      ></nav>
+
+
+      <a
+        class="docs-back-home"
+        href="/developers/"
+      >
+        &larr; Developers Home
+      </a>
+
+
+      <!-- Shared Navigation Registry -->
+
+      <nav
+        data-developers-navigation
+        aria-label="Guides documentation"
+      >
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Coverage
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/coverage/"
+          >
+            Supported Markets
+          </a>
+
+          <a
+            class="nav-link active"
+            href="/developers/coverage/currencies.html"
+            aria-current="page"
+          >
+            Currencies
+          </a>
+
+        </div>
+
+      </nav>
+
+
+      <!-- Page Navigation -->
+
+      <nav aria-label="On this page">
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a
+            class="nav-link"
+            href="#local-currencies"
+          >
+            Local Currencies
+          </a>
+
+          <a
+            class="nav-link"
+            href="#currency-model"
+          >
+            Currency Model
+          </a>
+
+          <a
+            class="nav-link"
+            href="#conversion"
+          >
+            Currency Conversion
+          </a>
+
+          <a
+            class="nav-link"
+            href="#resources"
+          >
+            Related Resources
+          </a>
+
+        </div>
+
+      </nav>
+
+    </aside>
+
+
+    <!-- Mobile Navigation Overlay -->
+
+    <div
+      class="docs-overlay"
+      aria-hidden="true"
+    ></div>
+
+
+    <!-- Main Content -->
+
+    <main
+      class="docs-main"
+      id="main-content"
+      tabindex="-1"
+    >
+
+
+      <!-- Hero -->
+
+      <section class="hero">
+
+        <div class="wrap">
+
+          <div class="eyebrow">
+            Coverage
+          </div>
+
+          <h1>Currencies</h1>
+
+          <p>
+            Understand local currencies across
+            supported destination markets and
+            how funding, settlement, and payout
+            currencies relate within UniBridge.
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <div class="docs-content">
+
+
+        <!-- Breadcrumbs -->
+
+        <nav
+          class="breadcrumbs"
+          data-developers-breadcrumbs
+          aria-label="Breadcrumb"
+        >
+
+          <a href="/developers/guides/">
+            Guides
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <span>Coverage</span>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">
+            Currencies
+          </span>
+
+        </nav>
+
+
+        <!-- 01 — Local Currencies -->
+
+        <section
+          class="card"
+          id="local-currencies"
+        >
+
+          <h2>Local Currencies</h2>
+
+          <p>
+            The following catalog identifies
+            the local fiat currencies associated
+            with supported destination markets.
+          </p>
+
+
+          <!-- Currency Catalog -->
+
+          <div
+            id="currency-catalog"
+            aria-busy="true"
+          >
+
+            <p
+              id="currency-message"
+              role="status"
+              aria-live="polite"
+            >
+              Loading currencies...
+            </p>
+
+            <div
+              class="table-wrap"
+              id="currency-table"
+              hidden
+            >
+
+              <table
+                aria-label="Local currencies across supported destination markets"
+              >
+
+                <thead>
+
+                  <tr>
+
+                    <th scope="col">
+                      Market
+                    </th>
+
+                    <th scope="col">
+                      Currency
+                    </th>
+
+                    <th scope="col">
+                      ISO Code
+                    </th>
+
+                  </tr>
+
+                </thead>
+
+                <tbody id="currency-rows"></tbody>
+
+              </table>
+
+            </div>
+
+            <button
+              class="button button-secondary"
+              id="currency-retry"
+              type="button"
+              hidden
+            >
+              Try Again
+            </button>
+
+          </div>
+
+
+          <noscript>
+
+            <p class="note">
+
+              Enable JavaScript to retrieve
+              the currency catalog.
+
+            </p>
+
+          </noscript>
+
+
+          <div class="note">
+
+            Local currency information is
+            provided for reference. The actual
+            payout currency depends on the
+            selected execution route.
+
+          </div>
+
+        </section>
+
+
+        <!-- 02 — Currency Model -->
+
+        <section
+          class="card"
+          id="currency-model"
+        >
+
+          <h2>Currency Model</h2>
+
+          <p>
+            UniBridge distinguishes between
+            funding currencies, settlement
+            assets, and payout currencies.
+            These may differ within the
+            same transaction.
+          </p>
+
+
+          <h3>Funding Currency</h3>
+
+          <p>
+            The currency or asset used to
+            fund a transaction. Supported
+            funding currencies depend on
+            the selected funding method
+            and source market.
+          </p>
+
+
+          <h3>Settlement Asset</h3>
+
+          <p>
+            The digital asset used to settle
+            a transaction through a compatible
+            settlement network.
+          </p>
+
+          <p>
+
+            See
+
+            <a href="/developers/coverage/settlement-assets.html">
+              Settlement Assets
+            </a>
+
+            for further details.
+
+          </p>
+
+
+          <h3>Payout Currency</h3>
+
+          <p>
+            The currency delivered to the
+            recipient through the selected
+            destination payout route.
+          </p>
+
+        </section>
+
+
+        <!-- 03 — Currency Conversion -->
+
+        <section
+          class="card"
+          id="conversion"
+        >
+
+          <h2>Currency Conversion</h2>
+
+          <p>
+            Funding, settlement, and payout
+            amounts may be denominated in
+            different currencies or assets.
+          </p>
+
+          <p>
+            Where currency conversion is
+            required, integrations should
+            use the applicable transaction
+            quote to determine exchange rates,
+            fees, and payout amounts.
+          </p>
+
+          <div class="note">
+
+            Currency reference data must not
+            be used to calculate exchange rates,
+            transaction fees, or executable
+            payout amounts.
+
+          </div>
+
+        </section>
+
+
+        <!-- 04 — Related Resources -->
+
+        <section
+          class="card"
+          id="resources"
+        >
+
+          <h2>Related Resources</h2>
+
+          <ul>
+
+            <li>
+
+              <a href="/developers/coverage/">
+                Supported Markets
+              </a>
+
+              — Destination markets and
+              local payment methods.
+
+            </li>
+
+            <li>
+
+              <a href="/developers/coverage/payment-methods.html">
+                Payment Methods
+              </a>
+
+              — Funding methods and local
+              payment networks.
+
+            </li>
+
+            <li>
+
+              <a href="/developers/coverage/settlement-assets.html">
+                Settlement Assets
+              </a>
+
+              — Digital assets and settlement
+              networks.
+
+            </li>
+
+            <li>
+
+              <a href="/developers/coverage/limits.html">
+                Limits
+              </a>
+
+              — Transaction and integration
+              limits.
+
+            </li>
+
+          </ul>
+
+          <a
+            class="button button-primary"
+            href="/developers/getting-started/quickstart.html"
+          >
+            Get Started
+          </a>
+
+        </section>
+
+
+        <!-- Shared Page Navigation -->
+
+        <nav
+          class="pager"
+          data-developers-pager
+          aria-label="Previous and next documentation pages"
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!-- Shared Footer -->
+
+  <footer class="developers-footer">
+
+    <div class="wrap footer-inner">
+
+      <span>
+        &copy; <span data-current-year></span>
+        UniBridge · Developer documentation
+      </span>
+
+      <nav
+        class="footer-links"
+        aria-label="Footer navigation"
+      >
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+    </div>
+
+  </footer>
+
+
+  <!-- Backend-driven Currency Catalog -->
+
+  <script type="module">
+
+    import {
+      loadCorridors
+    } from "/shared/corridors.js";
+
+
+    /*
+    --------------------------------------------------
+    Country currency reference
+
+    ISO 3166-1 country codes
+    ISO 4217 currency codes
+
+    Reference data only.
+
+    This mapping does not define supported markets,
+    execution capabilities, or payout eligibility.
+
+    Market coverage is determined exclusively
+    by the Backend corridor catalog.
+    --------------------------------------------------
+    */
+
+    const countryCurrencies =
+      Object.freeze({
+
+        BR: "BRL",
+
+        PH: "PHP",
+
+        KE: "KES",
+
+        NG: "NGN",
+
+        UG: "UGX",
+
+        MX: "MXN",
+
+        CO: "COP",
+
+        IN: "INR"
+
+      });
+
+
+    /*
+    --------------------------------------------------
+    Presentation utilities
+    --------------------------------------------------
+    */
+
+    function createDisplayNames(
+      type
+    ) {
+
+      try {
+
+        return (
+          typeof Intl.DisplayNames === "function"
+            ? new Intl.DisplayNames(
+                ["en"],
+                {
+                  type,
+                  fallback: "code"
+                }
+              )
+            : null
+        );
+
+      }
+      catch {
+
+        return null;
+
+      }
+
+    }
+
+
+    const regionNames =
+      createDisplayNames(
+        "region"
+      );
+
+
+    const currencyNames =
+      createDisplayNames(
+        "currency"
+      );
+
+
+    function formatDisplayName(
+      displayNames,
+      code
+    ) {
+
+      try {
+
+        return (
+          displayNames?.of(code) ||
+          code
+        );
+
+      }
+      catch {
+
+        return code;
+
+      }
+
+    }
+
+
+    function resolveLocalCurrency(
+      country
+    ) {
+
+      if (
+        Object.prototype.hasOwnProperty.call(
+          countryCurrencies,
+          country
+        )
+      ) {
+
+        return countryCurrencies[
+          country
+        ];
+
+      }
+
+      return null;
+
+    }
+
+
+    /*
+    --------------------------------------------------
+    DOM references
+    --------------------------------------------------
+    */
+
+    const catalog =
+      document.getElementById(
+        "currency-catalog"
+      );
+
+    const message =
+      document.getElementById(
+        "currency-message"
+      );
+
+    const table =
+      document.getElementById(
+        "currency-table"
+      );
+
+    const rows =
+      document.getElementById(
+        "currency-rows"
+      );
+
+    const retry =
+      document.getElementById(
+        "currency-retry"
+      );
+
+
+    /*
+    --------------------------------------------------
+    Render currency reference data
+    --------------------------------------------------
+    */
+
+    function createCell(
+      value
+    ) {
+
+      const cell =
+        document.createElement(
+          "td"
+        );
+
+      cell.textContent =
+        value;
+
+      return cell;
+
+    }
+
+
+    function renderCurrencies(
+      corridors
+    ) {
+
+      const countries =
+        Array.from(
+          new Set(
+            corridors.map(
+              corridor =>
+                corridor.country
+            )
+          )
+        );
+
+
+      const entries =
+        countries.map(
+          country => {
+
+            const currency =
+              resolveLocalCurrency(
+                country
+              );
+
+            return {
+
+              country,
+
+              market:
+                formatDisplayName(
+                  regionNames,
+                  country
+                ),
+
+              currency,
+
+              currencyName:
+                currency
+                  ? formatDisplayName(
+                      currencyNames,
+                      currency
+                    )
+                  : "Not specified"
+
+            };
+
+          }
+        );
+
+
+      entries.sort(
+        (first, second) =>
+          first.market.localeCompare(
+            second.market,
+            "en"
+          )
+      );
+
+
+      const fragment =
+        document.createDocumentFragment();
+
+
+      for (
+        const entry
+        of entries
+      ) {
+
+        const row =
+          document.createElement(
+            "tr"
+          );
+
+
+        row.append(
+
+          createCell(
+            `${entry.market} (${entry.country})`
+          ),
+
+          createCell(
+            entry.currencyName
+          ),
+
+          createCell(
+            entry.currency ||
+            "—"
+          )
+
+        );
+
+
+        fragment.appendChild(
+          row
+        );
+
+      }
+
+
+      rows.replaceChildren(
+        fragment
+      );
+
+    }
+
+
+    /*
+    --------------------------------------------------
+    Load currency catalog
+
+    Backend determines supported destination markets.
+
+    Country reference data enriches presentation only.
+
+    Never add or remove markets based on the
+    local currency mapping.
+    --------------------------------------------------
+    */
+
+    async function loadCurrencies({
+      force = false
+    } = {}) {
+
+      catalog.setAttribute(
+        "aria-busy",
+        "true"
+      );
+
+      table.hidden =
+        true;
+
+      retry.hidden =
+        true;
+
+      retry.disabled =
+        true;
+
+      message.hidden =
+        false;
+
+      message.textContent =
+        "Loading currencies...";
+
+
+      try {
+
+        const corridors =
+          await loadCorridors({
+            force
+          });
+
+
+        if (
+          !Array.isArray(
+            corridors
+          )
+        ) {
+
+          throw new Error(
+            "invalid_currency_catalog_response"
+          );
+
+        }
+
+
+        if (
+          corridors.length === 0
+        ) {
+
+          rows.replaceChildren();
+
+          message.textContent =
+            "No destination market data was returned.";
+
+          retry.hidden =
+            false;
+
+          return;
+
+        }
+
+
+        renderCurrencies(
+          corridors
+        );
+
+
+        message.hidden =
+          true;
+
+        table.hidden =
+          false;
+
+      }
+      catch (error) {
+
+        rows.replaceChildren();
+
+        console.error(
+          "DEVELOPER_CURRENCY_CATALOG_LOAD_FAILED",
+          error
+        );
+
+        message.textContent =
+          "Unable to load currencies. Please try again.";
+
+        retry.hidden =
+          false;
+
+      }
+      finally {
+
+        catalog.setAttribute(
+          "aria-busy",
+          "false"
+        );
+
+        retry.disabled =
+          false;
+
+      }
+
+    }
+
+
+    /*
+    --------------------------------------------------
+    Initialize
+    --------------------------------------------------
+    */
+
+    retry.addEventListener(
+      "click",
+      () => loadCurrencies({
+        force: true
+      })
+    );
+
+
+    loadCurrencies();
+
+  </script>
+
+</body>
+</html>
