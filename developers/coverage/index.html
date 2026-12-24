@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Explore UniBridge supported destination markets, local payout networks, payment methods, and financial coverage through a single integration."
+  >
+
+  <title>Supported Markets | UniBridge Developers</title>
+
+  <link
+    rel="canonical"
+    href="https://unibrij.io/developers/coverage/"
+  >
+
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+
+  <!-- Shared Developer Header -->
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+
+        <a href="/developers/">
+          Overview
+        </a>
+
+        <a
+          href="/developers/guides/"
+          class="active"
+          aria-current="location"
+        >
+          Guides
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-controls="developers-sidebar"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- Documentation Shell -->
+
+  <div class="docs-shell">
+
+    <aside
+      class="docs-sidebar"
+      id="developers-sidebar"
+      aria-label="Guides navigation"
+    >
+
+      <div class="docs-topbar">
+
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-close
+          aria-label="Close developer navigation"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <strong>Navigation</strong>
+
+      </div>
+
+
+      <div class="docs-brand">
+
+        <div class="docs-brand-text">
+
+          <span class="docs-brand-title">
+            UniBridge Guides
+          </span>
+
+          <span class="docs-brand-subtitle">
+            Integration documentation
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Mobile Primary Navigation -->
+
+      <nav
+        aria-label="Developer platform navigation"
+        data-developers-mobile-navigation
+      ></nav>
+
+
+      <a
+        class="docs-back-home"
+        href="/developers/"
+      >
+        &larr; Developers Home
+      </a>
+
+
+      <!-- Shared Navigation Registry -->
+
+      <nav
+        data-developers-navigation
+        aria-label="Guides documentation"
+      >
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Coverage
+          </div>
+
+          <a
+            class="nav-link active"
+            href="/developers/coverage/"
+            aria-current="page"
+          >
+            Supported Markets
+          </a>
+
+        </div>
+
+      </nav>
+
+
+      <!-- Page Navigation -->
+
+      <nav aria-label="On this page">
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a class="nav-link" href="#markets">
+            Supported Markets
+          </a>
+
+          <a class="nav-link" href="#funding">
+            Funding and Settlement
+          </a>
+
+          <a class="nav-link" href="#resources">
+            Coverage Resources
+          </a>
+
+        </div>
+
+      </nav>
+
+    </aside>
+
+
+    <!-- Mobile Navigation Overlay -->
+
+    <div
+      class="docs-overlay"
+      aria-hidden="true"
+    ></div>
+
+
+    <!-- Main Content -->
+
+    <main
+      class="docs-main"
+      id="main-content"
+      tabindex="-1"
+    >
+
+
+      <!-- Hero -->
+
+      <section class="hero">
+
+        <div class="wrap">
+
+          <div class="eyebrow">
+            Coverage
+          </div>
+
+          <h1>Supported Markets</h1>
+
+          <p>
+            Access licensed financial infrastructure
+            across markets through a single integration,
+            with less operational and regulatory complexity.
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <div class="docs-content">
+
+
+        <!-- Breadcrumbs -->
+
+        <nav
+          class="breadcrumbs"
+          data-developers-breadcrumbs
+          aria-label="Breadcrumb"
+        >
+
+          <a href="/developers/guides/">
+            Guides
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <span>Coverage</span>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">
+            Supported Markets
+          </span>
+
+        </nav>
+
+
+        <!-- 01 — Supported Markets -->
+
+        <section
+          class="card"
+          id="markets"
+        >
+
+          <h2>Supported Markets</h2>
+
+          <p>
+            Explore destination markets and local
+            payment methods supported by UniBridge
+            financial infrastructure.
+          </p>
+
+
+          <!-- Coverage Catalog -->
+
+          <div
+            id="coverage-catalog"
+            aria-busy="true"
+          >
+
+            <p
+              id="coverage-message"
+              role="status"
+              aria-live="polite"
+            >
+              Loading supported markets...
+            </p>
+
+            <div
+              class="table-wrap"
+              id="coverage-table"
+              hidden
+            >
+
+              <table aria-label="UniBridge supported markets">
+
+                <thead>
+
+                  <tr>
+
+                    <th scope="col">
+                      Market
+                    </th>
+
+                    <th scope="col">
+                      Country Code
+                    </th>
+
+                    <th scope="col">
+                      Payment Methods
+                    </th>
+
+                  </tr>
+
+                </thead>
+
+                <tbody id="coverage-rows"></tbody>
+
+              </table>
+
+            </div>
+
+            <button
+              class="button button-secondary"
+              id="coverage-retry"
+              type="button"
+              hidden
+            >
+              Try Again
+            </button>
+
+          </div>
+
+
+          <noscript>
+
+            <p class="note">
+
+              Enable JavaScript to retrieve the
+              supported markets catalog.
+
+            </p>
+
+          </noscript>
+
+
+          <div class="note">
+
+            Supported capabilities are subject to
+            operational availability, integration
+            permissions, and applicable requirements.
+
+          </div>
+
+        </section>
+
+
+        <!-- 02 — Funding and Settlement -->
+
+        <section
+          class="card"
+          id="funding"
+        >
+
+          <h2>Funding and Settlement</h2>
+
+          <p>
+            UniBridge separates funding capabilities
+            from destination payout capabilities,
+            allowing integrations to use compatible
+            funding and settlement methods.
+          </p>
+
+
+          <h3>Stablecoin-funded payouts</h3>
+
+          <p>
+            Businesses with existing digital asset
+            liquidity can fund local fiat payouts
+            using supported stablecoins, without
+            requiring a separate fiat on-ramp
+            for each transaction.
+          </p>
+
+
+          <h3>Fiat-funded payments</h3>
+
+          <p>
+            Businesses requiring fiat funding
+            can access supported local funding
+            methods and compatible destination
+            payout routes.
+          </p>
+
+          <p>
+
+            See
+
+            <a href="/developers/coverage/currencies.html">
+              Currencies
+            </a>
+
+            and
+
+            <a href="/developers/coverage/settlement-assets.html">
+              Settlement Assets
+            </a>
+
+            for funding and settlement details.
+
+          </p>
+
+        </section>
+
+
+        <!-- 03 — Coverage Resources -->
+
+        <section
+          class="card"
+          id="resources"
+        >
+
+          <h2>Coverage Resources</h2>
+
+          <ul>
+
+            <li>
+
+              <a href="/developers/coverage/currencies.html">
+                Currencies
+              </a>
+
+              — Funding and payout currencies.
+
+            </li>
+
+            <li>
+
+              <a href="/developers/coverage/payment-methods.html">
+                Payment Methods
+              </a>
+
+              — Funding methods and local
+              payment networks.
+
+            </li>
+
+            <li>
+
+              <a href="/developers/coverage/settlement-assets.html">
+                Settlement Assets
+              </a>
+
+              — Stablecoins and settlement networks.
+
+            </li>
+
+            <li>
+
+              <a href="/developers/coverage/limits.html">
+                Limits
+              </a>
+
+              — Transaction and integration limits.
+
+            </li>
+
+          </ul>
+
+          <a
+            class="button button-primary"
+            href="/developers/getting-started/quickstart.html"
+          >
+            Get Started
+          </a>
+
+        </section>
+
+
+        <!-- Shared Page Navigation -->
+
+        <nav
+          class="pager"
+          data-developers-pager
+          aria-label="Previous and next documentation pages"
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!-- Shared Footer -->
+
+  <footer class="developers-footer">
+
+    <div class="wrap footer-inner">
+
+      <span>
+        &copy; <span data-current-year></span>
+        UniBridge · Developer documentation
+      </span>
+
+      <nav
+        class="footer-links"
+        aria-label="Footer navigation"
+      >
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+    </div>
+
+  </footer>
+
+
+  <!-- Backend-driven Coverage Catalog -->
+
+  <script type="module">
+
+    import {
+      loadCorridors
+    } from "/shared/corridors.js";
+
+
+    /*
+    --------------------------------------------------
+    Presentation utilities
+    --------------------------------------------------
+
+    These utilities format Backend-provided values.
+    They do not define supported markets or rails.
+    --------------------------------------------------
+    */
+
+    const regionNames =
+      typeof Intl.DisplayNames === "function"
+        ? new Intl.DisplayNames(
+            ["en"],
+            {
+              type: "region",
+              fallback: "code"
+            }
+          )
+        : null;
+
+
+    const railLabels = Object.freeze({
+      pix: "PIX",
+      instapay: "InstaPay",
+      pesonet: "PESONet",
+      spei: "SPEI",
+      bre_b: "Bre-B",
+      "bre-b": "Bre-B",
+      bank_transfer: "Bank Transfer",
+      mobile_money: "Mobile Money"
+    });
+
+
+    function formatCountryName(
+      country
+    ) {
+
+      try {
+
+        return (
+          regionNames?.of(country) ||
+          country
+        );
+
+      }
+      catch {
+
+        return country;
+
+      }
+
+    }
+
+
+    function formatRailName(
+      rail
+    ) {
+
+      const value =
+        String(rail || "")
+          .trim()
+          .toLowerCase();
+
+      if (
+        Object.prototype.hasOwnProperty.call(
+          railLabels,
+          value
+        )
+      ) {
+
+        return railLabels[value];
+
+      }
+
+      return value
+        .replace(/[_-]+/g, " ")
+        .replace(
+          /\b\w/g,
+          character =>
+            character.toUpperCase()
+        );
+
+    }
+
+
+    /*
+    --------------------------------------------------
+    DOM references
+    --------------------------------------------------
+    */
+
+    const catalog =
+      document.getElementById(
+        "coverage-catalog"
+      );
+
+    const message =
+      document.getElementById(
+        "coverage-message"
+      );
+
+    const table =
+      document.getElementById(
+        "coverage-table"
+      );
+
+    const rows =
+      document.getElementById(
+        "coverage-rows"
+      );
+
+    const retry =
+      document.getElementById(
+        "coverage-retry"
+      );
+
+
+    /*
+    --------------------------------------------------
+    Render Backend capabilities
+    --------------------------------------------------
+    */
+
+    function createCell(
+      value
+    ) {
+
+      const cell =
+        document.createElement("td");
+
+      cell.textContent =
+        value;
+
+      return cell;
+
+    }
+
+
+    function renderCorridors(
+      corridors
+    ) {
+
+      const entries =
+        corridors.map(
+          corridor => ({
+            country:
+              corridor.country,
+
+            name:
+              formatCountryName(
+                corridor.country
+              ),
+
+            rails:
+              corridor.rails
+                .map(formatRailName)
+                .filter(Boolean)
+          })
+        );
+
+
+      entries.sort(
+        (first, second) =>
+          first.name.localeCompare(
+            second.name,
+            "en"
+          )
+      );
+
+
+      const fragment =
+        document.createDocumentFragment();
+
+
+      for (
+        const entry
+        of entries
+      ) {
+
+        const row =
+          document.createElement("tr");
+
+
+        row.append(
+          createCell(
+            entry.name
+          ),
+
+          createCell(
+            entry.country
+          ),
+
+          createCell(
+            entry.rails.join(", ") ||
+            "—"
+          )
+        );
+
+
+        fragment.appendChild(
+          row
+        );
+
+      }
+
+
+      rows.replaceChildren(
+        fragment
+      );
+
+    }
+
+
+    /*
+    --------------------------------------------------
+    Load coverage
+    --------------------------------------------------
+
+    Backend is the source of truth.
+
+    Do not infer operational status, add missing
+    markets, or substitute a static fallback catalog.
+    --------------------------------------------------
+    */
+
+    async function loadCoverage({
+      force = false
+    } = {}) {
+
+      catalog.setAttribute(
+        "aria-busy",
+        "true"
+      );
+
+      table.hidden =
+        true;
+
+      retry.hidden =
+        true;
+
+      retry.disabled =
+        true;
+
+      message.hidden =
+        false;
+
+      message.textContent =
+        "Loading supported markets...";
+
+
+      try {
+
+        const corridors =
+          await loadCorridors({
+            force
+          });
+
+
+        if (
+          !Array.isArray(
+            corridors
+          )
+        ) {
+
+          throw new Error(
+            "invalid_coverage_response"
+          );
+
+        }
+
+
+        if (
+          corridors.length === 0
+        ) {
+
+          rows.replaceChildren();
+
+          message.textContent =
+            "No market coverage data was returned.";
+
+          retry.hidden =
+            false;
+
+          return;
+
+        }
+
+
+        renderCorridors(
+          corridors
+        );
+
+
+        message.hidden =
+          true;
+
+        table.hidden =
+          false;
+
+      }
+      catch (error) {
+
+        rows.replaceChildren();
+
+        console.error(
+          "DEVELOPER_COVERAGE_LOAD_FAILED",
+          error
+        );
+
+        message.textContent =
+          "Unable to load market coverage. Please try again.";
+
+        retry.hidden =
+          false;
+
+      }
+      finally {
+
+        catalog.setAttribute(
+          "aria-busy",
+          "false"
+        );
+
+        retry.disabled =
+          false;
+
+      }
+
+    }
+
+
+    /*
+    --------------------------------------------------
+    Initialize
+    --------------------------------------------------
+    */
+
+    retry.addEventListener(
+      "click",
+      () => loadCoverage({
+        force: true
+      })
+    );
+
+
+    loadCoverage();
+
+  </script>
+
+</body>
+</html>
