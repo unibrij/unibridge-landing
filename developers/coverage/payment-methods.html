@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Explore UniBridge supported local payment methods, destination payment networks, and funding methods through a single integration."
+  >
+
+  <title>Payment Methods | UniBridge Developers</title>
+
+  <link
+    rel="canonical"
+    href="https://unibrij.io/developers/coverage/payment-methods.html"
+  >
+
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+
+  <!-- Shared Developer Header -->
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+
+        <a href="/developers/">
+          Overview
+        </a>
+
+        <a
+          href="/developers/guides/"
+          class="active"
+          aria-current="location"
+        >
+          Guides
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-controls="developers-sidebar"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- Documentation Shell -->
+
+  <div class="docs-shell">
+
+    <aside
+      class="docs-sidebar"
+      id="developers-sidebar"
+      aria-label="Guides navigation"
+    >
+
+      <div class="docs-topbar">
+
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-close
+          aria-label="Close developer navigation"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <strong>Navigation</strong>
+
+      </div>
+
+
+      <div class="docs-brand">
+
+        <div class="docs-brand-text">
+
+          <span class="docs-brand-title">
+            UniBridge Guides
+          </span>
+
+          <span class="docs-brand-subtitle">
+            Integration documentation
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Mobile Primary Navigation -->
+
+      <nav
+        aria-label="Developer platform navigation"
+        data-developers-mobile-navigation
+      ></nav>
+
+
+      <a
+        class="docs-back-home"
+        href="/developers/"
+      >
+        &larr; Developers Home
+      </a>
+
+
+      <!-- Shared Navigation Registry -->
+
+      <nav
+        data-developers-navigation
+        aria-label="Guides documentation"
+      >
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Coverage
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/coverage/"
+          >
+            Supported Markets
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/coverage/currencies.html"
+          >
+            Currencies
+          </a>
+
+          <a
+            class="nav-link active"
+            href="/developers/coverage/payment-methods.html"
+            aria-current="page"
+          >
+            Payment Methods
+          </a>
+
+        </div>
+
+      </nav>
+
+
+      <!-- Page Navigation -->
+
+      <nav aria-label="On this page">
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a
+            class="nav-link"
+            href="#payout-methods"
+          >
+            Local Payment Methods
+          </a>
+
+          <a
+            class="nav-link"
+            href="#funding-methods"
+          >
+            Funding Methods
+          </a>
+
+          <a
+            class="nav-link"
+            href="#payment-requirements"
+          >
+            Payment Requirements
+          </a>
+
+          <a
+            class="nav-link"
+            href="#resources"
+          >
+            Related Resources
+          </a>
+
+        </div>
+
+      </nav>
+
+    </aside>
+
+
+    <!-- Mobile Navigation Overlay -->
+
+    <div
+      class="docs-overlay"
+      aria-hidden="true"
+    ></div>
+
+
+    <!-- Main Content -->
+
+    <main
+      class="docs-main"
+      id="main-content"
+      tabindex="-1"
+    >
+
+
+      <!-- Hero -->
+
+      <section class="hero">
+
+        <div class="wrap">
+
+          <div class="eyebrow">
+            Coverage
+          </div>
+
+          <h1>Payment Methods</h1>
+
+          <p>
+            Access local payment networks across
+            supported markets through a single
+            integration, using compatible funding
+            and payout methods.
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <div class="docs-content">
+
+
+        <!-- Breadcrumbs -->
+
+        <nav
+          class="breadcrumbs"
+          data-developers-breadcrumbs
+          aria-label="Breadcrumb"
+        >
+
+          <a href="/developers/guides/">
+            Guides
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <span>Coverage</span>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">
+            Payment Methods
+          </span>
+
+        </nav>
+
+
+        <!-- 01 — Local Payment Methods -->
+
+        <section
+          class="card"
+          id="payout-methods"
+        >
+
+          <h2>Local Payment Methods</h2>
+
+          <p>
+            Explore supported local payout
+            methods and their corresponding
+            destination markets.
+          </p>
+
+
+          <!-- Payment Methods Catalog -->
+
+          <div
+            id="payment-methods-catalog"
+            aria-busy="true"
+          >
+
+            <p
+              id="payment-methods-message"
+              role="status"
+              aria-live="polite"
+            >
+              Loading payment methods...
+            </p>
+
+            <div
+              class="table-wrap"
+              id="payment-methods-table"
+              hidden
+            >
+
+              <table
+                aria-label="Supported local payout methods and destination markets"
+              >
+
+                <thead>
+
+                  <tr>
+
+                    <th scope="col">
+                      Payment Method
+                    </th>
+
+                    <th scope="col">
+                      Destination Markets
+                    </th>
+
+                  </tr>
+
+                </thead>
+
+                <tbody
+                  id="payment-methods-rows"
+                ></tbody>
+
+              </table>
+
+            </div>
+
+            <button
+              class="button button-secondary"
+              id="payment-methods-retry"
+              type="button"
+              hidden
+            >
+              Try Again
+            </button>
+
+          </div>
+
+
+          <noscript>
+
+            <p class="note">
+
+              Enable JavaScript to retrieve
+              the payment methods catalog.
+
+            </p>
+
+          </noscript>
+
+
+          <div class="note">
+
+            Supported capabilities are subject to
+            operational availability, integration
+            permissions, and applicable requirements.
+
+          </div>
+
+        </section>
+
+
+        <!-- 02 — Funding Methods -->
+
+        <section
+          class="card"
+          id="funding-methods"
+        >
+
+          <h2>Funding Methods</h2>
+
+          <p>
+            Funding methods determine how
+            value enters a transaction,
+            independently of how the recipient
+            receives the payout.
+          </p>
+
+
+          <h3>Stablecoin Funding</h3>
+
+          <p>
+            Businesses with existing digital
+            asset liquidity can fund local
+            payouts using compatible settlement
+            assets and networks.
+          </p>
+
+          <p>
+
+            See
+
+            <a href="/developers/coverage/settlement-assets.html">
+              Settlement Assets
+            </a>
+
+            for asset and network details.
+
+          </p>
+
+
+          <h3>Fiat Funding</h3>
+
+          <p>
+            Fiat-funded transactions use
+            supported funding methods according
+            to the source market and integration
+            requirements.
+          </p>
+
+          <p>
+            Funding and payout methods may
+            differ within the same transaction.
+          </p>
+
+        </section>
+
+
+        <!-- 03 — Payment Requirements -->
+
+        <section
+          class="card"
+          id="payment-requirements"
+        >
+
+          <h2>Payment Requirements</h2>
+
+          <p>
+            Recipient information and payment
+            requirements depend on the selected
+            destination market and payout method.
+          </p>
+
+          <p>
+            Integrations should use the applicable
+            execution route requirements when
+            collecting recipient details and
+            preparing transactions.
+          </p>
+
+          <p>
+
+            See
+
+            <a href="/developers/coverage/limits.html">
+              Limits
+            </a>
+
+            for transaction and integration
+            limit information.
+
+          </p>
+
+        </section>
+
+
+        <!-- 04 — Related Resources -->
+
+        <section
+          class="card"
+          id="resources"
+        >
+
+          <h2>Related Resources</h2>
+
+          <ul>
+
+            <li>
+
+              <a href="/developers/coverage/">
+                Supported Markets
+              </a>
+
+              — Destination market coverage.
+
+            </li>
+
+            <li>
+
+              <a href="/developers/coverage/currencies.html">
+                Currencies
+              </a>
+
+              — Funding, settlement, and
+              payout currency relationships.
+
+            </li>
+
+            <li>
+
+              <a href="/developers/coverage/settlement-assets.html">
+                Settlement Assets
+              </a>
+
+              — Digital assets and settlement
+              networks.
+
+            </li>
+
+            <li>
+
+              <a href="/developers/coverage/limits.html">
+                Limits
+              </a>
+
+              — Transaction and integration
+              limits.
+
+            </li>
+
+          </ul>
+
+          <a
+            class="button button-primary"
+            href="/developers/getting-started/quickstart.html"
+          >
+            Get Started
+          </a>
+
+        </section>
+
+
+        <!-- Shared Page Navigation -->
+
+        <nav
+          class="pager"
+          data-developers-pager
+          aria-label="Previous and next documentation pages"
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!-- Shared Footer -->
+
+  <footer class="developers-footer">
+
+    <div class="wrap footer-inner">
+
+      <span>
+        &copy; <span data-current-year></span>
+        UniBridge · Developer documentation
+      </span>
+
+      <nav
+        class="footer-links"
+        aria-label="Footer navigation"
+      >
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+    </div>
+
+  </footer>
+
+
+  <!-- Backend-driven Payment Methods Catalog -->
+
+  <script type="module">
+
+    import {
+      loadCorridors
+    } from "/shared/corridors.js";
+
+
+    /*
+    --------------------------------------------------
+    Presentation utilities
+
+    Labels format Backend-provided rail identifiers.
+
+    They do not define supported payment methods,
+    destination markets, or execution capabilities.
+    --------------------------------------------------
+    */
+
+    const railLabels =
+      Object.freeze({
+
+        pix: "PIX",
+
+        instapay: "InstaPay",
+
+        pesonet: "PESONet",
+
+        spei: "SPEI",
+
+        bre_b: "Bre-B",
+
+        "bre-b": "Bre-B",
+
+        bank_transfer: "Bank Transfer",
+
+        mobile_money: "Mobile Money"
+
+      });
+
+
+    function createRegionNames() {
+
+      try {
+
+        return (
+          typeof Intl.DisplayNames === "function"
+            ? new Intl.DisplayNames(
+                ["en"],
+                {
+                  type: "region",
+                  fallback: "code"
+                }
+              )
+            : null
+        );
+
+      }
+      catch {
+
+        return null;
+
+      }
+
+    }
+
+
+    const regionNames =
+      createRegionNames();
+
+
+    function formatCountryName(
+      country
+    ) {
+
+      try {
+
+        return (
+          regionNames?.of(country) ||
+          country
+        );
+
+      }
+      catch {
+
+        return country;
+
+      }
+
+    }
+
+
+    function formatRailName(
+      rail
+    ) {
+
+      const value =
+        String(rail || "")
+          .trim()
+          .toLowerCase();
+
+
+      if (
+        Object.prototype.hasOwnProperty.call(
+          railLabels,
+          value
+        )
+      ) {
+
+        return railLabels[value];
+
+      }
+
+
+      return value
+        .replace(/[_-]+/g, " ")
+        .replace(
+          /\b\w/g,
+          character =>
+            character.toUpperCase()
+        );
+
+    }
+
+
+    /*
+    --------------------------------------------------
+    DOM references
+    --------------------------------------------------
+    */
+
+    const catalog =
+      document.getElementById(
+        "payment-methods-catalog"
+      );
+
+    const message =
+      document.getElementById(
+        "payment-methods-message"
+      );
+
+    const table =
+      document.getElementById(
+        "payment-methods-table"
+      );
+
+    const rows =
+      document.getElementById(
+        "payment-methods-rows"
+      );
+
+    const retry =
+      document.getElementById(
+        "payment-methods-retry"
+      );
+
+
+    /*
+    --------------------------------------------------
+    Build payment methods catalog
+
+    Group Backend-provided corridors by payout rail.
+
+    Preserve the original rail identifiers and
+    deduplicate destination countries per rail.
+
+    No operational classification or provider-specific
+    information is introduced.
+    --------------------------------------------------
+    */
+
+    function buildPaymentMethods(
+      corridors
+    ) {
+
+      const methods =
+        new Map();
+
+
+      for (
+        const corridor
+        of corridors
+      ) {
+
+        for (
+          const rail
+          of corridor.rails
+        ) {
+
+          if (
+            !methods.has(rail)
+          ) {
+
+            methods.set(
+              rail,
+              new Set()
+            );
+
+          }
+
+
+          methods
+            .get(rail)
+            .add(
+              corridor.country
+            );
+
+        }
+
+      }
+
+
+      const entries =
+        Array.from(
+          methods,
+          ([rail, countries]) => ({
+
+            rail,
+
+            name:
+              formatRailName(
+                rail
+              ),
+
+            countries:
+              Array.from(
+                countries,
+                country => ({
+
+                  code:
+                    country,
+
+                  name:
+                    formatCountryName(
+                      country
+                    )
+
+                })
+              ).sort(
+                (first, second) =>
+                  first.name.localeCompare(
+                    second.name,
+                    "en"
+                  )
+              )
+
+          })
+        );
+
+
+      entries.sort(
+        (first, second) =>
+          first.name.localeCompare(
+            second.name,
+            "en"
+          )
+      );
+
+
+      return entries;
+
+    }
+
+
+    /*
+    --------------------------------------------------
+    Render payment methods
+    --------------------------------------------------
+    */
+
+    function createCell(
+      value
+    ) {
+
+      const cell =
+        document.createElement(
+          "td"
+        );
+
+      cell.textContent =
+        value;
+
+      return cell;
+
+    }
+
+
+    function renderPaymentMethods(
+      methods
+    ) {
+
+      const fragment =
+        document.createDocumentFragment();
+
+
+      for (
+        const method
+        of methods
+      ) {
+
+        const row =
+          document.createElement(
+            "tr"
+          );
+
+
+        const markets =
+          method.countries
+            .map(
+              country =>
+                `${country.name} (${country.code})`
+            )
+            .join(", ");
+
+
+        row.append(
+
+          createCell(
+            method.name
+          ),
+
+          createCell(
+            markets
+          )
+
+        );
+
+
+        fragment.appendChild(
+          row
+        );
+
+      }
+
+
+      rows.replaceChildren(
+        fragment
+      );
+
+    }
+
+
+    /*
+    --------------------------------------------------
+    Load payment methods
+
+    Backend determines supported markets and rails.
+
+    Never introduce additional payment methods
+    or substitute a static coverage catalog.
+    --------------------------------------------------
+    */
+
+    async function loadPaymentMethods({
+      force = false
+    } = {}) {
+
+      catalog.setAttribute(
+        "aria-busy",
+        "true"
+      );
+
+      table.hidden =
+        true;
+
+      retry.hidden =
+        true;
+
+      retry.disabled =
+        true;
+
+      message.hidden =
+        false;
+
+      message.textContent =
+        "Loading payment methods...";
+
+
+      try {
+
+        const corridors =
+          await loadCorridors({
+            force
+          });
+
+
+        if (
+          !Array.isArray(
+            corridors
+          )
+        ) {
+
+          throw new Error(
+            "invalid_payment_methods_response"
+          );
+
+        }
+
+
+        const methods =
+          buildPaymentMethods(
+            corridors
+          );
+
+
+        if (
+          methods.length === 0
+        ) {
+
+          rows.replaceChildren();
+
+          message.textContent =
+            "No payment methods were returned.";
+
+          retry.hidden =
+            false;
+
+          return;
+
+        }
+
+
+        renderPaymentMethods(
+          methods
+        );
+
+
+        message.hidden =
+          true;
+
+        table.hidden =
+          false;
+
+      }
+      catch (error) {
+
+        rows.replaceChildren();
+
+        console.error(
+          "DEVELOPER_PAYMENT_METHODS_LOAD_FAILED",
+          error
+        );
+
+        message.textContent =
+          "Unable to load payment methods. Please try again.";
+
+        retry.hidden =
+          false;
+
+      }
+      finally {
+
+        catalog.setAttribute(
+          "aria-busy",
+          "false"
+        );
+
+        retry.disabled =
+          false;
+
+      }
+
+    }
+
+
+    /*
+    --------------------------------------------------
+    Initialize
+    --------------------------------------------------
+    */
+
+    retry.addEventListener(
+      "click",
+      () => loadPaymentMethods({
+        force: true
+      })
+    );
+
+
+    loadPaymentMethods();
+
+  </script>
+
+</body>
+</html>
