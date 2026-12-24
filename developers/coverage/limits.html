@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta
+    name="description"
+    content="Understand UniBridge transaction limits, funding and payout amount requirements, integration limits, and indicative pricing validation."
+  >
+
+  <title>Transaction Limits | UniBridge Developers</title>
+
+  <link
+    rel="canonical"
+    href="https://unibrij.io/developers/coverage/limits.html"
+  >
+
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/developers/assets/developers.css">
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+  <header class="developers-header">
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">Developers</span>
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+        <a href="/developers/">Overview</a>
+
+        <a
+          href="/developers/guides/"
+          class="active"
+          aria-current="location"
+        >
+          Guides
+        </a>
+
+        <a href="/">UniBridge</a>
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-controls="developers-sidebar"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+
+    </div>
+  </header>
+
+  <div class="docs-shell">
+
+    <aside
+      class="docs-sidebar"
+      id="developers-sidebar"
+      aria-label="Guides navigation"
+    >
+
+      <div class="docs-topbar">
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-close
+          aria-label="Close developer navigation"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <strong>Navigation</strong>
+      </div>
+
+      <div class="docs-brand">
+        <div class="docs-brand-text">
+          <span class="docs-brand-title">
+            UniBridge Guides
+          </span>
+
+          <span class="docs-brand-subtitle">
+            Integration documentation
+          </span>
+        </div>
+      </div>
+
+      <nav
+        aria-label="Developer platform navigation"
+        data-developers-mobile-navigation
+      ></nav>
+
+      <a
+        class="docs-back-home"
+        href="/developers/"
+      >
+        &larr; Developers Home
+      </a>
+
+      <nav
+        data-developers-navigation
+        aria-label="Guides documentation"
+      >
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Coverage
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/coverage/"
+          >
+            Supported Markets
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/coverage/currencies.html"
+          >
+            Currencies
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/coverage/payment-methods.html"
+          >
+            Payment Methods
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/coverage/settlement-assets.html"
+          >
+            Settlement Assets
+          </a>
+
+          <a
+            class="nav-link active"
+            href="/developers/coverage/limits.html"
+            aria-current="page"
+          >
+            Transaction Limits
+          </a>
+
+        </div>
+      </nav>
+
+      <nav aria-label="On this page">
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a
+            class="nav-link"
+            href="#transaction-limits"
+          >
+            Transaction Limits
+          </a>
+
+          <a
+            class="nav-link"
+            href="#amount-semantics"
+          >
+            Funding and Payout Amounts
+          </a>
+
+          <a
+            class="nav-link"
+            href="#integration-limits"
+          >
+            Integration Limits
+          </a>
+
+          <a
+            class="nav-link"
+            href="#pricing-preview"
+          >
+            Pricing Preview
+          </a>
+
+          <a
+            class="nav-link"
+            href="#limit-validation"
+          >
+            Limit Validation
+          </a>
+
+          <a
+            class="nav-link"
+            href="#api-rate-limits"
+          >
+            API Rate Limits
+          </a>
+
+          <a
+            class="nav-link"
+            href="#related-resources"
+          >
+            Related Resources
+          </a>
+
+        </div>
+      </nav>
+
+    </aside>
+
+    <div
+      class="docs-overlay"
+      aria-hidden="true"
+    ></div>
+
+    <main
+      class="docs-main"
+      id="main-content"
+      tabindex="-1"
+    >
+
+      <section class="hero">
+        <div class="wrap">
+
+          <div class="eyebrow">
+            Coverage
+          </div>
+
+          <h1>Transaction Limits</h1>
+
+          <p>
+            Understand applicable transaction limits
+            and evaluate indicative pricing and amount
+            requirements before creating a transaction.
+          </p>
+
+        </div>
+      </section>
+
+      <div class="docs-content">
+
+        <nav
+          class="breadcrumbs"
+          data-developers-breadcrumbs
+          aria-label="Breadcrumb"
+        >
+          <a href="/developers/guides/">
+            Guides
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <span>Coverage</span>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">
+            Transaction Limits
+          </span>
+        </nav>
+
+
+        <section
+          class="card"
+          id="transaction-limits"
+        >
+
+          <h2>Transaction Limits</h2>
+
+          <p>
+            Transaction limits define the permitted
+            amounts for a particular financial route.
+            Applicable limits may vary by destination,
+            payment method, funding model, settlement
+            asset, and integration configuration.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Limit</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>Minimum amount</td>
+                  <td>
+                    The minimum permitted amount
+                    for the applicable route.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Maximum amount</td>
+                  <td>
+                    The maximum permitted amount
+                    for the applicable route.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Limit currency</td>
+                  <td>
+                    The currency in which the
+                    applicable limit is expressed.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Amount basis</td>
+                  <td>
+                    The financial amount against
+                    which the limit is evaluated.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            Stablecoin-funded payouts and fiat-funded
+            transactions may have different applicable
+            minimum and maximum amounts.
+          </p>
+
+          <p>
+            Supported capabilities are subject to
+            operational availability, integration
+            permissions, and applicable requirements.
+          </p>
+
+        </section>
+
+
+        <section
+          class="card"
+          id="amount-semantics"
+        >
+
+          <h2>Funding and Payout Amounts</h2>
+
+          <p>
+            Transaction limits are not necessarily
+            evaluated against the amount entered
+            in a pricing request.
+          </p>
+
+          <p>
+            Depending on the applicable route,
+            a limit may be evaluated against the
+            funding amount, execution funding amount,
+            or recipient payout amount.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Amount</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>Requested amount</td>
+                  <td>
+                    The amount supplied in the
+                    pricing or transaction request.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Funding amount</td>
+                  <td>
+                    The amount required from
+                    the funding party.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Execution funding amount</td>
+                  <td>
+                    The settlement amount required
+                    for the execution route.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Payout amount</td>
+                  <td>
+                    The amount payable to the
+                    recipient in the destination
+                    currency.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            These amounts may be expressed in
+            different currencies and may differ
+            due to currency conversion, fees,
+            and settlement requirements.
+          </p>
+
+          <p>
+            Integrations should evaluate the
+            applicable amount basis and currency
+            before comparing an amount against
+            a transaction limit.
+          </p>
+
+        </section>
+
+
+        <section
+          class="card"
+          id="integration-limits"
+        >
+
+          <h2>Integration Limits</h2>
+
+          <p>
+            In addition to route-level transaction
+            limits, an integration may be subject
+            to organization-level or environment-level
+            restrictions.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Limit</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>Per-transaction limit</td>
+                  <td>
+                    The permitted amount for an
+                    individual transaction.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Daily transaction volume</td>
+                  <td>
+                    The permitted aggregate
+                    transaction amount within
+                    the applicable daily period.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Daily transaction count</td>
+                  <td>
+                    The permitted number of
+                    transactions within the
+                    applicable daily period.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            Integration limits may vary according
+            to the organization, environment,
+            integration permissions, and applicable
+            commercial or operational requirements.
+          </p>
+
+          <p>
+            A successful route-level pricing
+            validation does not establish that
+            all integration-level requirements
+            have been satisfied.
+          </p>
+
+        </section>
+
+
+        <section
+          class="card"
+          id="pricing-preview"
+        >
+
+          <h2>Pricing Preview</h2>
+
+          <p>
+            Use the Pricing Preview API to evaluate
+            indicative pricing and applicable
+            route-level amount limits before
+            creating a transaction.
+          </p>
+
+          <p>
+            A pricing preview does not require
+            customer registration, beneficiary
+            registration, or transaction creation.
+          </p>
+
+          <h3>Endpoint</h3>
+
+          <pre><code>POST /v2/integrations/execution/pricing-preview</code></pre>
+
+          <h3>Example Request</h3>
+
+          <pre><code>{
+  "source_country": "AE",
+  "receiver_country": "BR",
+  "payout_rail": "pix",
+  "amount": 100
+}</code></pre>
+
+          <p>
+            The requested amount is illustrative
+            and does not represent a published
+            minimum or maximum transaction limit.
+          </p>
+
+          <p>
+            The response may include indicative
+            funding amounts, payout amounts,
+            applicable fees, settlement assets,
+            exchange rates, and route-level
+            limit validation.
+          </p>
+
+          <h3>Indicative Pricing</h3>
+
+          <p>
+            Pricing previews are informational
+            and non-executable. They do not
+            reserve an exchange rate or guarantee
+            that a transaction will be accepted
+            or completed.
+          </p>
+
+          <p>
+            Applicable pricing and requirements
+            are evaluated again during transaction
+            creation and execution.
+          </p>
+
+          <p>
+            See the
+            <a href="/developers/api-reference/pricing-preview.html">
+              Pricing Preview API Reference
+            </a>
+            for authentication, request parameters,
+            response fields, and error handling.
+          </p>
+
+        </section>
+
+
+        <section
+          class="card"
+          id="limit-validation"
+        >
+
+          <h2>Limit Validation</h2>
+
+          <p>
+            Pricing Preview may return route-level
+            validation information for each
+            pricing option.
+          </p>
+
+          <p>
+            Inspect the
+            <code>route_limit_validation</code>
+            object before creating a transaction.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td><code>checked</code></td>
+                  <td>
+                    Indicates whether route-level
+                    limit validation was performed.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>ok</code></td>
+                  <td>
+                    Indicates the validation result
+                    when available.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>code</code></td>
+                  <td>
+                    A validation result or error
+                    code, when available.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>amount</code></td>
+                  <td>
+                    The amount evaluated against
+                    the applicable limit.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>currency</code></td>
+                  <td>
+                    The currency of the evaluated
+                    amount and applicable limit.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>min_amount</code></td>
+                  <td>
+                    The applicable minimum amount,
+                    when available.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>max_amount</code></td>
+                  <td>
+                    The applicable maximum amount,
+                    when available.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>amount_semantics</code></td>
+                  <td>
+                    The amount basis used for
+                    limit validation.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Interpreting Validation Results</h3>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Result</th>
+                  <th scope="col">Meaning</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>
+                    <code>checked: true</code><br>
+                    <code>ok: true</code>
+                  </td>
+                  <td>
+                    The evaluated amount passed
+                    the applicable route-level
+                    limit validation.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <code>checked: true</code><br>
+                    <code>ok: false</code>
+                  </td>
+                  <td>
+                    The evaluated amount did not
+                    pass route-level limit validation.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <code>checked: false</code><br>
+                    <code>ok: null</code>
+                  </td>
+                  <td>
+                    Route-level limit validation
+                    was not performed.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            A successful Pricing Preview response
+            does not necessarily mean that every
+            returned pricing option has passed
+            limit validation.
+          </p>
+
+          <p>
+            An unavailable limit or unchecked
+            validation must not be interpreted
+            as an unrestricted transaction amount.
+          </p>
+
+          <h3>Recommended Integration Flow</h3>
+
+          <ol>
+            <li>
+              Select the destination country
+              and payment method.
+            </li>
+
+            <li>
+              Request indicative pricing for
+              the intended amount.
+            </li>
+
+            <li>
+              Review the returned pricing options
+              and available limit validation.
+            </li>
+
+            <li>
+              Adjust the requested amount and
+              request a new preview if necessary.
+            </li>
+
+            <li>
+              Create the transaction when ready,
+              subject to applicable execution
+              requirements.
+            </li>
+          </ol>
+
+        </section>
+
+
+        <section
+          class="card"
+          id="api-rate-limits"
+        >
+
+          <h2>API Rate Limits</h2>
+
+          <p>
+            API rate limits are separate from
+            financial transaction limits.
+          </p>
+
+          <p>
+            They regulate the frequency of API
+            requests rather than the amount
+            of an individual transaction.
+          </p>
+
+          <p>
+            If a request is rejected with
+            HTTP <code>429</code>, integrations
+            should reduce request frequency
+            and apply an appropriate retry
+            strategy.
+          </p>
+
+          <p>
+            See
+            <a href="/developers/api-reference/errors.html">
+              API Errors
+            </a>
+            for error handling guidance.
+          </p>
+
+        </section>
+
+
+        <section
+          class="card"
+          id="related-resources"
+        >
+
+          <h2>Related Resources</h2>
+
+          <ul>
+            <li>
+              <a href="/developers/coverage/">
+                Supported Markets
+              </a>
+            </li>
+
+            <li>
+              <a href="/developers/coverage/currencies.html">
+                Currencies
+              </a>
+            </li>
+
+            <li>
+              <a href="/developers/coverage/payment-methods.html">
+                Payment Methods
+              </a>
+            </li>
+
+            <li>
+              <a href="/developers/coverage/settlement-assets.html">
+                Settlement Assets
+              </a>
+            </li>
+
+            <li>
+              <a href="/developers/api-reference/pricing-preview.html">
+                Pricing Preview API Reference
+              </a>
+            </li>
+
+            <li>
+              <a href="/developers/getting-started/quickstart.html">
+                Quickstart
+              </a>
+            </li>
+          </ul>
+
+        </section>
+
+        <nav
+          class="pager"
+          data-developers-pager
+          aria-label="Previous and next documentation pages"
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <footer class="developers-footer">
+    <div class="wrap footer-inner">
+
+      <span>
+        &copy; <span data-current-year></span>
+        UniBridge · Developer documentation
+      </span>
+
+      <nav
+        class="footer-links"
+        aria-label="Footer navigation"
+      >
+        <a href="/developers/">Developers</a>
+        <a href="/developers/guides/">Guides</a>
+        <a href="/">UniBridge</a>
+      </nav>
+
+    </div>
+  </footer>
+
+</body>
+</html>
