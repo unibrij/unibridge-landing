@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -333,9 +332,16 @@
           </p>
 
           <p>
-            UniBridge coordinates the funding process, including
-            funding instructions, applicable customer actions,
-            and transaction status.
+            Through the unified Partner Execution API,
+            applications can initiate a financial operation,
+            present the applicable customer funding experience,
+            and monitor its progress.
+          </p>
+
+          <p>
+            UniBridge coordinates the underlying funding,
+            settlement, and execution processes within
+            the applicable operation lifecycle.
           </p>
 
           <p>
@@ -349,10 +355,21 @@
             <strong>Current integration scope</strong>
 
             <p>
-              The current funding flow operates within a
-              UniBridge settlement context. Standalone
-              Fiat On-ramp is not currently documented
-              as an available integration.
+              Fiat On-ramp is documented as a funding
+              capability within the unified UniBridge
+              financial operation lifecycle.
+            </p>
+
+            <p>
+              Applications do not need to establish
+              a separate settlement or funding session
+              before creating an operation through
+              the Partner Execution API.
+            </p>
+
+            <p>
+              Standalone Fiat On-ramp arrangements
+              are not established by this guide.
             </p>
 
           </div>
@@ -372,9 +389,10 @@
           <h2>Integration Models</h2>
 
           <p>
-            Funding can be coordinated through an application
-            integration, with customer-facing payment steps
-            determined by the selected funding method.
+            Applications can coordinate funding through
+            a unified operation contract, with the
+            customer-facing experience determined by
+            the applicable funding method.
           </p>
 
           <div class="grid">
@@ -384,10 +402,16 @@
               <h3>Embedded Funding</h3>
 
               <p>
-                Integrate supported customer actions into
-                your application and continue the funding
-                process using the instructions returned
-                by UniBridge.
+                Integrate the applicable customer funding
+                experience into your product using the
+                customer-facing funding URL returned
+                by UniBridge, when available.
+              </p>
+
+              <p>
+                Supported presentation methods depend
+                on the funding experience and approved
+                integration configuration.
               </p>
 
             </article>
@@ -397,9 +421,15 @@
               <h3>API-based Coordination</h3>
 
               <p>
-                Initiate funding and retrieve funding
-                information from your backend within
-                the approved settlement workflow.
+                Create financial operations and monitor
+                funding, execution, and payout progress
+                from your backend through the unified
+                Partner Execution API.
+              </p>
+
+              <p>
+                Use a single operation identifier
+                throughout the integration lifecycle.
               </p>
 
             </article>
@@ -408,11 +438,32 @@
 
           <div class="note">
 
+            <strong>One operation contract</strong>
+
             <p>
-              The available customer experience depends on
-              the funding method and its integration requirements.
-              API-based coordination does not necessarily eliminate
-              customer-facing authorization or payment steps.
+              Embedded funding and API-based coordination
+              are complementary integration approaches
+              within the same financial operation lifecycle.
+            </p>
+
+            <p>
+              Applications can coordinate an operation
+              through their backend while presenting
+              the applicable customer funding experience
+              within their product.
+            </p>
+
+            <p>
+              Hosted or embedded presentation depends
+              on the applicable funding method.
+              Not every funding experience supports
+              iframe embedding.
+            </p>
+
+            <p>
+              API-based coordination does not eliminate
+              applicable customer verification,
+              authorization, or payment requirements.
             </p>
 
           </div>
@@ -424,60 +475,144 @@
           <h2>Funding Flow</h2>
 
           <p>
-            The funding process begins within an established
-            settlement context.
+            Funding is established as part of creating
+            a financial operation through the unified
+            Partner Execution API.
+          </p>
+
+          <p>
+            Applications interact with a single operation
+            lifecycle while UniBridge coordinates the
+            applicable underlying financial processes.
           </p>
 
           <ol>
 
             <li>
-              <strong>Prepare the transaction.</strong>
-              Establish the required settlement context
-              and applicable funding terms.
+
+              <strong>Review pricing.</strong>
+
+              Where applicable, use Pricing Preview
+              to review pricing before creating
+              the financial operation.
+
             </li>
 
             <li>
-              <strong>Create funding.</strong>
-              Initiate the funding process and obtain
-              the applicable funding instructions.
+
+              <strong>Create the operation.</strong>
+
+              Submit the operation through the
+              Partner Execution API. UniBridge
+              establishes the applicable route,
+              settlement context, and funding session.
+
             </li>
 
             <li>
-              <strong>Complete customer actions.</strong>
-              Follow the returned instructions for identity
-              verification, authorization, or payment,
-              where required.
+
+              <strong>Preserve the operation identifier.</strong>
+
+              Retain the returned <code>route_id</code>
+              for subsequent operation retrieval
+              and monitoring.
+
             </li>
 
             <li>
-              <strong>Retrieve funding information.</strong>
-              Retrieve the existing funding session
-              to continue or monitor the transaction.
+
+              <strong>Present the customer funding experience.</strong>
+
+              When a customer-facing funding URL
+              is available, use it to continue the
+              applicable payment, verification,
+              or authorization process.
+
             </li>
 
             <li>
+
+              <strong>Monitor the operation.</strong>
+
+              Retrieve the existing operation
+              using its <code>route_id</code>
+              to monitor recorded funding progress
+              and subsequent financial stages.
+
+            </li>
+
+            <li>
+
               <strong>Confirm the financial outcome.</strong>
-              Monitor the applicable transaction state
-              until funding is confirmed or further action
+
+              Follow the recorded operation status
+              until the applicable financial outcome
+              is established or further attention
               is required.
+
             </li>
 
           </ol>
+
+          <div class="note">
+
+            <strong>One operation identifier</strong>
+
+            <p>
+              Applications use the returned
+              <code>route_id</code> throughout
+              the integration lifecycle.
+            </p>
+
+            <p>
+              Separate internal settlement and
+              funding session identifiers are
+              not required for routine operation
+              retrieval through the unified API.
+            </p>
+
+          </div>
 
           <div class="note warning">
 
             <strong>Funding confirmation</strong>
 
             <p>
-              Successful initiation, customer authorization,
-              or completion of a payment interface does not
-              independently establish that funds have been received.
+              Successful operation creation,
+              customer authorization, or completion
+              of a payment interface does not
+              independently establish that funds
+              have been received.
+            </p>
+
+            <p>
+              Funding confirmation does not
+              necessarily establish that execution
+              or payout has completed.
+            </p>
+
+            <p>
+              Applications should rely on the
+              recorded operation lifecycle when
+              presenting financial outcomes
+              to customers.
             </p>
 
           </div>
 
           <p>
-            For general monitoring and recovery guidance, see
+            For the technical contract, including
+            operation creation, customer funding,
+            status retrieval, and exception handling,
+            see the
+            <a href="/developers/api-reference/funding.html">
+              Funding API Reference
+            </a>.
+          </p>
+
+          <p>
+            For general monitoring and safe retry
+            guidance, see
             <a href="/developers/api-reference/status.html">
               Status &amp; Polling
             </a>
@@ -486,6 +621,24 @@
               Idempotency
             </a>.
           </p>
+
+          <div class="hero-actions">
+
+            <a
+              class="button button-primary"
+              href="/developers/api-reference/funding.html"
+            >
+              Explore Funding API
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="/developers/api-reference/pricing-preview.html"
+            >
+              Pricing Preview
+            </a>
+
+          </div>
 
         </section>
 
@@ -507,10 +660,12 @@
           </p>
 
           <p>
-            Applications should follow the applicable customer
-            actions returned during the funding process rather
-            than assume that every funding method has the
-            same verification requirements.
+            Applications should follow the requirements
+            presented through the applicable customer
+            funding experience and approved integration
+            specification rather than assume that every
+            funding method has the same verification
+            requirements.
           </p>
 
           <div class="note">
@@ -520,6 +675,13 @@
               through one financial service provider
               automatically satisfies the requirements
               of another provider.
+            </p>
+
+            <p>
+              Preserve applicable customer consent,
+              provider disclosures, and verification
+              requirements throughout the funding
+              experience.
             </p>
 
           </div>
@@ -540,9 +702,16 @@
           <h2>API Resources</h2>
 
           <p>
-            Funding operations are coordinated through
-            the Partner Execution API within the
-            applicable integration scope.
+            Fiat On-ramp is coordinated through
+            the unified Partner Execution API
+            within the applicable integration scope.
+          </p>
+
+          <p>
+            Use the following resources to prepare
+            your integration, review pricing,
+            initiate operations, and monitor
+            financial outcomes.
           </p>
 
           <div class="grid">
@@ -552,8 +721,10 @@
               <h3>Funding API</h3>
 
               <p>
-                Funding creation, session retrieval,
-                customer actions, and recovery operations.
+                Initiate funding, guide customers
+                through payment, and monitor funding
+                progress through the unified Partner
+                Execution API.
               </p>
 
               <a
@@ -561,6 +732,24 @@
                 href="/developers/api-reference/funding.html"
               >
                 Explore Funding API
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Pricing Preview</h3>
+
+              <p>
+                Review applicable pricing before
+                creating a financial operation.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/pricing-preview.html"
+              >
+                Explore Pricing Preview
               </a>
 
             </article>
