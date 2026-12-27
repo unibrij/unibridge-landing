@@ -104,7 +104,7 @@ const navigation = [
         id: "fiat-onramp",
         title: "Fiat On-ramp",
         path: "/fiat-onramp/",
-        published: false
+        published: true
       },
       {
         id: "receive",
@@ -391,8 +391,8 @@ const navigation = [
       {
         id: "pis-api",
         title: "Payment Initiation",
-        path: "/api-reference/payment-initiation.html",
-        published: false
+        path: "/api-reference/pis.html",
+        published: true
       },
       {
         id: "receive-api",
@@ -410,7 +410,7 @@ const navigation = [
         id: "funding-api",
         title: "Funding",
         path: "/api-reference/funding.html",
-        published: false
+        published: true
       }
     ]
   }
