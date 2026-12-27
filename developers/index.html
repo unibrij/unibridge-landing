@@ -12,10 +12,120 @@
 
   <meta
     name="description"
-    content="Build with UniBridge. Integrate financial collection, settlement, and global payouts through a shared developer platform."
+    content="Build with UniBridge. Access licensed financial infrastructure through a single integration. Explore stablecoin-funded global payouts, fiat collection, financial coverage, and developer APIs."
   >
 
-  <title>UniBridge Developers | Build with UniBridge</title>
+  <title>UniBridge Developers | Global Financial Infrastructure &amp; APIs</title>
+
+  <link
+    rel="canonical"
+    href="https://unibrij.io/developers/"
+  >
+
+  <!-- Social Metadata -->
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UniBridge">
+
+  <meta
+    property="og:title"
+    content="UniBridge Developers | Global Financial Infrastructure"
+  >
+
+  <meta
+    property="og:description"
+    content="Explore global payouts, fiat collection, financial coverage, and developer APIs through a shared financial infrastructure layer."
+  >
+
+  <meta
+    property="og:url"
+    content="https://unibrij.io/developers/"
+  >
+
+  <meta name="twitter:card" content="summary">
+
+  <meta
+    name="twitter:title"
+    content="UniBridge Developers | Global Financial Infrastructure"
+  >
+
+  <meta
+    name="twitter:description"
+    content="Explore financial capabilities, integration guides, financial coverage, and developer APIs."
+  >
+
+  <!-- Structured Data -->
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": "https://unibrij.io/developers/#webpage",
+    "url": "https://unibrij.io/developers/",
+    "name": "UniBridge Developers",
+    "description": "Developer documentation for integrating global payouts, fiat collection, settlement, and financial infrastructure through UniBridge.",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "UniBridge",
+      "url": "https://unibrij.io/"
+    },
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "Global payout infrastructure"
+      },
+      {
+        "@type": "Thing",
+        "name": "Stablecoin-funded payouts"
+      },
+      {
+        "@type": "Thing",
+        "name": "Fiat collection"
+      },
+      {
+        "@type": "Thing",
+        "name": "Financial API integration"
+      }
+    ],
+    "mainEntity": {
+      "@type": "ItemList",
+      "name": "UniBridge Developer Resources",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Integration Guides",
+          "url": "https://unibrij.io/developers/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Quickstart",
+          "url": "https://unibrij.io/developers/getting-started/quickstart.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Financial Coverage",
+          "url": "https://unibrij.io/developers/coverage/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "API Reference",
+          "url": "https://unibrij.io/developers/api-reference/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Pricing Preview API",
+          "url": "https://unibrij.io/developers/api-reference/pricing-preview.html"
+        }
+      ]
+    }
+  }
+  </script>
 
   <link
     rel="icon"
@@ -192,6 +302,10 @@
             Financial Capabilities
           </a>
 
+          <a class="nav-link" href="#coverage">
+            Financial Coverage
+          </a>
+
           <a class="nav-link" href="#integration-models">
             Integration Models
           </a>
@@ -242,9 +356,9 @@
           <h1>Build with UniBridge.</h1>
 
           <p>
-            Collect globally. Pay locally.
-            Your brand. Your customers.
-            Our infrastructure.
+            Access licensed financial infrastructure
+            across markets through a single integration,
+            with less operational and regulatory complexity.
           </p>
 
           <div class="hero-actions">
@@ -283,14 +397,75 @@
           <h2>Financial Capabilities</h2>
 
           <p>
-            Integrate the financial capabilities
-            your product needs through a shared
-            infrastructure layer.
+            Integrate global payouts, fiat collection,
+            and settlement capabilities through
+            a shared financial infrastructure layer.
 
             Each capability can be integrated
             independently according to its
             supported interfaces and requirements.
           </p>
+
+
+          <!-- Global Payouts -->
+
+          <h3>Global Payouts</h3>
+
+          <p>
+            Integrate cross-border payout infrastructure
+            and deliver funds through supported
+            local payment rails.
+          </p>
+
+          <div class="grid">
+
+            <article class="mini capability-card">
+
+              <h3>Stablecoin-funded Payouts</h3>
+
+              <p>
+                Fund supported local payouts
+                using eligible stablecoins,
+                including USDC and USDT,
+                according to the applicable
+                settlement requirements.
+
+                Integrate payment execution
+                and transaction monitoring
+                into your product.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/coverage/"
+              >
+                Explore Financial Coverage &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini capability-card">
+
+              <h3>Pricing Preview</h3>
+
+              <p>
+                Evaluate indicative funding amounts,
+                payout amounts, applicable fees,
+                exchange rates, and available
+                transaction limits before
+                creating a transaction.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/pricing-preview.html"
+              >
+                Explore Pricing Preview &rarr;
+              </a>
+
+            </article>
+
+          </div>
 
 
           <!-- Fiat Collection -->
@@ -361,46 +536,10 @@
 
           </div>
 
-
-          <!-- Global Payouts -->
-
-          <h3>Global Payouts</h3>
-
-          <p>
-            Deliver funds through supported
-            local payment rails using eligible
-            settlement assets.
-          </p>
-
-          <div class="grid">
-
-            <article class="mini capability-card">
-
-              <h3>Stablecoin-funded Payouts</h3>
-
-              <p>
-                Fund supported local payouts
-                using eligible stablecoins
-                and destination payment methods.
-
-                Integrate applicable execution
-                and transaction monitoring
-                interfaces into your product.
-              </p>
-
-              <span class="pill">
-                Documentation forthcoming
-              </span>
-
-            </article>
-
-          </div>
-
           <div class="note">
 
-            Capability availability depends on
-            supported markets, integration models,
-            application configuration, environment
+            Supported capabilities are subject to
+            operational availability, integration
             permissions, and applicable requirements.
 
           </div>
@@ -415,7 +554,120 @@
         </section>
 
 
-        <!-- 02 — Integration Models -->
+        <!-- 02 — Financial Coverage -->
+
+        <section
+          class="card"
+          id="coverage"
+        >
+
+          <h2>Financial Coverage</h2>
+
+          <p>
+            Explore supported destination markets,
+            local payout currencies, payment methods,
+            settlement assets, and transaction limits
+            through the financial coverage documentation.
+          </p>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Supported Markets</h3>
+
+              <p>
+                Discover destination countries
+                and their supported payout capabilities.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/coverage/"
+              >
+                Explore Markets &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Currencies</h3>
+
+              <p>
+                Identify applicable local
+                payout currencies.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/coverage/currencies.html"
+              >
+                Explore Currencies &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Payment Methods</h3>
+
+              <p>
+                Explore supported local
+                payment rails and payout methods.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/coverage/payment-methods.html"
+              >
+                Explore Payment Methods &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Settlement Assets</h3>
+
+              <p>
+                Understand supported settlement
+                assets and blockchain networks.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/coverage/settlement-assets.html"
+              >
+                Explore Settlement Assets &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Transaction Limits</h3>
+
+              <p>
+                Understand applicable amount limits
+                and route-level validation.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/coverage/limits.html"
+              >
+                Explore Transaction Limits &rarr;
+              </a>
+
+            </article>
+
+          </div>
+
+        </section>
+
+
+        <!-- 03 — Integration Models -->
 
         <section
           class="card"
@@ -494,7 +746,7 @@
         </section>
 
 
-        <!-- 03 — Shared Infrastructure -->
+        <!-- 04 — Shared Infrastructure -->
 
         <section
           class="card"
@@ -592,7 +844,7 @@
         </section>
 
 
-        <!-- 04 — Developer Resources -->
+        <!-- 05 — Developer Resources -->
 
         <section
           class="card"
@@ -602,10 +854,9 @@
           <h2>Developer Resources</h2>
 
           <p>
-            Everything you need to understand
-            the integration model, explore
-            documented interfaces, and prepare
-            your application for operation.
+            Explore documented interfaces,
+            understand integration requirements,
+            and prepare your application for operation.
           </p>
 
           <div class="grid">
@@ -815,7 +1066,7 @@
         </section>
 
 
-        <!-- 05 — Getting Started -->
+        <!-- 06 — Getting Started -->
 
         <section
           class="card"
@@ -840,15 +1091,15 @@
 
               <p>
                 Select your financial capabilities
-                and review their operating models
+                and review supported markets
                 and integration requirements.
               </p>
 
               <a
                 class="card-link"
-                href="/developers/guides/"
+                href="/developers/coverage/"
               >
-                Explore Guides &rarr;
+                Explore Financial Coverage &rarr;
               </a>
 
             </article>
@@ -879,7 +1130,7 @@
 
               <p>
                 Make authenticated API requests,
-                implement documented interfaces,
+                evaluate indicative pricing,
                 and validate your integration
                 within its approved pilot scope.
               </p>
