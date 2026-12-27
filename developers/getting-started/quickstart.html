@@ -3,29 +3,22 @@
 <head>
 
   <meta charset="utf-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  >
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <meta
     name="description"
-    content="Get started with UniBridge, create your application, issue a pilot API key, and make your first integration request."
+    content="Get started with UniBridge, obtain API credentials, explore financial coverage, and request your first pricing preview."
   >
 
   <title>Quickstart | UniBridge Developers</title>
 
   <link
-    rel="icon"
-    href="/favicon.png"
-    type="image/png"
+    rel="canonical"
+    href="https://unibrij.io/developers/getting-started/quickstart.html"
   >
 
-  <link
-    rel="stylesheet"
-    href="/developers/assets/developers.css"
-  >
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/developers/assets/developers.css">
 
   <script
     type="module"
@@ -40,7 +33,6 @@
     Skip to content
   </a>
 
-
   <!-- Shared Developer Header -->
 
   <header class="developers-header">
@@ -52,7 +44,6 @@
         href="/developers/"
         aria-label="UniBridge Developers Home"
       >
-
         <img
           class="brand-logo"
           src="/public/icons/social/unibridge-orbit-lockup-dark.png"
@@ -61,10 +52,7 @@
           height="32"
         >
 
-        <span class="brand-label">
-          Developers
-        </span>
-
+        <span class="brand-label">Developers</span>
       </a>
 
       <nav
@@ -72,10 +60,7 @@
         aria-label="Primary navigation"
         data-developers-primary-navigation
       >
-
-        <a href="/developers/">
-          Overview
-        </a>
+        <a href="/developers/">Overview</a>
 
         <a
           href="/developers/guides/"
@@ -85,10 +70,7 @@
           Guides
         </a>
 
-        <a href="/">
-          UniBridge
-        </a>
-
+        <a href="/">UniBridge</a>
       </nav>
 
       <button
@@ -105,7 +87,6 @@
     </div>
 
   </header>
-
 
   <!-- Documentation Shell -->
 
@@ -132,7 +113,6 @@
 
       </div>
 
-
       <div class="docs-brand">
 
         <div class="docs-brand-text">
@@ -149,14 +129,10 @@
 
       </div>
 
-
-      <!-- Mobile Primary Navigation -->
-
       <nav
         aria-label="Developer platform navigation"
         data-developers-mobile-navigation
       ></nav>
-
 
       <a
         class="docs-back-home"
@@ -164,7 +140,6 @@
       >
         &larr; Developers Home
       </a>
-
 
       <!-- Shared Navigation Registry -->
 
@@ -225,8 +200,50 @@
 
         </div>
 
-      </nav>
+        <div class="nav-group">
 
+          <div class="nav-group-title">
+            Coverage
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/coverage/"
+          >
+            Supported Markets
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/coverage/currencies.html"
+          >
+            Currencies
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/coverage/payment-methods.html"
+          >
+            Payment Methods
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/coverage/settlement-assets.html"
+          >
+            Settlement Assets
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/coverage/limits.html"
+          >
+            Transaction Limits
+          </a>
+
+        </div>
+
+      </nav>
 
       <!-- Page Navigation -->
 
@@ -250,12 +267,20 @@
             Get Your API Key
           </a>
 
+          <a class="nav-link" href="#coverage">
+            Explore Financial Coverage
+          </a>
+
           <a class="nav-link" href="#first-request">
             Make Your First Request
           </a>
 
-          <a class="nav-link" href="#quote">
-            Retrieve a Quote
+          <a class="nav-link" href="#review-pricing">
+            Review Pricing and Limits
+          </a>
+
+          <a class="nav-link" href="#transaction">
+            Continue to Transactions
           </a>
 
           <a class="nav-link" href="#next-steps">
@@ -268,14 +293,10 @@
 
     </aside>
 
-
-    <!-- Mobile Navigation Overlay -->
-
     <div
       class="docs-overlay"
       aria-hidden="true"
     ></div>
-
 
     <!-- Main Content -->
 
@@ -284,9 +305,6 @@
       id="main-content"
       tabindex="-1"
     >
-
-
-      <!-- Hero -->
 
       <section class="hero">
 
@@ -299,8 +317,8 @@
           <h1>Quickstart</h1>
 
           <p>
-            Create your application, get your API key,
-            and make your first request to UniBridge.
+            Configure your application, obtain your API key,
+            and request your first pricing preview.
           </p>
 
           <div class="hero-actions">
@@ -318,11 +336,7 @@
 
       </section>
 
-
       <div class="docs-content">
-
-
-        <!-- Breadcrumbs -->
 
         <nav
           class="breadcrumbs"
@@ -335,9 +349,7 @@
           </a>
 
           <span aria-hidden="true">/</span>
-
           <span>Getting Started</span>
-
           <span aria-hidden="true">/</span>
 
           <span aria-current="page">
@@ -346,26 +358,22 @@
 
         </nav>
 
+        <!-- Overview -->
 
-        <!-- 01 — Overview -->
-
-        <section
-          class="card"
-          id="overview"
-        >
+        <section class="card" id="overview">
 
           <h2>Overview</h2>
 
           <p>
-            This guide walks you through your first
-            integration with the UniBridge Partner
-            Execution API.
+            Access licensed financial infrastructure
+            across markets through a single integration,
+            with less operational and regulatory complexity.
           </p>
 
           <p>
-            You will configure your application,
-            obtain a pilot API key, register a session,
-            and retrieve a quote.
+            This guide takes you from application setup
+            to your first authenticated pricing request,
+            without creating or funding a transaction.
           </p>
 
           <div class="grid grid-3">
@@ -375,8 +383,7 @@
               <h3>Configure</h3>
 
               <p>
-                Set up your organization and
-                application in the Partner Portal.
+                Set up your organization and application.
               </p>
 
             </article>
@@ -386,49 +393,30 @@
               <h3>Authenticate</h3>
 
               <p>
-                Issue an API key for your
-                enabled pilot environment.
+                Obtain your pilot API credentials.
               </p>
 
             </article>
 
             <article class="mini">
 
-              <h3>Integrate</h3>
+              <h3>Evaluate</h3>
 
               <p>
-                Make authenticated requests
-                within your approved pilot scope.
+                Explore coverage and preview financial pricing.
               </p>
 
             </article>
 
           </div>
 
-          <div class="note">
-
-            This quickstart covers session registration
-            and quoting. It does not cover settlement
-            creation, funding, or payment execution.
-
-          </div>
-
         </section>
 
+        <!-- Application -->
 
-        <!-- 02 — Create Your Application -->
-
-        <section
-          class="card"
-          id="application"
-        >
+        <section class="card" id="application">
 
           <h2>1. Create Your Application</h2>
-
-          <p>
-            Open the Partner Portal to configure
-            your organization and application.
-          </p>
 
           <ol>
 
@@ -437,36 +425,23 @@
             </li>
 
             <li>
-              Create your organization.
+              Create your organization and application.
             </li>
 
             <li>
-              Create an application for
-              your integration.
+              Complete the required onboarding and KYB submissions.
             </li>
 
             <li>
-              Complete and submit the required
-              onboarding information and KYB.
-            </li>
-
-            <li>
-              Request the corridors required
-              for your integration.
+              Request the corridors required for your integration.
             </li>
 
           </ol>
 
           <p>
-            Pilot eligibility requires the applicable
-            onboarding and KYB submissions, together
-            with at least one corridor approved
-            for pilot access.
-          </p>
-
-          <p>
-            Review your application and pilot status
-            in the Partner Portal before continuing.
+            Pilot access is subject to applicable onboarding,
+            KYB, environment, and corridor access requirements.
+            Review your application status before continuing.
           </p>
 
           <a
@@ -478,48 +453,26 @@
 
         </section>
 
+        <!-- Credentials -->
 
-        <!-- 03 — Get Your API Key -->
-
-        <section
-          class="card"
-          id="credentials"
-        >
+        <section class="card" id="credentials">
 
           <h2>2. Get Your API Key</h2>
 
           <p>
-            Once your application is eligible and
-            its pilot environment is enabled,
-            you can issue an API key directly
-            from the Partner Portal.
+            Once your application satisfies the applicable
+            credential issuance requirements and its pilot
+            environment is enabled:
           </p>
 
           <ol>
 
-            <li>
-              Select your application.
-            </li>
-
-            <li>
-              Open the API Keys section.
-            </li>
-
-            <li>
-              Create a pilot API key.
-            </li>
-
-            <li>
-              Copy and securely store
-              the generated secret.
-            </li>
+            <li>Select your application.</li>
+            <li>Open the API Keys section.</li>
+            <li>Create a pilot API key.</li>
+            <li>Copy and securely store the generated secret.</li>
 
           </ol>
-
-          <p>
-            Authenticate supported Partner Execution
-            API requests using the Authorization header.
-          </p>
 
           <pre><code class="language-http">Authorization: Bearer YOUR_PILOT_API_KEY</code></pre>
 
@@ -527,196 +480,362 @@
 
             <strong>Keep your API key secure.</strong>
 
-            Store your API key on your server.
-            Do not expose it in browser code,
-            mobile applications, or public repositories.
+            Store it on your server. Never expose it
+            in browser code, mobile applications,
+            or public repositories.
 
           </div>
 
           <p>
-            Your credential is associated with your
-            organization, application, and environment.
+            Your credential determines your organization,
+            application, environment, and applicable
+            integration permissions.
           </p>
 
           <a
             class="card-link"
-            href="/developers/getting-started/environments.html"
+            href="/developers/api-reference/authentication.html"
           >
-            Learn about environments &rarr;
+            Explore Authentication &rarr;
           </a>
 
         </section>
 
+        <!-- Financial Coverage -->
 
-        <!-- 04 — Make Your First Request -->
+        <section class="card" id="coverage">
 
-        <section
-          class="card"
-          id="first-request"
-        >
-
-          <h2>3. Make Your First Request</h2>
+          <h2>3. Explore Financial Coverage</h2>
 
           <p>
-            The Partner Execution API allows your
-            application to register a session for
-            a supported financial operation.
+            Identify the destination country, payout currency,
+            payment method, and settlement requirements
+            for your integration.
+          </p>
+
+          <div class="grid">
+
+            <article class="mini">
+
+              <h3>Supported Markets</h3>
+
+              <a
+                class="card-link"
+                href="/developers/coverage/"
+              >
+                Explore Markets &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Currencies</h3>
+
+              <a
+                class="card-link"
+                href="/developers/coverage/currencies.html"
+              >
+                Explore Currencies &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Payment Methods</h3>
+
+              <a
+                class="card-link"
+                href="/developers/coverage/payment-methods.html"
+              >
+                Explore Payment Methods &rarr;
+              </a>
+
+            </article>
+
+            <article class="mini">
+
+              <h3>Settlement Assets</h3>
+
+              <a
+                class="card-link"
+                href="/developers/coverage/settlement-assets.html"
+              >
+                Explore Settlement Assets &rarr;
+              </a>
+
+            </article>
+
+          </div>
+
+          <p>
+            Supported capabilities are subject to operational
+            availability, integration permissions,
+            and applicable requirements.
+          </p>
+
+        </section>
+
+        <!-- First Request -->
+
+        <section class="card" id="first-request">
+
+          <h2>4. Make Your First Request</h2>
+
+          <p>
+            Use Pricing Preview to evaluate indicative
+            funding amounts, recipient amounts, fees,
+            exchange rates, and available transaction limits.
+            No customer, beneficiary, or transaction
+            registration is required.
           </p>
 
           <h3>API base URL</h3>
 
-          <pre><code class="language-http">https://unibridge-v2-1066944028362.us-central1.run.app</code></pre>
+          <pre><code>https://unibridge-v2-1066944028362.us-central1.run.app</code></pre>
 
           <p>
-            Use the API base URL provided for your
-            integration if it differs from this example.
+            Use the API base URL provided for your integration
+            if it differs from this example.
           </p>
-
-          <h3>Register a session</h3>
 
           <div class="endpoint">
 
             <span class="method post">POST</span>
 
-            <code>/v2/integrations/execution/session/register</code>
+            <code>/v2/integrations/execution/pricing-preview</code>
 
           </div>
 
+          <pre><code class="language-curl">curl -X POST \
+  https://unibridge-v2-1066944028362.us-central1.run.app/v2/integrations/execution/pricing-preview \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_PILOT_API_KEY" \
+  -d '{
+    "source_country": "AE",
+    "receiver_country": "BR",
+    "payout_rail": "pix",
+    "amount": "100"
+  }'</code></pre>
+
           <p>
-            The following example registers a session
-            for a USD 25 transaction from the
-            United States to Brazil.
+            Replace <code>YOUR_PILOT_API_KEY</code>
+            with your issued credential.
           </p>
 
           <div class="note">
 
             This corridor and amount are illustrative.
-            Use a corridor approved for your application
-            and an amount within your configured
-            pilot limits.
-
-          </div>
-
-          <pre><code class="language-curl">curl -X POST \
-  https://unibridge-v2-1066944028362.us-central1.run.app/v2/integrations/execution/session/register \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_PILOT_API_KEY" \
-  -d '{
-    "receiver_country": "BR",
-    "source_country": "US",
-    "source_currency": "USD",
-    "amount": 25,
-    "partner_reference": "demo-session-001"
-  }'</code></pre>
-
-          <p>
-            Replace
-            <code>YOUR_PILOT_API_KEY</code>
-            with your issued credential.
-          </p>
-
-          <p>
-            Save the returned
-            <code>session_id</code>
-            for subsequent requests.
-          </p>
-
-          <h3>Resolve the session</h3>
-
-          <div class="endpoint">
-
-            <span class="method post">POST</span>
-
-            <code>/v2/integrations/execution/session/resolve</code>
+            Use a corridor permitted for your integration.
+            The requested amount is interpreted according
+            to the applicable funding model and pricing route.
 
           </div>
 
           <p>
-            Use the registered session to resolve
-            the available transaction context.
+            The same endpoint supports stablecoin-funded
+            payouts and fiat-funded transactions where
+            applicable to your integration.
           </p>
 
-          <pre><code class="language-curl">curl -X POST \
-  https://unibridge-v2-1066944028362.us-central1.run.app/v2/integrations/execution/session/resolve \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_PILOT_API_KEY" \
-  -d '{
-    "session_id": "SESSION_ID"
-  }'</code></pre>
-
-          <p>
-            Replace <code>SESSION_ID</code> with
-            the identifier returned by session
-            registration.
-          </p>
+          <a
+            class="card-link"
+            href="/developers/api-reference/pricing-preview.html"
+          >
+            Pricing Preview API Reference &rarr;
+          </a>
 
         </section>
 
+        <!-- Review Pricing -->
 
-        <!-- 05 — Retrieve a Quote -->
+        <section class="card" id="review-pricing">
 
-        <section
-          class="card"
-          id="quote"
-        >
-
-          <h2>4. Retrieve a Quote</h2>
+          <h2>5. Review Pricing and Limits</h2>
 
           <p>
-            Request a quote using the registered
-            and resolved session.
+            Inspect each entry in the returned
+            <code>options</code> array.
           </p>
 
-          <div class="endpoint">
+          <div class="table-wrap">
 
-            <span class="method post">POST</span>
+            <table>
 
-            <code>/v2/integrations/execution/session/quote</code>
+              <thead>
+                <tr>
+                  <th scope="col">Fields</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td>
+                    <code>funding_amount</code><br>
+                    <code>funding_currency</code>
+                  </td>
+                  <td>
+                    Required funding amount and currency.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <code>payout_amount</code><br>
+                    <code>payout_currency</code>
+                  </td>
+                  <td>
+                    Indicative recipient amount and currency,
+                    when available.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <code>fees</code><br>
+                    <code>funding_fees</code>
+                  </td>
+                  <td>
+                    Customer-visible execution and funding fees.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>fx_rate</code></td>
+                  <td>
+                    Indicative exchange rate, when available.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>route_limit_validation</code></td>
+                  <td>
+                    Available route-level amount validation.
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
 
           </div>
 
-          <pre><code class="language-curl">curl -X POST \
-  https://unibridge-v2-1066944028362.us-central1.run.app/v2/integrations/execution/session/quote \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_PILOT_API_KEY" \
-  -d '{
-    "session_id": "SESSION_ID",
-    "amount": 25
-  }'</code></pre>
+          <p>
+            Route-level limit validation has passed only
+            when both <code>checked</code> and
+            <code>ok</code> are true.
+            Missing or indeterminate results do not
+            establish unrestricted transaction amounts.
+          </p>
 
           <p>
-            Review the returned quote and save
-            the applicable <code>route_id</code>
-            for subsequent integration steps.
+            Do not deduct returned fees a second time
+            from calculated financial amounts.
           </p>
 
           <div class="note">
 
-            A quote does not represent a completed
-            payment or settlement. Additional steps
-            are required to initiate and complete
-            a financial transaction.
+            Pricing previews are indicative and non-executable.
+            They do not reserve exchange rates or guarantee
+            transaction acceptance. Some routes require
+            additional pricing information after funding.
 
           </div>
 
+          <a
+            class="card-link"
+            href="/developers/coverage/limits.html"
+          >
+            Explore Transaction Limits &rarr;
+          </a>
+
         </section>
 
+        <!-- Transactions -->
 
-        <!-- 06 — Next Steps -->
+        <section class="card" id="transaction">
 
-        <section
-          class="card"
-          id="next-steps"
-        >
-
-          <h2>Next Steps</h2>
+          <h2>6. Continue to Transactions</h2>
 
           <p>
-            Once you have successfully registered
-            a session and retrieved a quote,
-            continue with the integration flow
-            applicable to your approved capability.
+            When ready, use the applicable transaction
+            creation flow. Pricing Preview is optional
+            and its response is not an executable quote.
           </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th scope="col">Operation</th>
+                  <th scope="col">Endpoint</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td>Create</td>
+                  <td>
+                    <code>POST /v2/integrations/execution/routes</code>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Retrieve</td>
+                  <td>
+                    <code>GET /v2/integrations/execution/routes/:route_id</code>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>List</td>
+                  <td>
+                    <code>GET /v2/integrations/execution/routes</code>
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p>
+            Actual pricing, route selection, and execution
+            requirements are evaluated according to the
+            transaction creation flow.
+          </p>
+
+          <div class="note warning">
+
+            <strong>Before executing transactions:</strong>
+
+            Confirm your approved integration scope,
+            applicable limits, environment, and whether
+            the operation involves real funds.
+
+          </div>
+
+          <a
+            class="card-link"
+            href="/developers/api-reference/payouts.html"
+          >
+            Explore Payouts API &rarr;
+          </a>
+
+        </section>
+
+        <!-- Next Steps -->
+
+        <section class="card" id="next-steps">
+
+          <h2>Next Steps</h2>
 
           <div class="grid">
 
@@ -725,8 +844,8 @@
               <h3>Operating Model</h3>
 
               <p>
-                Understand participant responsibilities
-                and the transaction lifecycle.
+                Understand responsibilities and the
+                transaction lifecycle.
               </p>
 
               <a
@@ -743,8 +862,7 @@
               <h3>Environments</h3>
 
               <p>
-                Review pilot access, API credentials,
-                and production requirements.
+                Review pilot access and production requirements.
               </p>
 
               <a
@@ -761,9 +879,7 @@
               <h3>Financial Capabilities</h3>
 
               <p>
-                Explore the capabilities and
-                integration models available
-                for your product.
+                Explore available financial integration models.
               </p>
 
               <a
@@ -777,39 +893,25 @@
 
             <article class="mini">
 
-              <h3>Partner Portal</h3>
+              <h3>API Reference</h3>
 
               <p>
-                Manage your application, review
-                pilot access, and continue with
-                the integration guide.
+                Review request parameters, responses,
+                and error handling.
               </p>
 
               <a
                 class="card-link"
-                href="/partner-portal/"
+                href="/developers/api-reference/"
               >
-                Open Partner Portal &rarr;
+                Explore API Reference &rarr;
               </a>
 
             </article>
 
           </div>
 
-          <div class="note warning">
-
-            <strong>Before executing transactions:</strong>
-
-            Confirm your approved pilot scope,
-            transaction limits, and whether the
-            operation involves real funds.
-
-          </div>
-
         </section>
-
-
-        <!-- Shared Page Navigation -->
 
         <nav
           class="pager"
@@ -823,7 +925,6 @@
     </main>
 
   </div>
-
 
   <!-- Shared Footer -->
 
@@ -840,19 +941,9 @@
         class="footer-links"
         aria-label="Footer navigation"
       >
-
-        <a href="/developers/">
-          Developers
-        </a>
-
-        <a href="/developers/guides/">
-          Guides
-        </a>
-
-        <a href="/">
-          UniBridge
-        </a>
-
+        <a href="/developers/">Developers</a>
+        <a href="/developers/guides/">Guides</a>
+        <a href="/">UniBridge</a>
       </nav>
 
     </div>
