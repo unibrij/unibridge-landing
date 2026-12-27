@@ -182,31 +182,31 @@ const navigation = [
         id: "supported-markets",
         title: "Supported Markets",
         path: "/coverage/",
-        published: false
+        published: true
       },
       {
         id: "currencies",
         title: "Currencies",
         path: "/coverage/currencies.html",
-        published: false
+        published: true
       },
       {
         id: "payment-methods",
         title: "Payment Methods",
         path: "/coverage/payment-methods.html",
-        published: false
+        published: true
       },
       {
         id: "settlement-assets",
         title: "Settlement Assets",
         path: "/coverage/settlement-assets.html",
-        published: false
+        published: true
       },
       {
         id: "transaction-limits",
         title: "Transaction Limits",
         path: "/coverage/limits.html",
-        published: false
+        published: true
       }
     ]
   },
@@ -369,6 +369,12 @@ const navigation = [
         title: "Customers",
         path: "/api-reference/customers.html",
         published: false
+      },
+      {
+        id: "pricing-preview-api",
+        title: "Pricing Preview",
+        path: "/api-reference/pricing-preview.html",
+        published: true
       },
       {
         id: "quotes-api",
