@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -381,6 +382,13 @@
               Collection Models
             </a>
 
+            <a
+              class="button button-secondary"
+              href="/developers/api-reference/pis.html"
+            >
+              Payment Initiation API
+            </a>
+
           </div>
 
         </div>
@@ -465,8 +473,10 @@
 
           <div class="note">
 
-            Payment initiation is an independent
-            fiat collection capability.
+            Payment initiation is a capability
+            within the UniBridge fiat collection
+            infrastructure and can be integrated
+            into an approved partner workflow.
 
             A collection operation does not
             necessarily require stablecoin settlement
@@ -612,9 +622,9 @@
 
             <a
               class="button button-secondary"
-              href="/developers/api-reference/"
+              href="/developers/api-reference/pis.html#bank-discovery"
             >
-              API Reference
+              Bank Discovery Reference
             </a>
 
           </div>
@@ -666,20 +676,48 @@
           <h3>Partner integration</h3>
 
           <p>
-            Partner API specifications, authentication
-            requirements, destination account configuration,
-            and payment status handling are shared as part
-            of the integration process.
+            The Payment Initiation API Reference describes
+            the technical interfaces for bank discovery,
+            customer-authenticated payment initiation,
+            bank authorization, and payment status refresh.
+          </p>
+
+          <p>
+            Integrations can review endpoint contracts,
+            request and response examples, authentication
+            requirements, continuation actions, and
+            safe payment recovery procedures.
+          </p>
+
+          <p>
+            Destination account configuration,
+            customer session establishment, and
+            applicable collection and settlement
+            arrangements are coordinated as part
+            of the approved integration.
           </p>
 
           <p>
             The public Bank Discovery endpoint does not
-            require the credentials used by authenticated
-            partner interfaces.
+            require authentication.
 
-            Payment initiation access and authentication
-            depend on the applicable integration configuration.
+            Payment initiation and payment status refresh
+            require an authenticated customer session
+            under the currently documented API contract.
           </p>
+
+          <div class="note">
+
+            The current Payment Initiation API contract
+            requires an existing UniBridge settlement
+            with compatible funding instructions.
+
+            Additional collection arrangements, including
+            direct collection into institution-designated
+            accounts, are subject to integration-specific
+            enablement and validation.
+
+          </div>
 
           <div class="note warning">
 
@@ -699,16 +737,17 @@
               <h3>API Authentication</h3>
 
               <p>
-                Review the credential requirements
-                for authenticated Partner Execution
-                API interfaces, where applicable.
+                Review customer authentication,
+                settlement ownership, and request
+                requirements for payment initiation
+                and payment status operations.
               </p>
 
               <a
                 class="card-link"
-                href="/developers/api-reference/authentication.html"
+                href="/developers/api-reference/pis.html#authentication"
               >
-                Authentication Reference &rarr;
+                Payment Authentication Reference &rarr;
               </a>
 
             </article>
@@ -718,17 +757,16 @@
               <h3>Transaction Monitoring</h3>
 
               <p>
-                Review general settlement monitoring
-                and controlled polling guidance for
-                integrations using the documented
-                Partner Execution API status interface.
+                Review payment status refresh,
+                authorization progress, intermediate
+                outcomes, and safe recovery procedures.
               </p>
 
               <a
                 class="card-link"
-                href="/developers/api-reference/status.html"
+                href="/developers/api-reference/pis.html#payment-status"
               >
-                Status &amp; Polling Reference &rarr;
+                Payment Status Reference &rarr;
               </a>
 
             </article>
@@ -737,10 +775,32 @@
 
           <div class="note">
 
-            The general Partner Execution API
-            references do not replace the
-            capability-specific payment initiation
-            and collection specifications.
+            Payment initiation and payment status
+            operations follow their capability-specific
+            API contract.
+
+            General Partner Execution API credentials
+            and settlement monitoring interfaces do not
+            replace the applicable customer authentication
+            and payment initiation requirements.
+
+          </div>
+
+          <div class="hero-actions">
+
+            <a
+              class="button button-primary"
+              href="/developers/api-reference/pis.html"
+            >
+              Payment Initiation API Reference
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="/developers/api-reference/pis.html#integration-flow"
+            >
+              Technical Integration Flow
+            </a>
 
           </div>
 
@@ -953,6 +1013,20 @@
             organization and application scope.
           </p>
 
+          <p>
+            Review the Payment Initiation API Reference
+            to understand the documented endpoint
+            contracts, authentication requirements,
+            authorization flows, and payment status handling.
+          </p>
+
+          <a
+            class="card-link"
+            href="/developers/api-reference/pis.html"
+          >
+            Payment Initiation API Reference &rarr;
+          </a>
+
           <h3>Commercial terms and pricing</h3>
 
           <p>
@@ -1083,9 +1157,9 @@
 
             <a
               class="button button-secondary"
-              href="/developers/api-reference/"
+              href="/developers/api-reference/pis.html"
             >
-              API Reference
+              Payment Initiation API Reference
             </a>
 
           </div>
