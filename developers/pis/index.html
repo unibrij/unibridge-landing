@@ -12,7 +12,7 @@
 
   <meta
     name="description"
-    content="Explore UniBridge bank discovery, payment initiation, fiat collection into partner or infrastructure-provided accounts, and optional stablecoin settlement."
+    content="Explore UniBridge bank discovery, payment initiation, fiat collection into partner-designated accounts, and optional stablecoin settlement to designated wallets."
   >
 
   <title>Fiat Collection &amp; Payment Initiation | UniBridge Developers</title>
@@ -356,10 +356,9 @@
 
           <p>
             Explore bank connectivity and PIS-powered fiat
-            collection into partner-designated accounts or
-            virtual accounts provisioned through UniBridge's
-            infrastructure partners, with optional settlement
-            capabilities.
+            collection into partner-designated accounts,
+            with optional stablecoin conversion and
+            settlement to designated wallets.
           </p>
 
           <span class="tag">
@@ -429,14 +428,21 @@
           <p>
             UniBridge connects bank payment initiation with
             fiat collection infrastructure, enabling partners
-            to collect funds into agreed destination accounts
-            without requiring a single account-provisioning model.
+            to define their preferred collection and
+            settlement destinations.
           </p>
 
           <p>
-            Collection accounts may be provided by the partner
-            or provisioned through UniBridge's infrastructure
-            partners, depending on the integration requirements.
+            Partners may designate an eligible bank or
+            virtual account for fiat collection, or specify
+            a wallet as the final settlement destination
+            where stablecoin conversion is supported.
+          </p>
+
+          <p>
+            UniBridge-provided virtual accounts represent
+            an additional planned collection model and are
+            not currently available for commercial provisioning.
           </p>
 
           <p>
@@ -452,7 +458,8 @@
             Bank Discovery is publicly accessible without
             authentication. Payment initiation, account
             configuration, and settlement integrations require
-            partner-specific authorization and configuration.
+            partner-specific authorization, configuration,
+            and confirmed capability availability.
 
           </div>
 
@@ -750,10 +757,16 @@
           <h2>3. Fiat collection models</h2>
 
           <p>
-            UniBridge supports two collection approaches,
-            depending on who provides the destination account.
-            Both use payment initiation as part of the
-            collection flow.
+            UniBridge's fiat collection model separates
+            the account used to receive fiat funds from
+            the final settlement destination.
+          </p>
+
+          <p>
+            Collection accounts may be designated by
+            the partner or, as a planned capability,
+            provisioned through UniBridge's integrated
+            financial infrastructure.
           </p>
 
           <div class="grid">
@@ -763,15 +776,24 @@
               <h3>Partner-Provided Accounts</h3>
 
               <span class="pill">
-                Collection model
+                Integration-specific
               </span>
 
               <p>
-                Fiat collection into an agreed account
-                designated by the partner, including
-                eligible existing virtual accounts,
-                subject to destination account support
-                and integration requirements.
+                Designate an eligible bank or virtual
+                account as your fiat collection destination.
+              </p>
+
+              <p>
+                UniBridge coordinates payment initiation
+                into the designated account, subject to
+                supported banking connectivity, account
+                eligibility, and integration requirements.
+              </p>
+
+              <p>
+                This model does not require UniBridge
+                to provision a new virtual account.
               </p>
 
             </article>
@@ -781,15 +803,24 @@
               <h3>UniBridge-Provided Virtual Accounts</h3>
 
               <span class="pill future">
-                Partner configuration
+                Coming Soon
               </span>
 
               <p>
-                Fiat collection into virtual accounts
-                provisioned through UniBridge's
-                infrastructure partners, subject to
-                account availability, onboarding,
-                and compliance requirements.
+                Named virtual accounts provisioned through
+                integrated financial infrastructure for
+                eligible individuals and businesses.
+              </p>
+
+              <p>
+                Account provisioning will be subject to
+                supported jurisdictions, onboarding,
+                compliance, and commercial availability.
+              </p>
+
+              <p>
+                This capability is not currently open
+                for commercial provisioning.
               </p>
 
             </article>
@@ -798,19 +829,48 @@
 
           <h3>Optional stablecoin settlement</h3>
 
+          <span class="pill">
+            Integration-specific
+          </span>
+
           <p>
-            Depending on the selected collection model
-            and supported infrastructure, collected fiat
-            may be converted into stablecoins and settled
-            to a wallet designated by the partner.
+            Designate a wallet address as your preferred
+            settlement destination.
+          </p>
+
+          <p>
+            Where supported, UniBridge coordinates fiat
+            collection, stablecoin conversion, and settlement
+            to the designated wallet through integrated
+            financial infrastructure.
+          </p>
+
+          <p>
+            The partner specifies the intended settlement
+            asset, blockchain network, and wallet address
+            as part of the applicable integration
+            configuration.
+          </p>
+
+          <p>
+            Wallet settlement is a settlement option,
+            not a separate fiat collection account model.
+            The underlying collection account and conversion
+            flow depend on the supported financial
+            infrastructure.
           </p>
 
           <p class="muted">
             Collection and settlement availability depends
             on supported jurisdictions, banking connectivity,
-            infrastructure capabilities, compliance requirements,
-            and commercial arrangements. Stablecoin settlement
-            is not implied by bank payment authorization alone.
+            infrastructure capabilities, account and wallet
+            eligibility, compliance requirements, and
+            commercial arrangements.
+          </p>
+
+          <p class="muted">
+            Stablecoin settlement is not implied by bank
+            payment authorization alone.
           </p>
 
           <div class="note">
@@ -821,6 +881,10 @@
 
             UniBridge operates as a non-custodial
             coordination layer.
+
+            Applicable customer and business verification
+            requirements remain part of the relevant
+            financial service and operating model.
 
           </div>
 
@@ -849,17 +913,60 @@
           </p>
 
           <p>
-            The next step is to identify the preferred
-            collection destination: an eligible account
-            provided by the partner or a virtual account
-            provisioned through UniBridge's infrastructure.
+            The next step is to identify the intended
+            collection and settlement requirements
+            for the organization.
+          </p>
+
+          <h3>Collection destination</h3>
+
+          <p>
+            For partner-provided accounts, identify the
+            intended collection currency, account details,
+            account holder, and applicable banking
+            requirements.
+          </p>
+
+          <h3>Settlement destination</h3>
+
+          <p>
+            If stablecoin settlement is required,
+            identify the preferred settlement asset,
+            blockchain network, and destination wallet
+            address.
           </p>
 
           <p>
-            UniBridge can then coordinate the relevant
+            UniBridge-provided virtual account issuance
+            remains a planned capability and is not
+            required for partners exploring other
+            supported collection and settlement models.
+          </p>
+
+          <h3>Integration configuration</h3>
+
+          <p>
+            UniBridge can then coordinate the applicable
             integration specifications, payment initiation
             requirements, account configuration, and
-            optional settlement arrangements.
+            settlement arrangements within the approved
+            organization and application scope.
+          </p>
+
+          <h3>Commercial terms and pricing</h3>
+
+          <p>
+            Applicable UniBridge fees are determined
+            through the centralized UniBridge pricing
+            framework and the organization's commercial
+            agreement.
+          </p>
+
+          <p>
+            Collection, conversion, settlement, and
+            applicable third-party costs depend on the
+            approved integration and supported financial
+            infrastructure.
           </p>
 
           <div class="grid">
@@ -950,6 +1057,11 @@
             Financial operations require the applicable
             capability-specific configuration,
             authorization, and operating scope.
+
+            This integration overview does not establish
+            production availability or replace the
+            applicable capability-specific API
+            specifications.
 
           </div>
 
