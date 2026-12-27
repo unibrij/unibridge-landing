@@ -1,0 +1,1654 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Payment Initiation | UniBridge API Reference</title>
+
+  <meta
+    name="description"
+    content="Discover supported banks, initiate customer-authorized bank payments, and refresh payment status through the UniBridge Fiat Collection API."
+  >
+
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+
+        <a
+          class="primary-nav-link"
+          href="/developers/"
+        >
+          Overview
+        </a>
+
+        <a
+          class="primary-nav-link"
+          href="/developers/guides/"
+        >
+          Guides
+        </a>
+
+        <a
+          class="primary-nav-link active"
+          href="/developers/api-reference/"
+          aria-current="location"
+        >
+          API Reference
+        </a>
+
+        <a
+          class="primary-nav-link"
+          href="/"
+        >
+          UniBridge
+        </a>
+
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        Menu
+      </button>
+
+    </div>
+
+  </header>
+
+  <div class="docs-overlay"></div>
+
+  <div class="docs-shell">
+
+    <aside
+      class="docs-sidebar"
+      aria-label="Documentation navigation"
+    >
+
+      <div class="docs-topbar">
+
+        <span>Documentation</span>
+
+        <button
+          class="menu-button"
+          type="button"
+          aria-label="Close navigation"
+          data-developers-menu-close
+        >
+          Close
+        </button>
+
+      </div>
+
+      <nav data-developers-mobile-navigation></nav>
+
+      <nav data-developers-navigation>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            API Reference
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/"
+          >
+            API Overview
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/authentication.html"
+          >
+            Authentication
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/idempotency.html"
+          >
+            Idempotency
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/errors.html"
+          >
+            Errors
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/status.html"
+          >
+            Status &amp; Polling
+          </a>
+
+        </div>
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            Fiat Collection
+          </div>
+
+          <a
+            class="nav-link active"
+            href="/developers/api-reference/pis.html"
+            aria-current="page"
+          >
+            Payment Initiation
+          </a>
+
+        </div>
+
+      </nav>
+
+      <nav
+        class="nav-group"
+        aria-label="On this page"
+      >
+
+        <div class="nav-group-title">
+          On this page
+        </div>
+
+        <a class="nav-link" href="#overview">
+          Overview
+        </a>
+
+        <a class="nav-link" href="#authentication">
+          Authentication
+        </a>
+
+        <a class="nav-link" href="#bank-discovery">
+          Bank Discovery
+        </a>
+
+        <a class="nav-link" href="#payment-initiation">
+          Payment Initiation
+        </a>
+
+        <a class="nav-link" href="#customer-authorization">
+          Customer Authorization
+        </a>
+
+        <a class="nav-link" href="#payment-status">
+          Payment Status
+        </a>
+
+        <a class="nav-link" href="#flow-states">
+          Flow States
+        </a>
+
+        <a class="nav-link" href="#errors">
+          Errors &amp; Recovery
+        </a>
+
+        <a class="nav-link" href="#integration-flow">
+          Integration Flow
+        </a>
+
+      </nav>
+
+    </aside>
+
+    <main class="docs-main" id="main-content">
+
+      <div class="docs-content">
+
+        <nav
+          class="breadcrumbs"
+          aria-label="Breadcrumb"
+          data-developers-breadcrumbs
+        >
+
+          <a href="/developers/api-reference/">
+            API Reference
+          </a>
+
+          <span>/</span>
+
+          <span>Fiat Collection</span>
+
+          <span>/</span>
+
+          <span>Payment Initiation</span>
+
+        </nav>
+
+        <section class="hero">
+
+          <div class="eyebrow">
+            API Reference
+          </div>
+
+          <h1>Payment Initiation</h1>
+
+          <p>
+            Discover supported banks, initiate
+            customer-authorized bank payments,
+            and monitor payment progress through
+            a single UniBridge integration.
+          </p>
+
+          <span class="tag">
+            Fiat Collection
+          </span>
+
+          <div class="hero-actions">
+
+            <a
+              class="button button-primary"
+              href="#bank-discovery"
+            >
+              Discover banks
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="/developers/pis/"
+            >
+              Payment Initiation Guide
+            </a>
+
+          </div>
+
+        </section>
+
+        <section id="overview">
+
+          <h2>Overview</h2>
+
+          <p>
+            Payment initiation enables an authenticated
+            customer to authorize a bank payment within
+            an applicable UniBridge collection workflow.
+          </p>
+
+          <p>
+            The integration provides bank discovery,
+            payment initiation, customer authorization,
+            and payment status retrieval without requiring
+            the integrating institution to implement
+            provider-specific payment initiation logic.
+          </p>
+
+          <p>
+            Payment initiation is a capability within
+            Fiat Collection. Collection destinations,
+            settlement arrangements, and supported
+            authorization flows depend on the applicable
+            integration configuration.
+          </p>
+
+          <h3>Integration scope</h3>
+
+          <p>
+            The payment operations documented on this page
+            currently require an existing UniBridge
+            settlement with compatible funding instructions.
+          </p>
+
+          <p>
+            Direct collection into institution-designated
+            accounts and additional collection arrangements
+            are subject to integration-specific enablement.
+            This reference does not establish availability
+            for those arrangements.
+          </p>
+
+          <p>
+            The payment initiation and refresh endpoints
+            documented here are pending integration
+            validation.
+          </p>
+
+          <h3>Base URL</h3>
+
+          <pre data-language="text"><code>https://unibridge-v2-1066944028362.us-central1.run.app</code></pre>
+
+          <h3>Operations</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Operation</th>
+                <th>Method</th>
+                <th>Endpoint</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>
+                  <a href="#bank-discovery">
+                    Bank Discovery
+                  </a>
+                </td>
+                <td>GET</td>
+                <td>
+                  <code>/v2/fiat/banks</code>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <a href="#payment-initiation">
+                    Payment Initiation
+                  </a>
+                </td>
+                <td>POST</td>
+                <td>
+                  <code>/v2/fiat/payments/start</code>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <a href="#payment-status">
+                    Payment Status
+                  </a>
+                </td>
+                <td>POST</td>
+                <td>
+                  <code>/v2/fiat/payments/refresh</code>
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </section>
+
+        <section id="authentication">
+
+          <h2>Authentication</h2>
+
+          <p>
+            Authentication requirements depend on the
+            operation being performed.
+          </p>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Operation</th>
+                <th>Authentication</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>Bank Discovery</td>
+                <td>Public read-only access</td>
+              </tr>
+
+              <tr>
+                <td>Payment Initiation</td>
+                <td>Authenticated customer session</td>
+              </tr>
+
+              <tr>
+                <td>Payment Status</td>
+                <td>Authenticated customer session</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Customer authentication</h3>
+
+          <p>
+            Payment initiation and payment status
+            operations require a valid customer
+            authentication token.
+          </p>
+
+          <pre data-language="http"><code>Authorization: Bearer CUSTOMER_SESSION_TOKEN
+Content-Type: application/json</code></pre>
+
+          <p>
+            The current implementation uses Clerk-backed
+            customer authentication. UniBridge resolves
+            the authenticated customer identity and
+            verified email address from the authenticated
+            session.
+          </p>
+
+          <p>
+            The settlement must belong to the applicable
+            authenticated customer.
+          </p>
+
+          <p>
+            A partner API key is not a substitute for
+            customer authentication on these operations.
+          </p>
+
+          <p>
+            Customer identifiers and email addresses
+            supplied in a payment request do not replace
+            the authenticated customer context.
+          </p>
+
+          <p>
+            Customer session establishment for an
+            institution's integration is coordinated
+            separately as part of its integration
+            configuration.
+          </p>
+
+        </section>
+
+        <section id="bank-discovery">
+
+          <h2>Bank Discovery</h2>
+
+          <p>
+            Retrieve the banks currently returned by
+            the payment initiation infrastructure
+            for a specified country.
+          </p>
+
+          <pre data-language="http"><code>GET /v2/fiat/banks?countryCode=GB</code></pre>
+
+          <h3>Query parameters</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Required</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>countryCode</code></td>
+                <td>string</td>
+                <td>Yes</td>
+                <td>
+                  Two-letter country code, such as
+                  <code>GB</code> or <code>DE</code>.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Example request</h3>
+
+          <pre data-language="bash"><code>curl \
+  "https://unibridge-v2-1066944028362.us-central1.run.app/v2/fiat/banks?countryCode=GB"</code></pre>
+
+          <h3>Illustrative response</h3>
+
+          <pre data-language="json"><code>{
+  "ok": true,
+  "countryCode": "GB",
+  "banks": [
+    {
+      "connectorId": 9,
+      "name": "Revolut"
+    },
+    {
+      "connectorId": 2265,
+      "name": "Wise"
+    }
+  ]
+}</code></pre>
+
+          <h3>Response fields</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>ok</code></td>
+                <td>Request success indicator.</td>
+              </tr>
+
+              <tr>
+                <td><code>countryCode</code></td>
+                <td>Normalized country code.</td>
+              </tr>
+
+              <tr>
+                <td><code>banks</code></td>
+                <td>Available bank discovery results.</td>
+              </tr>
+
+              <tr>
+                <td><code>banks[].connectorId</code></td>
+                <td>
+                  Connector identifier used when
+                  initiating a payment.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>banks[].name</code></td>
+                <td>Bank display name.</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <p>
+            Bank availability may change. Integrations
+            should retrieve current bank discovery
+            results rather than maintain a hardcoded
+            list of connector identifiers.
+          </p>
+
+          <p>
+            Bank discovery does not authorize a payment,
+            establish customer eligibility, or guarantee
+            support for every payment product offered
+            by a listed bank.
+          </p>
+
+        </section>
+
+        <section id="payment-initiation">
+
+          <h2>Payment Initiation</h2>
+
+          <p>
+            Initiate or continue the applicable bank
+            payment flow for an existing settlement.
+          </p>
+
+          <pre data-language="http"><code>POST /v2/fiat/payments/start</code></pre>
+
+          <h3>Prerequisites</h3>
+
+          <ul>
+
+            <li>
+              A valid authenticated customer session.
+            </li>
+
+            <li>
+              An existing customer-owned settlement.
+            </li>
+
+            <li>
+              Compatible funding instructions associated
+              with the settlement.
+            </li>
+
+            <li>
+              A bank connector selected from current
+              bank discovery results.
+            </li>
+
+          </ul>
+
+          <h3>Request body</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Required</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>settlement_id</code></td>
+                <td>string</td>
+                <td>Yes</td>
+                <td>
+                  Existing UniBridge settlement identifier.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>connector_id</code></td>
+                <td>integer</td>
+                <td>Yes</td>
+                <td>
+                  Bank connector selected by the customer.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>bank_country</code></td>
+                <td>string</td>
+                <td>Recommended</td>
+                <td>
+                  Two-letter bank country code.
+                  When omitted, the implementation
+                  attempts to resolve the country
+                  from existing funding instructions.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Example request</h3>
+
+          <pre data-language="json"><code>{
+  "settlement_id": "YOUR_SETTLEMENT_ID",
+  "connector_id": 9,
+  "bank_country": "GB"
+}</code></pre>
+
+          <pre data-language="bash"><code>curl -X POST \
+  "https://unibridge-v2-1066944028362.us-central1.run.app/v2/fiat/payments/start" \
+  -H "Authorization: Bearer CUSTOMER_SESSION_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "settlement_id": "YOUR_SETTLEMENT_ID",
+    "connector_id": 9,
+    "bank_country": "GB"
+  }'</code></pre>
+
+          <h3>Payment instructions</h3>
+
+          <p>
+            The payment amount, currency, beneficiary,
+            recipient account, and payment reference
+            are resolved from the applicable existing
+            funding instructions.
+          </p>
+
+          <p>
+            These values are not supplied as independent
+            payment initiation parameters in the current
+            endpoint contract.
+          </p>
+
+          <h3>Illustrative redirect response</h3>
+
+          <p>
+            The following example shows selected fields
+            from a payment initiation response requiring
+            customer redirection. Additional fields may
+            be returned.
+          </p>
+
+          <pre data-language="json"><code>{
+  "provider": "exthand_payment_initiation",
+  "settlement_id": "YOUR_SETTLEMENT_ID",
+  "connector_id": 9,
+  "bank_country": "GB",
+  "started": true,
+  "outcome": "started",
+  "flow": {
+    "flow_state": "redirect",
+    "flow_terminal": false,
+    "next_action": {
+      "type": "redirect",
+      "url": "https://authorization.example/continue"
+    }
+  }
+}</code></pre>
+
+          <h3>Response fields</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>provider</code></td>
+                <td>
+                  Provider handling the applicable
+                  payment initiation operation.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>settlement_id</code></td>
+                <td>UniBridge settlement identifier.</td>
+              </tr>
+
+              <tr>
+                <td><code>connector_id</code></td>
+                <td>Selected bank connector.</td>
+              </tr>
+
+              <tr>
+                <td><code>bank_country</code></td>
+                <td>Applicable bank country.</td>
+              </tr>
+
+              <tr>
+                <td><code>started</code></td>
+                <td>
+                  Start indicator for the current
+                  operation. Does not establish that
+                  funds have been received.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>outcome</code></td>
+                <td>
+                  Result of the current operation,
+                  including intermediate outcomes.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>flow</code></td>
+                <td>
+                  Current authorization or payment
+                  flow information. May be null.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>flow.next_action</code></td>
+                <td>
+                  Applicable continuation action,
+                  when available.
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <code>connected_bank_submission</code>
+                </td>
+                <td>
+                  Existing payment submission state,
+                  when returned.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>account_discovery</code></td>
+                <td>
+                  Account discovery state and account
+                  options, when applicable.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <p>
+            Response fields may vary according to the
+            bank, authorization stage, and existing
+            payment state.
+          </p>
+
+          <p>
+            Integrations should not depend on internal
+            provider submission fields as a portable
+            payment initiation contract.
+          </p>
+
+        </section>
+
+        <section id="customer-authorization">
+
+          <h2>Customer Authorization</h2>
+
+          <p>
+            The customer authorizes the payment through
+            the applicable bank or provider authorization
+            flow.
+          </p>
+
+          <p>
+            UniBridge returns continuation information
+            when customer action is required.
+          </p>
+
+          <h3>Redirect actions</h3>
+
+          <pre data-language="json"><code>{
+  "next_action": {
+    "type": "redirect",
+    "url": "https://authorization.example/continue"
+  }
+}</code></pre>
+
+          <p>
+            When the response contains a redirect action,
+            direct the authenticated customer to the
+            returned authorization URL.
+          </p>
+
+          <p>
+            The authorization URL must be used as returned.
+            Integrations must not construct provider
+            authorization URLs or modify provider
+            authorization parameters.
+          </p>
+
+          <h3>Gateway consent</h3>
+
+          <p>
+            Certain authorization flows require additional
+            customer consent before account discovery
+            or payment initiation can continue.
+          </p>
+
+          <p>
+            An initiation response may therefore return
+            an intermediate outcome such as
+            <code>gateway_consent_required</code>
+            together with a redirect action.
+          </p>
+
+          <h3>Account discovery</h3>
+
+          <p>
+            Some banks require authorization of the
+            customer's source account before the payment
+            can be initiated.
+          </p>
+
+          <p>
+            The response may include account discovery
+            information and available account options.
+          </p>
+
+          <p>
+            Where account selection or additional
+            interaction is required, the applicable
+            continuation mechanism must be enabled
+            and documented for the integration.
+          </p>
+
+          <p>
+            The endpoints on this page do not independently
+            define an account selection API.
+          </p>
+
+          <h3>Provider callbacks</h3>
+
+          <p>
+            Provider callbacks are processed by
+            UniBridge through the existing connected
+            bank infrastructure.
+          </p>
+
+          <p>
+            Integrations do not construct or invoke
+            provider callback requests as a substitute
+            for customer authorization.
+          </p>
+
+          <h3>Provider disclosures</h3>
+
+          <p>
+            UniBridge provides a unified integration
+            surface while preserving applicable provider
+            disclosures, consent requirements, and
+            bank authorization procedures.
+          </p>
+
+          <p>
+            Completion of an authorization step does
+            not by itself establish that the payment
+            has settled or that funds are available
+            for a subsequent financial operation.
+          </p>
+
+        </section>
+
+        <section id="payment-status">
+
+          <h2>Payment Status</h2>
+
+          <p>
+            Refresh the current payment or authorization
+            state associated with an existing settlement.
+          </p>
+
+          <pre data-language="http"><code>POST /v2/fiat/payments/refresh</code></pre>
+
+          <h3>Request body</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Required</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>settlement_id</code></td>
+                <td>string</td>
+                <td>Yes</td>
+                <td>
+                  Existing UniBridge settlement identifier.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Example request</h3>
+
+          <pre data-language="json"><code>{
+  "settlement_id": "YOUR_SETTLEMENT_ID"
+}</code></pre>
+
+          <pre data-language="bash"><code>curl -X POST \
+  "https://unibridge-v2-1066944028362.us-central1.run.app/v2/fiat/payments/refresh" \
+  -H "Authorization: Bearer CUSTOMER_SESSION_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "settlement_id": "YOUR_SETTLEMENT_ID"
+  }'</code></pre>
+
+          <h3>Illustrative refreshed response</h3>
+
+          <p>
+            Selected fields from a status refresh
+            response:
+          </p>
+
+          <pre data-language="json"><code>{
+  "provider": "exthand_payment_initiation",
+  "settlement_id": "YOUR_SETTLEMENT_ID",
+  "connector_id": 9,
+  "bank_country": "GB",
+  "outcome": "status_refreshed",
+  "flow": {
+    "flow_state": "done",
+    "flow_terminal": true,
+    "next_action": null
+  }
+}</code></pre>
+
+          <p>
+            A completed authorization flow is not
+            equivalent to confirmed receipt of funds.
+            The applicable payment and settlement
+            state must also be considered.
+          </p>
+
+          <h3>Payment not started</h3>
+
+          <pre data-language="json"><code>{
+  "provider": "exthand_payment_initiation",
+  "settlement_id": "YOUR_SETTLEMENT_ID",
+  "connector_id": null,
+  "bank_country": null,
+  "outcome": "payment_not_started",
+  "initiation_safe_to_retry": true,
+  "flow": null,
+  "connected_bank_submission": null
+}</code></pre>
+
+          <h3>Unconfirmed payment state</h3>
+
+          <pre data-language="json"><code>{
+  "provider": "exthand_payment_initiation",
+  "settlement_id": "YOUR_SETTLEMENT_ID",
+  "connector_id": null,
+  "bank_country": null,
+  "outcome": "payment_state_unconfirmed",
+  "initiation_safe_to_retry": false,
+  "flow": null,
+  "connected_bank_submission": null
+}</code></pre>
+
+          <p>
+            An unconfirmed payment state must not be
+            treated as evidence that no payment exists.
+            Do not automatically initiate another
+            payment in response to this outcome.
+          </p>
+
+          <h3>Polling</h3>
+
+          <p>
+            Use controlled status refresh requests
+            while a payment or authorization flow
+            remains unresolved.
+          </p>
+
+          <p>
+            Avoid concurrent refresh requests and
+            unnecessary continuous polling.
+          </p>
+
+        </section>
+
+        <section id="flow-states">
+
+          <h2>Flow States</h2>
+
+          <p>
+            Payment initiation may involve multiple
+            authorization and processing stages.
+          </p>
+
+          <p>
+            Integrations should inspect the current
+            outcome and returned continuation action
+            instead of assuming that a successful
+            HTTP response represents a completed payment.
+          </p>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Flow state</th>
+                <th>Description</th>
+                <th>Integration handling</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>redirect</code></td>
+                <td>
+                  Customer redirection required.
+                </td>
+                <td>
+                  Follow the returned authorization action.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>decoupled</code></td>
+                <td>
+                  Authorization may occur outside
+                  the current browser flow.
+                </td>
+                <td>
+                  Follow the applicable customer
+                  instructions and refresh status.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>finalize_required</code></td>
+                <td>
+                  Provider finalization is required.
+                </td>
+                <td>
+                  Handled through UniBridge's
+                  provider orchestration.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>done</code></td>
+                <td>
+                  Current provider flow has completed.
+                </td>
+                <td>
+                  Inspect payment and settlement state.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>unsupported_interaction</code></td>
+                <td>
+                  Additional provider interaction
+                  is not supported by the current flow.
+                </td>
+                <td>
+                  Do not attempt to reproduce
+                  provider-specific interaction.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>retry</code></td>
+                <td>
+                  Provider continuation may require
+                  another internal operation.
+                </td>
+                <td>
+                  Do not interpret this as permission
+                  to create another payment.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>error</code></td>
+                <td>
+                  Provider flow error.
+                </td>
+                <td>
+                  Inspect the error and recovery state.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>unknown</code></td>
+                <td>
+                  Provider flow state is unresolved.
+                </td>
+                <td>
+                  Refresh or reconcile the existing
+                  payment before another initiation.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Account discovery states</h3>
+
+          <p>
+            Account discovery can introduce additional
+            intermediate states, including
+            <code>accounts_selection_required</code>
+            and <code>accounts_ready</code>.
+          </p>
+
+          <p>
+            These states describe the customer's
+            account authorization process rather
+            than confirmation of a completed payment.
+          </p>
+
+          <h3>Flow completion and financial completion</h3>
+
+          <p>
+            The <code>flow_terminal</code> field describes
+            completion of the applicable provider flow.
+          </p>
+
+          <p>
+            It must not be used independently as
+            confirmation of collected funds, completed
+            settlement, or eligibility for downstream
+            financial execution.
+          </p>
+
+        </section>
+
+        <section id="errors">
+
+          <h2>Errors &amp; Recovery</h2>
+
+          <p>
+            Bank discovery and authenticated payment
+            operations return errors according to
+            their applicable request and execution
+            context.
+          </p>
+
+          <h3>Bank discovery errors</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>HTTP status</th>
+                <th>Error</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>400</td>
+                <td><code>invalid_country_code</code></td>
+                <td>
+                  Missing or invalid country code.
+                </td>
+              </tr>
+
+              <tr>
+                <td>502</td>
+                <td><code>bank_discovery_unavailable</code></td>
+                <td>
+                  Bank discovery could not be completed.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <h3>Payment operation errors</h3>
+
+          <p>
+            Errors handled by the payment route use
+            the following response structure.
+            Authentication middleware may return
+            a separate error response.
+          </p>
+
+          <pre data-language="json"><code>{
+  "ok": false,
+  "error": "missing_settlement_id",
+  "provider": "exthand_payment_initiation",
+  "request_id": null,
+  "details": null,
+  "initiation_safe_to_retry": false
+}</code></pre>
+
+          <h3>Selected error codes</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Error</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><code>missing_clerk_bearer_token</code></td>
+                <td>
+                  Customer authentication token missing.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>invalid_clerk_token</code></td>
+                <td>
+                  Customer authentication token invalid.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>missing_settlement_id</code></td>
+                <td>
+                  Settlement identifier missing.
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <code>authenticated_customer_context_missing</code>
+                </td>
+                <td>
+                  Authenticated customer context
+                  could not be established.
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <code>authenticated_customer_email_missing</code>
+                </td>
+                <td>
+                  Required customer email is unavailable.
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <code>authenticated_customer_email_not_verified</code>
+                </td>
+                <td>
+                  Customer email verification is required.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>exthand_connector_id_invalid</code></td>
+                <td>
+                  Invalid bank connector identifier.
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <code>exthand_connector_not_available_for_country</code>
+                </td>
+                <td>
+                  Selected connector is not available
+                  for the requested country.
+                </td>
+              </tr>
+
+              <tr>
+                <td><code>exthand_flow_error</code></td>
+                <td>
+                  Provider payment flow returned an error.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <p>
+            Provider-specific error codes may be returned
+            where relevant. Integrations should not
+            assume that this table is exhaustive.
+          </p>
+
+          <h3>Safe initiation recovery</h3>
+
+          <p>
+            Payment initiation uses existing
+            settlement-scoped submission state and
+            initiation safeguards.
+          </p>
+
+          <p>
+            If an initiation request times out or
+            returns an ambiguous result, refresh the
+            existing payment state before attempting
+            another initiation.
+          </p>
+
+          <p>
+            The <code>initiation_safe_to_retry</code>
+            indicator, when returned, describes whether
+            another initiation attempt is considered
+            safe by the current implementation.
+          </p>
+
+          <p>
+            A missing or false retry indicator must
+            not be treated as permission to initiate
+            another payment.
+          </p>
+
+          <p>
+            A true retry indicator does not replace
+            the original authentication, settlement,
+            and payment initiation requirements.
+          </p>
+
+          <p>
+            Preserve the original settlement identifier
+            throughout recovery. Do not create a new
+            settlement solely to bypass an unresolved
+            payment initiation state.
+          </p>
+
+        </section>
+
+        <section id="integration-flow">
+
+          <h2>Integration Flow</h2>
+
+          <p>
+            A typical redirect-based payment initiation
+            integration follows the sequence below.
+          </p>
+
+          <ol>
+
+            <li>
+              Establish the applicable customer
+              authentication and settlement context.
+            </li>
+
+            <li>
+              Retrieve supported banks for the
+              applicable collection country.
+            </li>
+
+            <li>
+              Present the available bank selection
+              to the customer.
+            </li>
+
+            <li>
+              Submit the payment initiation request
+              using the existing settlement identifier.
+            </li>
+
+            <li>
+              Inspect the returned outcome and
+              continuation action.
+            </li>
+
+            <li>
+              Complete applicable customer consent,
+              account authorization, or bank payment
+              authorization.
+            </li>
+
+            <li>
+              Allow UniBridge to process the
+              applicable provider callback.
+            </li>
+
+            <li>
+              Refresh the existing payment state.
+            </li>
+
+            <li>
+              Confirm the applicable financial
+              completion state before proceeding
+              with downstream operations.
+            </li>
+
+          </ol>
+
+          <p>
+            The exact sequence may vary according
+            to the bank, payment product, authorization
+            requirements, and integration configuration.
+          </p>
+
+        </section>
+
+        <section id="next-steps">
+
+          <h2>Next steps</h2>
+
+          <div class="card-grid">
+
+            <article class="card">
+
+              <h3>Payment Initiation Guide</h3>
+
+              <p>
+                Explore collection models, integration
+                requirements, and supported payment
+                initiation arrangements.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/pis/"
+              >
+                Read the guide
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>Funding</h3>
+
+              <p>
+                Understand existing funding sessions
+                and settlement funding instructions.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/funding.html"
+              >
+                Read Funding Reference
+              </a>
+
+            </article>
+
+            <article class="card">
+
+              <h3>API Reference</h3>
+
+              <p>
+                Explore the available UniBridge
+                integration resources.
+              </p>
+
+              <a
+                class="card-link"
+                href="/developers/api-reference/"
+              >
+                Explore API Reference
+              </a>
+
+            </article>
+
+          </div>
+
+        </section>
+
+        <nav
+          class="pager"
+          aria-label="Documentation pagination"
+          data-developers-pager
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <footer class="developers-footer">
+
+    <div class="footer-inner">
+
+      <span>
+        &copy; <span data-current-year>2026</span> UniBridge
+      </span>
+
+      <nav
+        class="footer-links"
+        aria-label="Footer navigation"
+      >
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a href="/developers/api-reference/">
+          API Reference
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
