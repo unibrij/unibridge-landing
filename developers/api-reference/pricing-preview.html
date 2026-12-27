@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Use the UniBridge Pricing Preview API to evaluate indicative funding amounts, payout amounts, exchange rates, fees, and transaction limits before creating a transaction."
+  >
+
+  <title>Pricing Preview API | UniBridge API Reference</title>
+
+  <link
+    rel="canonical"
+    href="https://unibrij.io/developers/api-reference/pricing-preview.html"
+  >
+
+  <link
+    rel="icon"
+    href="/favicon.png"
+    type="image/png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/developers/assets/developers.css"
+  >
+
+  <script
+    type="module"
+    src="/developers/assets/developers.js"
+  ></script>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+  <!-- Shared Developer Header -->
+
+  <header class="developers-header">
+
+    <div class="developers-header-inner">
+
+      <a
+        class="developers-brand"
+        href="/developers/"
+        aria-label="UniBridge Developers Home"
+      >
+
+        <img
+          class="brand-logo"
+          src="/public/icons/social/unibridge-orbit-lockup-dark.png"
+          alt="UniBridge"
+          width="180"
+          height="32"
+        >
+
+        <span class="brand-label">
+          Developers
+        </span>
+
+      </a>
+
+      <nav
+        class="header-links"
+        aria-label="Primary navigation"
+        data-developers-primary-navigation
+      >
+
+        <a href="/developers/">
+          Overview
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a
+          href="/developers/api-reference/"
+          class="active"
+          aria-current="location"
+        >
+          API Reference
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+      <button
+        class="menu-button developers-menu-toggle"
+        type="button"
+        aria-label="Open developer navigation"
+        aria-controls="developers-sidebar"
+        aria-expanded="false"
+        data-developers-menu-toggle
+      >
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+
+    </div>
+
+  </header>
+
+  <!-- Documentation Shell -->
+
+  <div class="docs-shell">
+
+    <aside
+      class="docs-sidebar"
+      id="developers-sidebar"
+      aria-label="API reference navigation"
+    >
+
+      <div class="docs-topbar">
+
+        <button
+          type="button"
+          class="menu-button"
+          data-developers-menu-close
+          aria-label="Close developer navigation"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <strong>Navigation</strong>
+
+      </div>
+
+      <div class="docs-brand">
+
+        <div class="docs-brand-text">
+
+          <span class="docs-brand-title">
+            UniBridge API Reference
+          </span>
+
+          <span class="docs-brand-subtitle">
+            Technical documentation
+          </span>
+
+        </div>
+
+      </div>
+
+      <nav
+        aria-label="Developer platform navigation"
+        data-developers-mobile-navigation
+      ></nav>
+
+      <a
+        class="docs-back-home"
+        href="/developers/"
+      >
+        &larr; Developers Home
+      </a>
+
+      <!-- Shared Navigation Registry -->
+
+      <nav
+        data-developers-navigation
+        aria-label="API reference"
+      >
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            API Reference
+          </div>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/"
+          >
+            API Overview
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/authentication.html"
+          >
+            Authentication
+          </a>
+
+          <a
+            class="nav-link active"
+            href="/developers/api-reference/pricing-preview.html"
+            aria-current="page"
+          >
+            Pricing Preview
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/payouts.html"
+          >
+            Payouts
+          </a>
+
+          <a
+            class="nav-link"
+            href="/developers/api-reference/errors.html"
+          >
+            API Errors
+          </a>
+
+        </div>
+
+      </nav>
+
+      <nav aria-label="On this page">
+
+        <div class="nav-group">
+
+          <div class="nav-group-title">
+            On this page
+          </div>
+
+          <a class="nav-link" href="#overview">
+            Overview
+          </a>
+
+          <a class="nav-link" href="#endpoint">
+            Endpoint
+          </a>
+
+          <a class="nav-link" href="#authentication">
+            Authentication
+          </a>
+
+          <a class="nav-link" href="#request">
+            Request Parameters
+          </a>
+
+          <a class="nav-link" href="#response">
+            Response
+          </a>
+
+          <a class="nav-link" href="#pricing-options">
+            Pricing Options
+          </a>
+
+          <a class="nav-link" href="#fees">
+            Fees and Exchange Rates
+          </a>
+
+          <a class="nav-link" href="#limit-validation">
+            Limit Validation
+          </a>
+
+          <a class="nav-link" href="#pricing-behavior">
+            Pricing Behavior
+          </a>
+
+          <a class="nav-link" href="#errors">
+            Error Handling
+          </a>
+
+          <a class="nav-link" href="#related-resources">
+            Related Resources
+          </a>
+
+        </div>
+
+      </nav>
+
+    </aside>
+
+    <div
+      class="docs-overlay"
+      aria-hidden="true"
+    ></div>
+
+    <main
+      class="docs-main"
+      id="main-content"
+      tabindex="-1"
+    >
+
+      <section class="hero">
+
+        <div class="wrap">
+
+          <div class="eyebrow">
+            API Reference
+          </div>
+
+          <h1>Pricing Preview API</h1>
+
+          <p>
+            Evaluate indicative pricing, funding
+            requirements, recipient payout amounts,
+            and applicable transaction limits before
+            creating a transaction.
+          </p>
+
+        </div>
+
+      </section>
+
+      <div class="docs-content">
+
+        <nav
+          class="breadcrumbs"
+          data-developers-breadcrumbs
+          aria-label="Breadcrumb"
+        >
+
+          <a href="/developers/api-reference/">
+            API Reference
+          </a>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">
+            Pricing Preview
+          </span>
+
+        </nav>
+
+
+        <!-- Overview -->
+
+        <section
+          class="card"
+          id="overview"
+        >
+
+          <h2>Overview</h2>
+
+          <p>
+            The Pricing Preview API allows integrations
+            to evaluate indicative financial pricing
+            before initiating a transaction.
+          </p>
+
+          <p>
+            Use this endpoint to evaluate funding
+            requirements, compare returned pricing
+            options, estimate recipient amounts,
+            inspect applicable fees, and review
+            available route-level limit validation.
+          </p>
+
+          <p>
+            Pricing Preview supports the funding model
+            configured for the authenticated integration,
+            including stablecoin-funded payouts and
+            fiat-funded transactions where applicable.
+          </p>
+
+          <p>
+            A pricing preview does not require customer
+            registration, beneficiary registration,
+            or transaction creation.
+          </p>
+
+          <p>
+            Pricing previews are informational and
+            non-executable. They must not be treated
+            as executable quotes or guaranteed
+            transaction outcomes.
+          </p>
+
+        </section>
+
+
+        <!-- Endpoint -->
+
+        <section
+          class="card"
+          id="endpoint"
+        >
+
+          <h2>Endpoint</h2>
+
+          <pre><code class="language-http">POST /v2/integrations/execution/pricing-preview</code></pre>
+
+          <h3>Base URL</h3>
+
+          <pre><code>https://unibridge-v2-1066944028362.us-central1.run.app</code></pre>
+
+          <p>
+            Requests must be submitted using JSON.
+          </p>
+
+          <pre><code class="language-http">Content-Type: application/json</code></pre>
+
+        </section>
+
+
+        <!-- Authentication -->
+
+        <section
+          class="card"
+          id="authentication"
+        >
+
+          <h2>Authentication</h2>
+
+          <p>
+            Authenticate requests using an issued
+            UniBridge integration API key.
+          </p>
+
+          <pre><code class="language-http">Authorization: Bearer YOUR_API_KEY</code></pre>
+
+          <p>
+            The authenticated integration determines
+            the applicable organization, application,
+            environment, permissions, and funding model.
+          </p>
+
+          <p>
+            Organization identifiers and commercial
+            pricing configurations are not selected
+            through the request body.
+          </p>
+
+          <p>
+            Access to a pricing preview is subject
+            to applicable integration permissions
+            and destination access requirements.
+          </p>
+
+          <p>
+            API keys must be stored securely on
+            your server and must not be exposed
+            in browser or client-side application code.
+          </p>
+
+          <p>
+            See
+            <a href="/developers/api-reference/authentication.html">
+              Authentication
+            </a>
+            for credential and access requirements.
+          </p>
+
+        </section>
+
+
+        <!-- Request Parameters -->
+
+        <section
+          class="card"
+          id="request"
+        >
+
+          <h2>Request Parameters</h2>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th scope="col">Parameter</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Required</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td><code>source_country</code></td>
+                  <td>String</td>
+                  <td>Yes</td>
+                  <td>
+                    Source country code for the
+                    requested financial route.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>receiver_country</code></td>
+                  <td>String</td>
+                  <td>Yes</td>
+                  <td>
+                    Destination country code for
+                    the recipient payout.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>payout_rail</code></td>
+                  <td>String</td>
+                  <td>Yes</td>
+                  <td>
+                    Requested destination
+                    payment method.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>amount</code></td>
+                  <td>Number or decimal string</td>
+                  <td>Yes</td>
+                  <td>
+                    Positive requested amount,
+                    interpreted according to
+                    applicable pricing semantics.
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p>
+            Use supported ISO 3166-1 alpha-2
+            country codes and applicable payment
+            method identifiers.
+          </p>
+
+          <p>
+            The requested amount must be positive
+            and representable without unsupported
+            numeric precision.
+          </p>
+
+          <p>
+            Decimal strings are accepted for
+            financial amounts. Currency symbols,
+            thousands separators, and scientific
+            notation in amount strings are not supported.
+          </p>
+
+          <h3>Example Request</h3>
+
+          <pre><code class="language-json">{
+  "source_country": "AE",
+  "receiver_country": "BR",
+  "payout_rail": "pix",
+  "amount": "100"
+}</code></pre>
+
+          <h3>cURL Example</h3>
+
+          <pre><code class="language-bash">curl --request POST \
+  https://unibridge-v2-1066944028362.us-central1.run.app/v2/integrations/execution/pricing-preview \
+  --header "Authorization: Bearer YOUR_API_KEY" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "source_country": "AE",
+    "receiver_country": "BR",
+    "payout_rail": "pix",
+    "amount": "100"
+  }'</code></pre>
+
+          <p>
+            The example illustrates the request
+            structure. It does not establish route
+            availability, applicable pricing,
+            or permitted transaction amounts.
+          </p>
+
+          <p>
+            The currency and financial meaning
+            of the requested amount are determined
+            by the applicable funding model and
+            pricing route.
+          </p>
+
+          <p>
+            See
+            <a href="/developers/coverage/">
+              Supported Markets
+            </a>
+            and
+            <a href="/developers/coverage/payment-methods.html">
+              Payment Methods
+            </a>
+            for financial coverage information.
+          </p>
+
+        </section>
+
+
+        <!-- Response -->
+
+        <section
+          class="card"
+          id="response"
+        >
+
+          <h2>Response</h2>
+
+          <p>
+            A successful response contains the
+            requested financial route information
+            and an array of indicative pricing options.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td><code>ok</code></td>
+                  <td>Boolean</td>
+                  <td>
+                    Indicates successful processing
+                    of the preview request.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>indicative</code></td>
+                  <td>Boolean</td>
+                  <td>
+                    Indicates that the returned
+                    pricing is informational.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>executable</code></td>
+                  <td>Boolean</td>
+                  <td>
+                    Indicates whether the response
+                    represents an executable quote.
+                    Pricing previews return false.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>pricing_authoritative</code></td>
+                  <td>Boolean</td>
+                  <td>
+                    Indicates that pricing is
+                    calculated through the UniBridge
+                    pricing pipeline. This does not
+                    make the preview binding.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>funding_mode</code></td>
+                  <td>String</td>
+                  <td>
+                    Applicable funding model:
+                    crypto or ramp.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>source_country</code></td>
+                  <td>String</td>
+                  <td>
+                    Normalized source country code.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>receiver_country</code></td>
+                  <td>String</td>
+                  <td>
+                    Normalized destination country code.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>payout_rail</code></td>
+                  <td>String</td>
+                  <td>
+                    Normalized requested
+                    payment method.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>requested_amount</code></td>
+                  <td>String</td>
+                  <td>
+                    Normalized requested
+                    decimal amount.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>options</code></td>
+                  <td>Array</td>
+                  <td>
+                    Returned indicative
+                    pricing options.
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Funding Models</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th scope="col">Value</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td><code>crypto</code></td>
+                  <td>
+                    Stablecoin-funded financial
+                    execution.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>ramp</code></td>
+                  <td>
+                    Fiat-funded financial execution
+                    involving conversion into a
+                    settlement asset.
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p>
+            The funding model is determined by
+            the authenticated integration configuration
+            rather than a request parameter.
+          </p>
+
+        </section>
+
+
+        <!-- Pricing Options -->
+
+        <section
+          class="card"
+          id="pricing-options"
+        >
+
+          <h2>Pricing Options</h2>
+
+          <p>
+            Each returned option describes an
+            indicative financial route, including
+            its settlement requirements, funding
+            amounts, payout amounts, fees, and
+            available limit validation.
+          </p>
+
+          <h3>Route and Settlement Information</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td><code>payout_rail</code></td>
+                  <td>
+                    Destination payment method.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>settlement_asset</code></td>
+                  <td>
+                    Settlement asset used by
+                    the pricing option.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>settlement_network</code></td>
+                  <td>
+                    Network associated with
+                    the settlement asset.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>settlement_currency</code></td>
+                  <td>
+                    Currency or asset in which
+                    execution settlement is expressed.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>amount_semantics</code></td>
+                  <td>
+                    Financial meaning of the
+                    requested amount for this option.
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Financial Amounts</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td><code>requested_amount</code></td>
+                  <td>
+                    Requested amount associated
+                    with the pricing option.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>requested_currency</code></td>
+                  <td>
+                    Currency of the requested
+                    amount, when available.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>funding_amount</code></td>
+                  <td>
+                    Indicative amount required
+                    from the funding party.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>funding_currency</code></td>
+                  <td>
+                    Currency or asset of the
+                    required funding amount.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>source_funding_amount</code></td>
+                  <td>
+                    Intermediate settlement asset
+                    amount associated with fiat
+                    funding, when applicable.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>source_funding_currency</code></td>
+                  <td>
+                    Asset associated with the
+                    intermediate funding amount.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>execution_funding_amount</code></td>
+                  <td>
+                    Settlement amount required
+                    for financial execution.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>execution_funding_currency</code></td>
+                  <td>
+                    Currency or asset of the
+                    execution funding amount.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>payout_amount</code></td>
+                  <td>
+                    Indicative recipient amount,
+                    when available.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>payout_currency</code></td>
+                  <td>
+                    Destination payout currency.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>payout_amount_status</code></td>
+                  <td>
+                    Availability status of the
+                    recipient payout amount.
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p>
+            The requested amount, funding amount,
+            execution funding amount, and payout
+            amount are distinct financial values.
+          </p>
+
+          <p>
+            Integrations must interpret each amount
+            together with its associated currency
+            and applicable amount semantics.
+          </p>
+
+          <p>
+            Financial amounts may be returned
+            as JSON numbers or decimal strings.
+            Integrations should use appropriate
+            decimal arithmetic when processing
+            monetary values.
+          </p>
+
+          <p>
+            Fields that are unavailable or not
+            applicable may contain null. A null
+            financial amount must not be interpreted
+            as zero.
+          </p>
+
+        </section>
+
+
+        <!-- Fees and Exchange Rates -->
+
+        <section
+          class="card"
+          id="fees"
+        >
+
+          <h2>Fees and Exchange Rates</h2>
+
+          <p>
+            Pricing options may include customer-visible
+            fees associated with financial execution
+            and, where applicable, fiat funding.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td><code>fees</code></td>
+                  <td>
+                    Customer-visible fees associated
+                    with execution pricing.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>funding_fees</code></td>
+                  <td>
+                    Customer-visible fees associated
+                    with funding pricing, where
+                    applicable.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>fx_rate</code></td>
+                  <td>
+                    Indicative execution exchange
+                    rate information, when available.
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Fee Object</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td><code>type</code></td>
+                  <td>
+                    Fee classification.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>amount</code></td>
+                  <td>
+                    Calculated fee amount.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>currency</code></td>
+                  <td>
+                    Currency or asset in which
+                    the fee is expressed.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>deducted_from</code></td>
+                  <td>
+                    Financial amount from which
+                    the fee is deducted.
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Exchange Rate Object</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td><code>value</code></td>
+                  <td>
+                    Indicative exchange rate.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>base_currency</code></td>
+                  <td>
+                    Base currency of the
+                    exchange rate.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>quote_currency</code></td>
+                  <td>
+                    Quote currency of the
+                    exchange rate.
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p>
+            Fees are expressed in their associated
+            currencies and must not be aggregated
+            across different currencies without
+            appropriate conversion.
+          </p>
+
+          <p>
+            Returned financial amounts reflect the
+            applicable pricing calculations.
+            Integrations must not automatically
+            deduct returned fees a second time
+            from those amounts.
+          </p>
+
+          <p>
+            Empty fee arrays do not necessarily
+            establish that a transaction has no
+            financial cost. Costs may also be
+            reflected in exchange rates or other
+            applicable pricing components.
+          </p>
+
+        </section>
+
+
+        <!-- Limit Validation -->
+
+        <section
+          class="card"
+          id="limit-validation"
+        >
+
+          <h2>Limit Validation</h2>
+
+          <p>
+            Each pricing option includes a
+            <code>route_limit_validation</code>
+            object describing available route-level
+            amount validation.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td><code>checked</code></td>
+                  <td>Boolean</td>
+                  <td>
+                    Indicates whether route-level
+                    limit validation was performed.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>ok</code></td>
+                  <td>Boolean or null</td>
+                  <td>
+                    Validation result, when available.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>code</code></td>
+                  <td>String or null</td>
+                  <td>
+                    Validation result or error code,
+                    when available.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>amount</code></td>
+                  <td>Amount or null</td>
+                  <td>
+                    Financial amount evaluated
+                    against the applicable limit.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>currency</code></td>
+                  <td>String or null</td>
+                  <td>
+                    Currency of the evaluated amount
+                    and applicable limits.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>min_amount</code></td>
+                  <td>Amount or null</td>
+                  <td>
+                    Applicable minimum amount,
+                    when available.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>max_amount</code></td>
+                  <td>Amount or null</td>
+                  <td>
+                    Applicable maximum amount,
+                    when available.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>amount_semantics</code></td>
+                  <td>String or null</td>
+                  <td>
+                    Amount basis used for
+                    limit validation.
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Validation Results</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th scope="col">checked</th>
+                  <th scope="col">ok</th>
+                  <th scope="col">Meaning</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td><code>true</code></td>
+                  <td><code>true</code></td>
+                  <td>
+                    The evaluated amount passed
+                    route-level limit validation.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>true</code></td>
+                  <td><code>false</code></td>
+                  <td>
+                    The evaluated amount did not
+                    pass route-level limit validation.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>true</code></td>
+                  <td><code>null</code></td>
+                  <td>
+                    Validation was reported as
+                    performed, but no definitive
+                    result is available.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>false</code></td>
+                  <td><code>null</code></td>
+                  <td>
+                    Route-level limit validation
+                    was not performed.
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <h3>Illustrative Validation Object</h3>
+
+          <pre><code class="language-json">{
+  "checked": false,
+  "ok": null,
+  "code": null,
+  "amount": null,
+  "currency": null,
+  "min_amount": null,
+  "max_amount": null,
+  "amount_semantics": null
+}</code></pre>
+
+          <p>
+            This example illustrates a response
+            without available route-level limit
+            validation. It does not represent
+            a specific financial route.
+          </p>
+
+          <p>
+            A successful preview response does
+            not establish that every returned
+            option has passed limit validation.
+          </p>
+
+          <p>
+            Missing limits and indeterminate
+            validation results must not be
+            interpreted as unrestricted amounts
+            or successful validation.
+          </p>
+
+          <p>
+            Route-level validation does not
+            establish compliance with all
+            organization-level, environment-level,
+            or execution requirements.
+          </p>
+
+          <p>
+            See
+            <a href="/developers/coverage/limits.html">
+              Transaction Limits
+            </a>
+            for additional guidance.
+          </p>
+
+        </section>
+
+
+        <!-- Pricing Behavior -->
+
+        <section
+          class="card"
+          id="pricing-behavior"
+        >
+
+          <h2>Pricing Behavior</h2>
+
+          <h3>Indicative and Non-Executable</h3>
+
+          <p>
+            Pricing previews are calculated using
+            the applicable UniBridge pricing pipeline
+            and integration context.
+          </p>
+
+          <p>
+            A pricing preview is not an executable
+            quote and does not reserve an exchange
+            rate or guarantee transaction acceptance.
+          </p>
+
+          <p>
+            Actual pricing may change due to
+            exchange rates, applicable fees,
+            operational availability, route selection,
+            and execution requirements.
+          </p>
+
+          <h3>Post-Funding Pricing</h3>
+
+          <p>
+            Some financial routes require additional
+            pricing information after funding.
+          </p>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td>
+                    <code>requires_post_funding_quote</code>
+                  </td>
+                  <td>
+                    Indicates whether the route
+                    requires an additional quote
+                    after funding.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>payout_amount_status</code></td>
+                  <td>
+                    Indicates the availability
+                    status of the payout amount.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>payout_amount</code></td>
+                  <td>
+                    May be null when the recipient
+                    amount cannot yet be determined.
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p>
+            When the payout amount status is
+            <code>unknown</code>, the preview
+            does not provide a determined
+            recipient amount.
+          </p>
+
+          <p>
+            Integrations must not present unavailable
+            recipient amounts as confirmed payouts.
+          </p>
+
+          <h3>Transaction Creation</h3>
+
+          <p>
+            Pricing Preview is an independent
+            informational endpoint. Its response
+            must not be submitted as an executable
+            transaction quote.
+          </p>
+
+          <p>
+            When the integration is ready to
+            initiate a transaction, use the
+            applicable transaction creation flow.
+            Pricing and execution requirements
+            are evaluated according to that flow.
+          </p>
+
+          <p>
+            The financial route ultimately selected
+            for execution may differ from a
+            previously returned pricing option.
+          </p>
+
+          <p>
+            See
+            <a href="/developers/api-reference/payouts.html">
+              Payouts API
+            </a>
+            for transaction creation guidance.
+          </p>
+
+        </section>
+
+
+        <!-- Error Handling -->
+
+        <section
+          class="card"
+          id="errors"
+        >
+
+          <h2>Error Handling</h2>
+
+          <p>
+            Pricing Preview requests may fail
+            because of invalid input, authentication
+            or authorization requirements, unavailable
+            financial routes, or pricing calculation
+            failures.
+          </p>
+
+          <h3>Request Validation</h3>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th scope="col">Error Code</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td><code>invalid_body</code></td>
+                  <td>
+                    The request body is not
+                    a valid JSON object.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>missing_source_country</code></td>
+                  <td>
+                    A source country was not supplied.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>missing_destination_country</code></td>
+                  <td>
+                    A receiver country was not supplied.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>missing_payout_rail</code></td>
+                  <td>
+                    A destination payment method
+                    was not supplied.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>invalid_amount</code></td>
+                  <td>
+                    The requested amount is invalid
+                    or uses unsupported precision.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>no_execution_routes_available</code></td>
+                  <td>
+                    No matching execution capability
+                    was found for the requested route.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>no_routes_available</code></td>
+                  <td>
+                    No financial route could be
+                    selected for pricing.
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p>
+            These codes describe validation and
+            route-selection conditions associated
+            with Pricing Preview. Public error
+            responses are subject to the applicable
+            API error-handling contract.
+          </p>
+
+          <p>
+            A route-level limit validation failure
+            may also be represented within a
+            successfully returned pricing option.
+            Integrations must inspect both the
+            overall response and the individual
+            validation results.
+          </p>
+
+          <p>
+            Do not automatically retry invalid
+            requests without correcting the
+            underlying input.
+          </p>
+
+          <p>
+            See
+            <a href="/developers/api-reference/errors.html">
+              API Errors
+            </a>
+            for authentication errors, HTTP status
+            handling, and retry guidance.
+          </p>
+
+        </section>
+
+
+        <!-- Related Resources -->
+
+        <section
+          class="card"
+          id="related-resources"
+        >
+
+          <h2>Related Resources</h2>
+
+          <ul>
+
+            <li>
+              <a href="/developers/api-reference/authentication.html">
+                Authentication
+              </a>
+            </li>
+
+            <li>
+              <a href="/developers/coverage/">
+                Supported Markets
+              </a>
+            </li>
+
+            <li>
+              <a href="/developers/coverage/currencies.html">
+                Currencies
+              </a>
+            </li>
+
+            <li>
+              <a href="/developers/coverage/payment-methods.html">
+                Payment Methods
+              </a>
+            </li>
+
+            <li>
+              <a href="/developers/coverage/settlement-assets.html">
+                Settlement Assets
+              </a>
+            </li>
+
+            <li>
+              <a href="/developers/coverage/limits.html">
+                Transaction Limits
+              </a>
+            </li>
+
+            <li>
+              <a href="/developers/api-reference/payouts.html">
+                Payouts API
+              </a>
+            </li>
+
+            <li>
+              <a href="/developers/getting-started/quickstart.html">
+                Quickstart
+              </a>
+            </li>
+
+          </ul>
+
+        </section>
+
+        <nav
+          class="pager"
+          data-developers-pager
+          aria-label="Previous and next documentation pages"
+          hidden
+        ></nav>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <footer class="developers-footer">
+
+    <div class="wrap footer-inner">
+
+      <span>
+        &copy; <span data-current-year></span>
+        UniBridge · Developer documentation
+      </span>
+
+      <nav
+        class="footer-links"
+        aria-label="Footer navigation"
+      >
+
+        <a href="/developers/">
+          Developers
+        </a>
+
+        <a href="/developers/guides/">
+          Guides
+        </a>
+
+        <a href="/">
+          UniBridge
+        </a>
+
+      </nav>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
