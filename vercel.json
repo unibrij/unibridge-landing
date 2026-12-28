@@ -1,7 +1,15 @@
+
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
+  "redirects": [
+    {
+      "source": "/partner-docs/:path*",
+      "destination": "/developers/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/connect",
