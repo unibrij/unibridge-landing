@@ -1434,7 +1434,8 @@ footer,
       visibility 0.2s ease;
   }
 
-  .docs-sidebar.is-open {
+  .docs-sidebar.is-open,
+  .developers-header + .docs-shell .docs-sidebar.is-open {
     transform: translateX(0);
     visibility: visible;
   }
