@@ -16,7 +16,8 @@ import {
 export function useConnectSession({
   isConnected,
   address,
-  writeDebug
+  writeDebug,
+  organizationSessionToken
 }) {
   const [
     connectSessionId,
@@ -64,7 +65,9 @@ export function useConnectSession({
             REQUIRED_CHAIN_ID,
 
           source:
-            "reown"
+            "reown",
+
+          organizationSessionToken
         });
 
       setConnectSessionId(
@@ -103,6 +106,7 @@ export function useConnectSession({
     isConnected,
     address,
     connectSessionWallet,
+    organizationSessionToken,
     writeDebug
   ]);
 
