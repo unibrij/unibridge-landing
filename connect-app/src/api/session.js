@@ -3,14 +3,16 @@
 import {
   API_BASE,
   assertOk,
-  parseJson
+  parseJson,
+  buildOrganizationCustomerHeaders
 } from "./client.js";
 
 
 export async function createConnectSession({
   walletAddress,
   chainId,
-  source = "reown"
+  source = "reown",
+  organizationSessionToken
 }) {
   const response =
     await fetch(
@@ -21,7 +23,11 @@ export async function createConnectSession({
 
         headers: {
           "Content-Type":
-            "application/json"
+            "application/json",
+
+          ...buildOrganizationCustomerHeaders(
+            organizationSessionToken
+          )
         },
 
         body:
