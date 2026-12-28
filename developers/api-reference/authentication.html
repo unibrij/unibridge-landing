@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,7 +12,7 @@
 
   <meta
     name="description"
-    content="Authenticate UniBridge Partner Execution API requests using environment-scoped API credentials."
+    content="Authenticate UniBridge integration requests using environment-scoped API credentials and organization customer sessions."
   >
 
   <title>Authentication | UniBridge API Reference</title>
@@ -214,6 +215,10 @@
             Authenticate Requests
           </a>
 
+          <a class="nav-link" href="#customer-sessions">
+            Customer Sessions
+          </a>
+
           <a class="nav-link" href="#scope">
             Credential Scope
           </a>
@@ -263,13 +268,22 @@
           <h1>Authentication</h1>
 
           <p>
-            Authenticate your integration using
-            API credentials issued for your
-            application and environment.
+            Authenticate your integration.
+            Connect your customers securely.
+          </p>
+
+          <p>
+            Use API credentials for server-side
+            requests and customer sessions for
+            supported customer-facing experiences.
           </p>
 
           <span class="tag">
             Bearer API Key
+          </span>
+
+          <span class="tag">
+            Customer Sessions
           </span>
 
         </div>
@@ -309,10 +323,10 @@
           <h2>Overview</h2>
 
           <p>
-            The UniBridge Partner Execution API
-            authenticates requests using API keys
-            associated with an organization,
-            application, and environment.
+            UniBridge authenticates Partner Execution
+            and organization customer integration
+            requests using API keys associated with
+            an organization, application, and environment.
           </p>
 
           <p>
@@ -321,19 +335,21 @@
           </p>
 
           <p>
-            Include your API key in the Authorization
-            header of each authenticated Partner
-            Execution API request.
+            For supported Hosted and Embedded experiences,
+            organization customer sessions carry your
+            existing customer context into the applicable
+            customer authentication flow.
           </p>
 
           <div class="note">
 
-            This authentication method applies to
-            the Partner Execution API.
+            API keys authenticate your integration.
+            Customer sessions carry customer context.
+            Customer authentication establishes the
+            authenticated customer identity.
 
-            Other UniBridge interfaces may have
-            different authentication requirements
-            or provide public access.
+            Use the mechanisms required by the
+            selected financial operation.
 
           </div>
 
@@ -432,7 +448,7 @@
 
           <p>
             The following example authenticates
-            a session resolution request using
+            a customer resolution request using
             an issued pilot API key.
           </p>
 
@@ -440,23 +456,23 @@
 
             <span class="method post">POST</span>
 
-            <code>/v2/integrations/execution/session/resolve</code>
+            <code>/v2/integrations/customers/resolve</code>
 
           </div>
 
           <pre><code class="language-curl">curl -X POST \
-  https://unibridge-v2-1066944028362.us-central1.run.app/v2/integrations/execution/session/resolve \
+  https://unibridge-v2-1066944028362.us-central1.run.app/v2/integrations/customers/resolve \
   -H "Authorization: Bearer YOUR_PILOT_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "session_id": "SESSION_ID"
+    "external_customer_id": "customer_001"
   }'</code></pre>
 
           <p>
             Replace <code>YOUR_PILOT_API_KEY</code>
             with your issued credential and
-            <code>SESSION_ID</code> with an existing
-            session accessible to your integration.
+            <code>customer_001</code> with your
+            existing customer identifier.
           </p>
 
           <p>
@@ -474,10 +490,207 @@
 
           </div>
 
+          <p>
+            Other UniBridge interfaces may have
+            different authentication requirements
+            or provide public access.
+          </p>
+
         </section>
 
 
-        <!-- 03 — Credential Scope -->
+        <!-- 03 — Customer Sessions -->
+
+        <section
+          class="card"
+          id="customer-sessions"
+        >
+
+          <h2>Customer Sessions</h2>
+
+          <p>
+            Use your existing customer identifier
+            to establish customer context for
+            supported customer-facing integrations.
+            UniBridge determines your organization
+            from your authenticated API credentials.
+          </p>
+
+          <h3 id="create-customer-session">
+            Create a Customer Session
+          </h3>
+
+          <div class="endpoint">
+
+            <span class="method post">POST</span>
+
+            <code>/v2/integrations/customers/session</code>
+
+          </div>
+
+          <h4>Request Headers</h4>
+
+          <pre><code class="language-http">Authorization: Bearer YOUR_API_KEY
+Content-Type: application/json</code></pre>
+
+          <h4>Request Body</h4>
+
+          <pre><code class="language-json">{
+  "external_customer_id": "customer_001"
+}</code></pre>
+
+          <p>
+            The <code>external_customer_id</code>
+            field is required and must be a stable,
+            non-empty string identifying your customer.
+          </p>
+
+          <h4>Example Response</h4>
+
+          <pre><code class="language-json">{
+  "ok": true,
+  "external_customer_id": "customer_001",
+  "customer_id": "cus_example",
+  "customer_session_token": "&lt;customer_session_token&gt;",
+  "expires_at": "2026-12-27T12:15:00.000Z",
+  "expires_in": 900
+}</code></pre>
+
+          <p>
+            Customer session creation includes customer
+            resolution. No separate registration or
+            resolution request is required beforehand.
+          </p>
+
+          <p>
+            The returned <code>customer_id</code>
+            identifies the resolved UniBridge customer.
+            The <code>customer_session_token</code>
+            carries the organization customer context.
+          </p>
+
+          <h3 id="resolve-customer">
+            Resolve a Customer (Optional)
+          </h3>
+
+          <div class="endpoint">
+
+            <span class="method post">POST</span>
+
+            <code>/v2/integrations/customers/resolve</code>
+
+          </div>
+
+          <p>
+            Use this endpoint to resolve your customer
+            without creating a customer session.
+            Send the same API authentication headers
+            and request body.
+          </p>
+
+          <h4>Example Response</h4>
+
+          <pre><code class="language-json">{
+  "ok": true,
+  "external_customer_id": "customer_001",
+  "customer_id": "cus_example",
+  "created": true
+}</code></pre>
+
+          <p>
+            The <code>created</code> field indicates
+            whether a new customer identity was created.
+            Repeated resolution within the same organization
+            returns the established customer association.
+          </p>
+
+          <h3 id="customer-session-header">
+            Customer Session Header
+          </h3>
+
+          <p>
+            Include the returned token in the applicable
+            customer-facing API request.
+          </p>
+
+          <pre><code class="language-http">X-UB-Customer-Session: &lt;customer_session_token&gt;</code></pre>
+
+          <p>
+            For operations using customer bearer
+            authentication, include both headers:
+          </p>
+
+          <pre><code class="language-http">Authorization: Bearer &lt;customer_access_token&gt;
+X-UB-Customer-Session: &lt;customer_session_token&gt;
+Content-Type: application/json</code></pre>
+
+          <p>
+            The customer bearer token is not your
+            organization API key. Wallet-based operations
+            continue to require their applicable wallet
+            authentication and signature verification.
+          </p>
+
+          <p>
+            Keep the existing request body.
+            The customer session token belongs in the
+            HTTP header, not the JSON payload.
+          </p>
+
+          <div class="note">
+
+            Customer sessions carry customer context.
+            They do not replace customer authentication,
+            wallet signature verification, KYC,
+            or transaction authorization.
+
+          </div>
+
+          <h3 id="session-expiration">
+            Session Expiration
+          </h3>
+
+          <p>
+            Customer session tokens are valid for
+            15 minutes (900 seconds).
+            Use <code>expires_at</code> to determine
+            expiration and <code>expires_in</code>
+            for the lifetime in seconds.
+          </p>
+
+          <p>
+            If a token expires before identity association
+            is completed, request a new customer session
+            using the same external customer identifier.
+            Follow the selected capability's continuation
+            requirements for existing financial operations.
+          </p>
+
+          <p>
+            Direct API Global Payouts requests use
+            <code>external_customer_id</code> in the
+            payout creation request. A separate customer
+            session is not required solely for that request.
+          </p>
+
+          <p>
+            For Hosted and Embedded experiences, use the
+            customer session handoff defined by the selected
+            integration. The HTTP header is not a browser
+            URL parameter or navigation contract.
+          </p>
+
+          <a
+            class="card-link"
+            href="/developers/integrations/customer-identity.html"
+          >
+            Customer Identity integration guide &rarr;
+          </a>
+
+        </section>
+
+
+        <!-- 04 — Credential Scope -->
 
         <section
           class="card"
@@ -556,6 +769,24 @@
 
           </div>
 
+          <h3>Customer Identity Scope</h3>
+
+          <p>
+            Organization customer identity is resolved
+            using the authenticated organization and
+            the supplied <code>external_customer_id</code>.
+            Identical identifiers in different organizations
+            do not establish a shared customer identity.
+          </p>
+
+          <p>
+            Do not supply an arbitrary
+            <code>organization_id</code> or internal
+            <code>customer_id</code> to assign ownership.
+            Existing partner-scoped identity contracts
+            remain applicable.
+          </p>
+
           <h3>Authentication and Authorization</h3>
 
           <p>
@@ -569,6 +800,13 @@
             environment permissions, corridor approvals,
             operational limits, and capability-specific
             requirements.
+          </p>
+
+          <p>
+            Customer identity association does not grant
+            unrestricted access to customer records or
+            financial operations belonging to another
+            organization.
           </p>
 
           <div class="note">
@@ -591,7 +829,7 @@
         </section>
 
 
-        <!-- 04 — Authentication Errors -->
+        <!-- 05 — Authentication Errors -->
 
         <section
           class="card"
@@ -718,22 +956,68 @@
 
           </div>
 
+          <h3>Customer Session Errors</h3>
+
+          <p>
+            Inspect the error returned by the selected
+            operation and correct the underlying issue.
+          </p>
+
+          <ul>
+
+            <li>
+              Invalid customer identifier:
+              supply a valid, non-empty identifier.
+            </li>
+
+            <li>
+              Invalid or expired session:
+              verify the token or request a new session
+              using the same customer identifier.
+            </li>
+
+            <li>
+              Customer authentication failure:
+              complete the applicable authentication flow.
+            </li>
+
+            <li>
+              Customer identity conflict:
+              review the intended customer association
+              without automatically reassigning or
+              merging existing identities.
+            </li>
+
+            <li>
+              Unauthorized operation:
+              review the customer context and
+              applicable operation permissions.
+            </li>
+
+          </ul>
+
+          <p>
+            Customer session errors follow the error
+            contract of the selected operation.
+          </p>
+
           <div class="note">
 
             Correct the underlying authentication
             or access issue before retrying
             the request.
 
-            Issuing a new API key does not
-            bypass environment or corridor
-            restrictions.
+            Issuing a new API key or customer session
+            does not bypass environment restrictions,
+            customer identity conflicts, or transaction
+            authorization.
 
           </div>
 
         </section>
 
 
-        <!-- 05 — Credential Security -->
+        <!-- 06 — Credential Security -->
 
         <section
           class="card"
@@ -792,6 +1076,45 @@
 
           </div>
 
+          <h3>Customer Session Security</h3>
+
+          <ul>
+
+            <li>
+              Create customer sessions from your
+              authenticated backend.
+            </li>
+
+            <li>
+              Resolve customer identifiers from trusted
+              application records and verify that the
+              authenticated application customer is
+              authorized to use the supplied identifier.
+            </li>
+
+            <li>
+              Treat customer session tokens as
+              sensitive temporary credentials.
+            </li>
+
+            <li>
+              Use the customer session handoff defined
+              by the selected integration.
+            </li>
+
+            <li>
+              Do not expose customer session tokens
+              in logs, analytics, or public URLs.
+            </li>
+
+            <li>
+              Respect session expiration and do not
+              reuse a token for a different customer
+              or authenticated identity.
+            </li>
+
+          </ul>
+
           <h3>Compromised Credentials</h3>
 
           <p>
@@ -799,6 +1122,14 @@
             been exposed, stop using the affected
             credential and arrange for its revocation
             and replacement.
+          </p>
+
+          <p>
+            If a customer session token has been exposed,
+            stop using it and assess the associated
+            customer and financial activity.
+            Creating a new session does not, by itself,
+            invalidate a previously issued token.
           </p>
 
           <p>
@@ -820,7 +1151,7 @@
 
         <nav
           class="pager"
-          data-developers-pager"
+          data-developers-pager
           aria-label="Previous and next documentation pages"
           hidden
         ></nav>
