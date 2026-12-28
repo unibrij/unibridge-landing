@@ -1,44 +1,174 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
+  <!-- Main website -->
+
   <url>
     <loc>https://unibrij.io/</loc>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>https://unibrij.io/pay</loc>
-    <priority>0.95</priority>
-  </url>
-
-  <url>
-    <loc>https://unibrij.io/partner-portal/</loc>
-    <priority>0.9</priority>
   </url>
 
   <url>
     <loc>https://unibrij.io/about/</loc>
-    <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://unibrij.io/privacy</loc>
-    <priority>0.6</priority>
+    <loc>https://unibrij.io/pay</loc>
   </url>
 
   <url>
-    <loc>https://unibrij.io/terms</loc>
-    <priority>0.6</priority>
+    <loc>https://unibrij.io/docs.html</loc>
+  </url>
+
+  <!-- Developer Platform -->
+
+  <url>
+    <loc>https://unibrij.io/developers/</loc>
+  </url>
+
+  <!-- Financial capabilities -->
+
+  <url>
+    <loc>https://unibrij.io/developers/payouts/</loc>
   </url>
 
   <url>
-    <loc>https://unibrij.io/legal</loc>
-    <priority>0.6</priority>
+    <loc>https://unibrij.io/developers/fiat-onramp/</loc>
   </url>
 
   <url>
-    <loc>https://unibrij.io/llms.txt</loc>
-    <priority>0.4</priority>
+    <loc>https://unibrij.io/developers/pis/</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/developers/receive/</loc>
+  </url>
+
+  <!-- Financial coverage -->
+
+  <url>
+    <loc>https://unibrij.io/developers/coverage/</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/developers/coverage/currencies.html</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/developers/coverage/payment-methods.html</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/developers/coverage/settlement-assets.html</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/developers/coverage/limits.html</loc>
+  </url>
+
+  <!-- Getting started -->
+
+  <url>
+    <loc>https://unibrij.io/developers/getting-started/quickstart.html</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/developers/getting-started/environments.html</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/developers/getting-started/operating-model.html</loc>
+  </url>
+
+  <!-- Integration options -->
+
+  <url>
+    <loc>https://unibrij.io/developers/integrations/hosted/</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/developers/integrations/embedded/</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/developers/integrations/api/</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/developers/integrations/branding.html</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/developers/integrations/customer-identity.html</loc>
+  </url>
+
+  <!-- API Reference -->
+
+  <url>
+    <loc>https://unibrij.io/developers/api-reference/</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/developers/api-reference/authentication.html</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/developers/api-reference/pricing-preview.html</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/developers/api-reference/funding.html</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/developers/api-reference/payouts.html</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/developers/api-reference/receive.html</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/developers/api-reference/status.html</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/developers/api-reference/errors.html</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/developers/api-reference/idempotency.html</loc>
+  </url>
+
+  <!-- Guides and resources -->
+
+  <url>
+    <loc>https://unibrij.io/developers/guides/</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/developers/resources/security.html</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/developers/testing/go-live.html</loc>
+  </url>
+
+  <!-- Legal and contact -->
+
+  <url>
+    <loc>https://unibrij.io/privacy.html</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/terms.html</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/legal.html</loc>
+  </url>
+
+  <url>
+    <loc>https://unibrij.io/contact.html</loc>
   </url>
 
 </urlset>
