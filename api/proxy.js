@@ -535,6 +535,12 @@ route authentication policy.
 
 Only endpoints explicitly marked as requiring
 Clerk authorization reject missing tokens here.
+
+Optional organization customer context is forwarded
+only alongside Authorization.
+
+The proxy does not validate organization sessions
+or bind customer identities. Core remains authoritative.
 --------------------------------------------------
 */
 
@@ -548,18 +554,47 @@ function attachClerkAuthorization({
       req
     );
 
+  const organizationSessionToken =
+    req.headers?.[
+      "x-ub-customer-session"
+    ] ??
+    req.headers?.[
+      "X-UB-Customer-Session"
+    ];
+
+  const hasOrganizationContext =
+    organizationSessionToken !== undefined &&
+    organizationSessionToken !== null;
+
   if (authorization) {
     headers.authorization =
       authorization;
   }
 
   if (
-    requiresClerkAuthorization(
-      endpoint
+    (
+      requiresClerkAuthorization(
+        endpoint
+      ) ||
+      hasOrganizationContext
     ) &&
     !authorization
   ) {
     return "missing_clerk_bearer_token";
+  }
+
+  if (hasOrganizationContext) {
+    if (
+      typeof organizationSessionToken !== "string" ||
+      !organizationSessionToken.trim()
+    ) {
+      return "invalid_organization_customer_session";
+    }
+
+    headers[
+      "x-ub-customer-session"
+    ] =
+      organizationSessionToken.trim();
   }
 
   return null;
