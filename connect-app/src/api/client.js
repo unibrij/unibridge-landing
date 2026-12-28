@@ -79,3 +79,37 @@ export function buildCustomerAuthHeaders(
       `Bearer ${normalizedAccessToken}`
   };
 }
+
+
+/**
+ * Optional organization customer context.
+ *
+ * The caller explicitly supplies the session token.
+ * Retail requests remain unchanged.
+ * Token validation and identity binding are
+ * handled exclusively by the backend.
+ */
+export function buildOrganizationCustomerHeaders(
+  organizationSessionToken
+) {
+  if (
+    organizationSessionToken === undefined ||
+    organizationSessionToken === null
+  ) {
+    return {};
+  }
+
+  if (
+    typeof organizationSessionToken !== "string" ||
+    !organizationSessionToken.trim()
+  ) {
+    throw new Error(
+      "invalid_organization_customer_session"
+    );
+  }
+
+  return {
+    "X-UB-Customer-Session":
+      organizationSessionToken.trim()
+  };
+}
