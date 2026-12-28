@@ -276,7 +276,7 @@
       display: grid;
 
       grid-template-columns:
-        repeat(3, minmax(0, 1fr));
+        repeat(4, minmax(0, 1fr));
 
       gap: 20px;
     }
@@ -494,21 +494,20 @@
     --------------------------------------------------
     */
 
-    @media (max-width: 900px) {
+    @media (max-width: 1000px) {
       .approach-grid {
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+
         gap: 16px;
       }
 
       .approach-card {
-        padding: 22px 20px;
+        padding: 24px 22px;
       }
     }
 
     @media (max-width: 760px) {
-      .approach-grid {
-        grid-template-columns: 1fr;
-      }
-
       .company-block {
         align-items: flex-start;
       }
@@ -557,6 +556,10 @@
 
       .section-header h2 {
         font-size: 28px;
+      }
+
+      .approach-grid {
+        grid-template-columns: 1fr;
       }
 
       .approach-card {
@@ -672,7 +675,8 @@
           <p>
             We believe expanding into new markets
             should not require rebuilding financial
-            infrastructure from the ground up.
+            infrastructure from the ground up or
+            committing to substantial fixed costs.
           </p>
 
         </div>
@@ -709,12 +713,13 @@
           <article class="approach-card">
 
             <h3>
-              Simplified integration
+              One integration
             </h3>
 
             <p>
-              One integration.
-              Multiple financial capabilities.
+              Access multiple financial capabilities
+              without building separate provider
+              integrations.
             </p>
 
           </article>
@@ -722,12 +727,28 @@
           <article class="approach-card">
 
             <h3>
-              Local access
+              Pay as you go
             </h3>
 
             <p>
-              Global reach through supported
-              local financial infrastructure.
+              No UniBridge setup fees or mandatory
+              subscriptions under our standard
+              pay-as-you-go model.
+              Pay for what you use.
+            </p>
+
+          </article>
+
+          <article class="approach-card">
+
+            <h3>
+              Local infrastructure
+            </h3>
+
+            <p>
+              Access established financial infrastructure
+              across supported markets without rebuilding
+              local connectivity.
             </p>
 
           </article>
@@ -739,8 +760,9 @@
             </h3>
 
             <p>
-              Clear operating boundaries and
-              coordinated financial workflows.
+              Coordinated financial workflows and
+              clearly defined operating
+              responsibilities.
             </p>
 
           </article>
