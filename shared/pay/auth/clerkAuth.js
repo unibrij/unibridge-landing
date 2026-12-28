@@ -335,12 +335,47 @@ export async function getFiatClerkToken() {
   return auth.token;
 }
 
-export async function buildClerkAuthorizationHeader() {
+
+/**
+ * Builds Clerk authentication headers with optional
+ * organization customer context supplied explicitly
+ * by the caller.
+ *
+ * Retail authentication remains unchanged.
+ * Organization session validation and identity
+ * binding are handled exclusively by the backend.
+ */
+export async function buildClerkAuthorizationHeader(
+  organizationSessionToken
+) {
+  const hasOrganizationContext =
+    organizationSessionToken !== undefined &&
+    organizationSessionToken !== null;
+
+  if (
+    hasOrganizationContext &&
+    (
+      typeof organizationSessionToken !== "string" ||
+      !organizationSessionToken.trim()
+    )
+  ) {
+    throw new Error(
+      "invalid_organization_customer_session"
+    );
+  }
+
   const token =
     await getFiatClerkToken();
 
   return {
     Authorization:
-      `Bearer ${token}`
+      `Bearer ${token}`,
+
+    ...(hasOrganizationContext
+      ? {
+          "X-UB-Customer-Session":
+            organizationSessionToken.trim()
+        }
+      : {})
   };
 }
