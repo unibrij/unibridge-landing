@@ -3,7 +3,8 @@
 import {
   API_BASE,
   assertOk,
-  parseJson
+  parseJson,
+  buildOrganizationCustomerHeaders
 } from "./client.js";
 
 
@@ -168,7 +169,8 @@ export async function submitAuthorization({
   payoutIntentId,
   message,
   nonce,
-  signature
+  signature,
+  organizationSessionToken
 }) {
   const response =
     await fetch(
@@ -179,7 +181,11 @@ export async function submitAuthorization({
 
         headers: {
           "Content-Type":
-            "application/json"
+            "application/json",
+
+          ...buildOrganizationCustomerHeaders(
+            organizationSessionToken
+          )
         },
 
         body:
