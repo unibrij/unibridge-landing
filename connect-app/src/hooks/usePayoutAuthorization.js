@@ -33,7 +33,8 @@ export function usePayoutAuthorization({
   address,
   walletClient,
   setWalletConfirmationPending,
-  writeDebug
+  writeDebug,
+  organizationSessionToken
 }) {
   const [
     payoutAccessToken,
@@ -210,7 +211,8 @@ export function usePayoutAuthorization({
 
           message,
           nonce,
-          signature
+          signature,
+          organizationSessionToken
         });
 
       const accessToken =
