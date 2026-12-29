@@ -1,0 +1,356 @@
+/* /partials/css/footer.css
+   UniBridge — Institutional Signature Footer
+   Shared by the public website and Developer Platform.
+   All selectors and brand tokens are local to .footer.
+*/
+
+.footer {
+  --footer-deep: #030e21;
+  --footer-line: rgba(215, 226, 255, .11);
+  --footer-link: #f2f6ff;
+  --footer-muted: #9fb2d0;
+  --footer-accent: #00D4AA;
+
+  --footer-light-x: 17%;
+  --footer-light-y: 18%;
+
+  position: relative;
+  background-color: var(--footer-deep);
+  background-image:
+    radial-gradient(
+      28% 36% at var(--footer-light-x) var(--footer-light-y),
+      rgba(155, 182, 218, .16) 0%,
+      rgba(84, 122, 174, .08) 42%,
+      transparent 76%
+    ),
+    radial-gradient(
+      52% 68% at var(--footer-light-x) var(--footer-light-y),
+      rgba(22, 66, 124, .46) 0%,
+      rgba(6, 26, 58, .72) 48%,
+      #030e21 88%
+    );
+
+  color: #ffffff;
+  border-top: 1px solid rgba(215, 226, 255, .14);
+  padding: 80px 24px 48px;
+}
+
+.footer,
+.footer *,
+.footer *::before,
+.footer *::after {
+  box-sizing: border-box;
+}
+
+.footer .footer-container {
+  width: 100%;
+  max-width: 1112px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  column-gap: 40px;
+  align-items: start;
+}
+
+/* Institutional brand zone */
+
+.footer .footer-logo {
+  grid-column: 1 / -1;
+  display: block;
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 0 52px;
+  opacity: 1;
+  filter: none;
+}
+
+/* Architectural navigation columns */
+
+.footer .footer-content {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
+  align-items: stretch;
+  padding-bottom: 64px;
+  border-bottom: 1px solid var(--footer-line);
+}
+
+.footer .footer-content > * {
+  min-width: 0;
+}
+
+.footer .footer-links {
+  padding-left: 24px;
+  border-left: 1px solid rgba(215, 226, 255, .1);
+}
+
+.footer .footer-links h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 24px;
+  color: var(--footer-accent);
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: .72rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.footer .footer-links h3::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 1.5px;
+  flex-shrink: 0;
+  background: var(--footer-accent);
+}
+
+.footer .footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer .footer-links li {
+  margin: 0 0 20px;
+}
+
+.footer .footer-links li:last-child {
+  margin-bottom: 0;
+}
+
+.footer .footer-links a,
+.footer .footer-product-pending {
+  display: inline-block;
+  color: var(--footer-link);
+  font-size: .98rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color .18s ease;
+}
+
+.footer .footer-links a:hover {
+  color: var(--footer-accent);
+}
+
+.footer .footer-product-pending {
+  color: rgba(242, 246, 255, .78);
+}
+
+.footer .footer-link-note {
+  display: block;
+  margin-top: 4px;
+  color: var(--footer-muted);
+  font-size: .85rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+/* Institutional legal base */
+
+.footer .footer-company-info {
+  grid-column: 1;
+  align-self: end;
+  min-width: 0;
+  margin: 32px 0 0;
+}
+
+.footer .footer-company-info .footer-app-company {
+  margin: 0 0 5px;
+  color: var(--footer-muted);
+  font-size: .8125rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.footer .footer-company-info .footer-app-copyright {
+  margin: 0;
+  color: rgba(159, 178, 208, .82);
+  font-size: .8125rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.footer .footer-bottom {
+  grid-column: 2;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 32px 0 0;
+}
+
+/* Social links */
+
+.footer .footer-social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer .footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  opacity: .78;
+  transition: opacity .2s ease;
+}
+
+.footer .footer-social a:hover {
+  opacity: 1;
+}
+
+.footer .footer-social img {
+  display: block;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+/* Legal links */
+
+.footer .footer-legal {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 26px;
+}
+
+.footer .footer-legal a {
+  color: var(--footer-muted);
+  font-size: .8125rem;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color .18s ease;
+}
+
+.footer .footer-legal a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer a:focus-visible {
+  outline: 2px solid var(--footer-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Responsive — Tablet */
+
+@media (max-width: 960px) {
+  .footer {
+    padding: 64px 24px 36px;
+  }
+
+  .footer .footer-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer .footer-logo {
+    width: 270px;
+    margin-bottom: 44px;
+  }
+
+  .footer .footer-content {
+    gap: 28px;
+    padding-bottom: 42px;
+  }
+
+  .footer .footer-links {
+    padding-left: 18px;
+  }
+
+  .footer .footer-company-info {
+    grid-column: 1 / -1;
+    margin-top: 26px;
+  }
+
+  .footer .footer-bottom {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+}
+
+/* Responsive — Mobile */
+
+@media (max-width: 640px) {
+  .footer {
+    --footer-light-x: 25%;
+    --footer-light-y: 10%;
+
+    padding: 48px 20px 32px;
+  }
+
+  .footer .footer-logo {
+    width: 240px;
+    margin-bottom: 36px;
+  }
+
+  .footer .footer-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 20px;
+    padding-bottom: 32px;
+  }
+
+  .footer .footer-content > .footer-links:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer .footer-links {
+    padding-left: 14px;
+  }
+
+  .footer .footer-links h3 {
+    margin-bottom: 18px;
+  }
+
+  .footer .footer-links li {
+    margin-bottom: 16px;
+  }
+
+  .footer .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .footer .footer-social a {
+    width: 40px;
+    height: 40px;
+  }
+
+  .footer .footer-legal {
+    gap: 22px;
+  }
+}
+
+@media (max-width: 360px) {
+  .footer .footer-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer .footer-links a,
+  .footer .footer-social a,
+  .footer .footer-legal a {
+    transition: none;
+  }
+}
