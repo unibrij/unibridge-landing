@@ -328,7 +328,14 @@ body {
 /* Proof before scale: preserve the original background asset and lifecycle. */
 .ub-home .trust-section {
   padding: var(--home-section-space) 0;
-  background: linear-gradient(180deg, rgba(8,36,71,.87), rgba(4,30,66,.94)), url("/unibridge-landing/images/trust-bg.png") center / cover no-repeat, var(--home-deep);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(8, 36, 71, .25),
+      rgba(4, 30, 66, .35)
+    ),
+    url("/unibridge-landing/images/trust-bg.png") center / cover no-repeat,
+    var(--home-deep);
   color: #fff;
 }
 .ub-home .trust-panel { position: relative; }
