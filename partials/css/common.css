@@ -1,11 +1,11 @@
-
 /* /partials/css/common.css
    UniBridge — Shared header & footer
-   Direction 2: Premium Financial Infrastructure
-   Compatible with the existing shared HTML partials and includes.js.
+   Premium Financial Infrastructure
+   Compatible with existing shared HTML partials and includes.js.
 */
 
-/* Shared tokens: preserve existing values for internal pages. */
+/* Shared tokens */
+
 :root {
   --navy: #003366;
   --navy-dark: #0b1230;
@@ -123,7 +123,7 @@
   color: var(--header-deep);
 }
 
-/* Desktop and mobile navigation are mutually exclusive. */
+/* Desktop and mobile navigation */
 
 .ub-site-header .nav-mobile-actions {
   display: none;
@@ -259,18 +259,38 @@ header:not(.ub-site-header) .nav-button:hover {
 
 /* =====================================
    Shared footer
-   Uses the existing footer HTML as-is.
+   Monolithic Editorial — Institutional Signature
 ===================================== */
 
 .footer {
-  --footer-deep: #040d21;
-  --footer-line: rgba(215, 226, 255, .14);
-  --footer-link: #e1e8f2;
-  --footer-muted: #afbdcf;
-  background: var(--footer-deep);
+  --footer-deep: #030e21;
+  --footer-line: rgba(215, 226, 255, .11);
+  --footer-link: #f2f6ff;
+  --footer-muted: #9fb2d0;
+
+  --footer-light-x: 17%;
+  --footer-light-y: 18%;
+
+  position: relative;
+  background-color: var(--footer-deep);
+
+  background-image:
+    radial-gradient(
+      28% 36% at var(--footer-light-x) var(--footer-light-y),
+      rgba(155, 182, 218, .16) 0%,
+      rgba(84, 122, 174, .08) 42%,
+      transparent 76%
+    ),
+    radial-gradient(
+      52% 68% at var(--footer-light-x) var(--footer-light-y),
+      rgba(22, 66, 124, .46) 0%,
+      rgba(6, 26, 58, .72) 48%,
+      #030e21 88%
+    );
+
   color: #ffffff;
-  border-top: 1px solid #15344b;
-  padding: 56px 24px 30px;
+  border-top: 1px solid rgba(215, 226, 255, .14);
+  padding: 80px 24px 48px;
 }
 
 .footer-container {
@@ -278,41 +298,66 @@ header:not(.ub-site-header) .nav-button:hover {
   max-width: 1112px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(180px, 1fr) minmax(0, 2.6fr);
+  grid-template-columns: minmax(0, 1fr) max-content;
   column-gap: 40px;
-  row-gap: 34px;
   align-items: start;
 }
 
+/* Institutional brand zone */
+
 .footer-logo {
+  grid-column: 1 / -1;
   display: block;
-  width: 240px;
+  width: 300px;
   max-width: 100%;
   height: auto;
-  margin: 0;
-  opacity: .96;
+  margin: 0 0 52px;
+  opacity: 1;
   filter: none;
 }
 
+/* Architectural navigation columns */
+
 .footer-content {
+  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-  align-items: start;
+  gap: 48px;
+  align-items: stretch;
+  padding-bottom: 64px;
+  border-bottom: 1px solid var(--footer-line);
 }
 
 .footer-content > * {
   min-width: 0;
 }
 
+.footer-links {
+  padding-left: 24px;
+  border-left: 1px solid rgba(215, 226, 255, .1);
+}
+
 .footer-links h3 {
-  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 24px;
   color: var(--teal);
-  font-size: 12px;
-  font-weight: 700;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: .72rem;
+  font-weight: 500;
   line-height: 1.4;
-  letter-spacing: .07em;
+  letter-spacing: .12em;
   text-transform: uppercase;
+}
+
+.footer-links h3::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 1.5px;
+  flex-shrink: 0;
+  background: var(--teal);
 }
 
 .footer-links ul {
@@ -322,7 +367,7 @@ header:not(.ub-site-header) .nav-button:hover {
 }
 
 .footer-links li {
-  margin: 0 0 12px;
+  margin: 0 0 20px;
 }
 
 .footer-links li:last-child {
@@ -331,74 +376,75 @@ header:not(.ub-site-header) .nav-button:hover {
 
 .footer-links a,
 .footer-product-pending {
+  display: inline-block;
   color: var(--footer-link);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.65;
+  font-size: .98rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -.01em;
   text-decoration: none;
   overflow-wrap: anywhere;
+  transition: color .18s ease;
 }
 
-.footer-links a:hover,
-.footer-legal a:hover {
-  color: #ffffff;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.footer-links a:hover {
+  color: var(--teal);
 }
 
 .footer-product-pending {
-  display: block;
+  color: rgba(242, 246, 255, .78);
 }
 
 .footer-link-note {
   display: block;
-  margin-top: 3px;
+  margin-top: 4px;
   color: var(--footer-muted);
-  font-size: 12px;
+  font-size: .85rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+/* Institutional legal base */
+
+.footer-company-info {
+  grid-column: 1;
+  align-self: end;
+  min-width: 0;
+  margin: 32px 0 0;
+}
+
+.footer-company-info .footer-app-company {
+  margin: 0 0 5px;
+  color: var(--footer-muted);
+  font-size: .8125rem;
   font-weight: 400;
   line-height: 1.5;
 }
 
-/* Company registration and copyright remain full-width. */
-
-.footer-company-info {
-  grid-column: 1 / -1;
-  min-width: 0;
-  margin: 0;
-  padding-top: 22px;
-  border-top: 1px solid var(--footer-line);
-}
-
-.footer-company-info .footer-app-company {
-  margin: 0 0 6px;
-  color: var(--footer-muted);
-  font-weight: 400;
-  font-size: 12px;
-  line-height: 1.7;
-}
-
 .footer-company-info .footer-app-copyright {
   margin: 0;
-  color: var(--footer-muted);
+  color: rgba(159, 178, 208, .82);
+  font-size: .8125rem;
   font-weight: 400;
-  font-size: 12px;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 .footer-bottom {
-  grid-column: 1 / -1;
+  grid-column: 2;
+  align-self: end;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 24px;
-  margin: -14px 0 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 32px 0 0;
 }
+
+/* Social links */
 
 .footer-social {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .footer-social a {
@@ -408,7 +454,7 @@ header:not(.ub-site-header) .nav-button:hover {
   width: 32px;
   height: 32px;
   border-radius: 4px;
-  opacity: .85;
+  opacity: .78;
   transition: opacity .2s ease;
 }
 
@@ -418,24 +464,33 @@ header:not(.ub-site-header) .nav-button:hover {
 
 .footer-social img {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   object-fit: contain;
   filter: brightness(0) invert(1);
 }
+
+/* Legal links */
 
 .footer-legal {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 26px;
 }
 
 .footer-legal a {
   color: var(--footer-muted);
-  font-size: 13px;
+  font-size: .8125rem;
   line-height: 1.5;
   text-decoration: none;
+  transition: color .18s ease;
+}
+
+.footer-legal a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .footer a:focus-visible {
@@ -482,23 +537,45 @@ header:not(.ub-site-header) .nav-button:hover {
     font-size: 12px;
   }
 
+  .footer {
+    padding: 64px 24px 36px;
+  }
+
   .footer-container {
-    grid-template-columns: 1fr;
-    gap: 26px;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .footer-logo {
-    width: 220px;
+    width: 270px;
+    margin-bottom: 44px;
   }
 
   .footer-content {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 28px;
+    padding-bottom: 42px;
+  }
+
+  .footer-links {
+    padding-left: 18px;
+  }
+
+  .footer-company-info {
+    grid-column: 1 / -1;
+    margin-top: 26px;
+  }
+
+  .footer-bottom {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-top: 20px;
   }
 }
 
 @media (max-width: 900px) {
-  /* Legacy header only. */
+  /* Legacy header only */
 
   header:not(.ub-site-header) .navbar {
     flex-direction: column;
@@ -539,33 +616,52 @@ header:not(.ub-site-header) .nav-button:hover {
   }
 
   .footer {
-    padding: 42px 20px 28px;
+    --footer-light-x: 25%;
+    --footer-light-y: 10%;
+
+    padding: 48px 20px 32px;
   }
 
   .footer-logo {
-    width: 205px;
+    width: 240px;
+    margin-bottom: 36px;
   }
 
   .footer-content {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 26px 20px;
+    gap: 32px 20px;
+    padding-bottom: 32px;
+  }
+
+  .footer-content > .footer-links:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer-links {
+    padding-left: 14px;
   }
 
   .footer-links h3 {
-    margin-bottom: 12px;
+    margin-bottom: 18px;
   }
 
-  .footer-company-info {
-    padding-top: 20px;
+  .footer-links li {
+    margin-bottom: 16px;
   }
 
   .footer-bottom {
-    gap: 18px;
-    margin-top: -8px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .footer-social a {
+    width: 40px;
+    height: 40px;
   }
 
   .footer-legal {
-    gap: 16px;
+    gap: 22px;
   }
 }
 
@@ -586,6 +682,10 @@ header:not(.ub-site-header) .nav-button:hover {
     padding: 9px 10px;
     font-size: 11px;
   }
+
+  .footer-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* =====================================
@@ -595,7 +695,9 @@ header:not(.ub-site-header) .nav-button:hover {
 @media (prefers-reduced-motion: reduce) {
   .ub-site-header .nav-link,
   .ub-site-header .nav-button,
-  .footer-social a {
+  .footer-links a,
+  .footer-social a,
+  .footer-legal a {
     transition: none;
   }
 }
