@@ -1748,6 +1748,17 @@ body {
 
       elements.forEach((el) => {
         const fullText = el.getAttribute("data-typewriter");
+
+if (
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+  !("IntersectionObserver" in window)
+) {
+  el.textContent = fullText;
+  el.classList.add("is-complete");
+  return;
+}
+
+el.textContent = "";
         let started = false;
 
         function typeText() {
