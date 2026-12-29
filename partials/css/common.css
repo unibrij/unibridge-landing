@@ -1,10 +1,11 @@
-/* /partials/css/common.css */
 
-/* ================================
-   UniBridge Common CSS
-   Shared header + footer only
-================================ */
+/* /partials/css/common.css
+   UniBridge — Shared header & footer
+   Direction 2: Premium Financial Infrastructure
+   Compatible with the existing shared HTML partials and includes.js.
+*/
 
+/* Shared tokens: preserve existing values for internal pages. */
 :root {
   --navy: #003366;
   --navy-dark: #0b1230;
@@ -22,10 +23,6 @@
   box-sizing: border-box;
 }
 
-/* ================================
-   Shared container
-================================ */
-
 .container {
   width: 100%;
   max-width: 1200px;
@@ -33,105 +30,274 @@
   padding: 0 20px;
 }
 
-/* ================================
-   Header
-================================ */
+/* =====================================
+   Shared header
+===================================== */
 
-header {
+.ub-site-header {
+  --header-deep: #041e42;
+  --header-border: #dfe5ed;
+  --header-accent: #006c55;
+  position: relative;
+  z-index: 20;
+  background: #ffffff;
+  border-bottom: 1px solid var(--header-border);
+}
+
+.ub-site-header .container {
+  max-width: 1160px;
+  padding: 0 24px;
+}
+
+.ub-site-header .navbar {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  min-height: 72px;
+  padding: 12px 0;
+}
+
+.ub-site-header .nav-brand {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.ub-site-header .nav-logo {
+  display: block;
+  width: 250px;
+  max-width: 100%;
+  height: auto;
+  max-height: 54px;
+  object-fit: contain;
+}
+
+.ub-site-header .nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.2vw, 30px);
+  flex: 0 0 auto;
+}
+
+.ub-site-header .nav-link {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .18s ease;
+}
+
+.ub-site-header .nav-link:hover {
+  color: var(--header-accent);
+}
+
+.ub-site-header .nav-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 11px 18px;
+  border: 1px solid var(--teal);
+  border-radius: 6px;
+  background: var(--teal);
+  color: var(--header-deep);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color .18s ease, border-color .18s ease;
+}
+
+.ub-site-header .nav-button:hover {
+  background: var(--teal-hover);
+  border-color: var(--teal-hover);
+  color: var(--header-deep);
+}
+
+/* Desktop and mobile navigation are mutually exclusive. */
+
+.ub-site-header .nav-mobile-actions {
+  display: none;
+}
+
+.ub-site-header .nav-menu-toggle {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--header-border);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--header-deep);
+  cursor: pointer;
+  list-style: none;
+}
+
+.ub-site-header .nav-menu-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.ub-site-header .nav-menu-toggle::marker {
+  content: "";
+}
+
+.ub-site-header .nav-mobile-menu {
+  position: static;
+}
+
+.ub-site-header .nav-mobile-menu[open] .nav-menu-toggle {
+  background: var(--bg);
+  border-color: var(--header-accent);
+  color: var(--header-accent);
+}
+
+.ub-site-header .nav-mobile-menu:not([open]) > .nav-mobile-drawer {
+  display: none;
+}
+
+.ub-site-header .nav-mobile-drawer {
+  position: absolute;
+  top: calc(100% + 1px);
+  right: 0;
+  left: 0;
+  z-index: 100;
+  padding: 8px;
+  border: 1px solid var(--header-border);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(4, 30, 66, .12);
+}
+
+.ub-site-header .nav-mobile-drawer .nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 12px;
+  border-radius: 4px;
+  white-space: normal;
+}
+
+.ub-site-header .nav-mobile-drawer .nav-link:hover {
+  background: #f2faf7;
+}
+
+.ub-site-header a:focus-visible,
+.ub-site-header summary:focus-visible {
+  outline: 2px solid var(--header-accent);
+  outline-offset: 4px;
+}
+
+/* =====================================
+   Legacy header compatibility
+===================================== */
+
+header:not(.ub-site-header) {
   background: #ffffff;
   position: relative;
   z-index: 20;
 }
 
-.navbar {
+header:not(.ub-site-header) .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 24px 0;
 }
 
-.nav-logo {
+header:not(.ub-site-header) .nav-logo {
+  display: block;
   width: 290px;
   height: auto;
   max-height: 64px;
   object-fit: contain;
-  display: block;
 }
 
-.nav-links {
+header:not(.ub-site-header) .nav-links {
   display: flex;
   gap: 32px;
   align-items: center;
 }
 
-.nav-link {
+header:not(.ub-site-header) .nav-link {
   color: var(--text);
   text-decoration: none;
   font-weight: 500;
   font-size: 16px;
-  transition: color 0.25s ease;
   white-space: nowrap;
 }
 
-.nav-link:hover {
+header:not(.ub-site-header) .nav-link:hover {
   color: var(--teal-dark);
-  text-decoration: none;
 }
 
-.nav-button {
-  background: var(--teal);
-  color: var(--navy);
+header:not(.ub-site-header) .nav-button {
+  display: inline-block;
   padding: 12px 24px;
   border-radius: 6px;
-  font-weight: 650;
-  transition: all 0.25s ease;
+  background: var(--teal);
+  color: var(--navy);
   font-size: 16px;
+  font-weight: 650;
   text-decoration: none;
-  display: inline-block;
   white-space: nowrap;
 }
 
-.nav-button:hover {
+header:not(.ub-site-header) .nav-button:hover {
   background: var(--teal-hover);
-  color: var(--navy);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 212, 170, 0.3);
-  text-decoration: none;
 }
 
-/* ================================
-   Footer
-================================ */
+/* =====================================
+   Shared footer
+   Uses the existing footer HTML as-is.
+===================================== */
 
 .footer {
-  background: var(--navy-dark);
+  --footer-deep: #040d21;
+  --footer-line: rgba(215, 226, 255, .14);
+  --footer-link: #e1e8f2;
+  --footer-muted: #afbdcf;
+  background: var(--footer-deep);
   color: #ffffff;
-  padding: 64px 48px 36px;
+  border-top: 1px solid #15344b;
+  padding: 56px 24px 30px;
 }
 
 .footer-container {
-  max-width: 1120px;
+  width: 100%;
+  max-width: 1112px;
   margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 2.6fr);
+  column-gap: 40px;
+  row-gap: 34px;
+  align-items: start;
 }
 
 .footer-logo {
+  display: block;
   width: 240px;
   max-width: 100%;
   height: auto;
-  margin-bottom: 36px;
-  display: block;
-  opacity: 0.94;
+  margin: 0;
+  opacity: .96;
   filter: none;
 }
-
-/* ================================
-   Footer — Layout
-================================ */
 
 .footer-content {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 48px;
+  gap: 28px;
   align-items: start;
 }
 
@@ -139,16 +305,14 @@ header {
   min-width: 0;
 }
 
-/* ================================
-   Footer — Navigation
-================================ */
-
 .footer-links h3 {
-  margin: 0 0 20px;
+  margin: 0 0 16px;
   color: var(--teal);
-  font-size: 15px;
-  line-height: 1.2;
+  font-size: 12px;
   font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .07em;
+  text-transform: uppercase;
 }
 
 .footer-links ul {
@@ -158,7 +322,7 @@ header {
 }
 
 .footer-links li {
-  margin-bottom: 13px;
+  margin: 0 0 12px;
 }
 
 .footer-links li:last-child {
@@ -167,27 +331,20 @@ header {
 
 .footer-links a,
 .footer-product-pending {
-  color: rgba(255, 255, 255, 0.84);
-  font-size: 15px;
-  line-height: 1.55;
+  color: var(--footer-link);
+  font-size: 14px;
   font-weight: 500;
+  line-height: 1.65;
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
-.footer-links a:hover {
+.footer-links a:hover,
+.footer-legal a:hover {
   color: #ffffff;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-
-.footer-links a:focus-visible {
-  outline: 2px solid var(--teal);
-  outline-offset: 4px;
-  border-radius: 2px;
-}
-
-/* ================================
-   Footer — Upcoming products
-================================ */
 
 .footer-product-pending {
   display: block;
@@ -195,216 +352,250 @@ header {
 
 .footer-link-note {
   display: block;
-  margin-top: 4px;
-
-  color: rgba(255, 255, 255, 0.58);
+  margin-top: 3px;
+  color: var(--footer-muted);
   font-size: 12px;
-  line-height: 1.5;
   font-weight: 400;
+  line-height: 1.5;
 }
 
-/* ================================
-   Footer — Company information
-================================ */
+/* Company registration and copyright remain full-width. */
 
 .footer-company-info {
-  margin-top: 36px;
-  padding-top: 24px;
-
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--footer-line);
 }
 
 .footer-company-info .footer-app-company {
-  margin: 0 0 8px;
-
-  color: rgba(255, 255, 255, 0.68);
+  margin: 0 0 6px;
+  color: var(--footer-muted);
+  font-weight: 400;
   font-size: 12px;
   line-height: 1.7;
-  font-weight: 400;
 }
 
 .footer-company-info .footer-app-copyright {
   margin: 0;
-
-  color: rgba(255, 255, 255, 0.58);
+  color: var(--footer-muted);
+  font-weight: 400;
   font-size: 12px;
   line-height: 1.6;
-  font-weight: 400;
 }
 
-/* ================================
-   Footer — Bottom
-================================ */
-
 .footer-bottom {
-  margin-top: 24px;
-
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 32px;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: -14px 0 0;
 }
-
-/* ================================
-   Footer — Social
-================================ */
 
 .footer-social {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
 }
 
 .footer-social a {
   display: inline-flex;
-  width: 22px;
-  height: 22px;
   align-items: center;
   justify-content: center;
-  opacity: 0.72;
-
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  opacity: .85;
+  transition: opacity .2s ease;
 }
 
 .footer-social a:hover {
   opacity: 1;
-  transform: translateY(-1px);
 }
 
 .footer-social img {
-  width: 22px;
-  height: 22px;
+  display: block;
+  width: 20px;
+  height: 20px;
   object-fit: contain;
   filter: brightness(0) invert(1);
 }
 
-/* ================================
-   Footer — Legal
-================================ */
-
 .footer-legal {
   display: flex;
   align-items: center;
-  gap: 28px;
   flex-wrap: wrap;
+  gap: 24px;
 }
 
 .footer-legal a {
-  color: rgba(255, 255, 255, 0.68);
-  font-size: 14px;
+  color: var(--footer-muted);
+  font-size: 13px;
   line-height: 1.5;
   text-decoration: none;
 }
 
-.footer-legal a:hover {
-  color: #ffffff;
-  text-decoration: none;
+.footer a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-/* ================================
+/* =====================================
    Responsive — Tablet
-================================ */
+===================================== */
+
+@media (max-width: 960px) {
+  .ub-site-header .navbar {
+    gap: 12px;
+    min-height: 64px;
+    padding: 10px 0;
+  }
+
+  .ub-site-header .nav-links {
+    display: none;
+  }
+
+  .ub-site-header .nav-brand {
+    flex: 1 1 150px;
+    max-width: 220px;
+  }
+
+  .ub-site-header .nav-logo {
+    width: 100%;
+    max-height: 48px;
+  }
+
+  .ub-site-header .nav-mobile-actions {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 8px;
+  }
+
+  .ub-site-header .nav-mobile-actions .nav-button {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .footer-logo {
+    width: 220px;
+  }
+
+  .footer-content {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+}
 
 @media (max-width: 900px) {
+  /* Legacy header only. */
 
-  .navbar {
+  header:not(.ub-site-header) .navbar {
     flex-direction: column;
     gap: 18px;
     padding: 24px 0 22px;
   }
 
-  .nav-logo {
+  header:not(.ub-site-header) .nav-logo {
     width: 235px;
-    height: auto;
     max-height: 54px;
   }
 
-  .nav-links {
+  header:not(.ub-site-header) .nav-links {
     display: none;
-  }
-
-  .footer {
-    padding: 56px 28px 36px;
-  }
-
-  .footer-logo {
-    width: 220px;
-    margin-bottom: 32px;
-  }
-
-  .footer-content {
-    gap: 28px;
-  }
-
-  .footer-company-info {
-    margin-top: 32px;
-    padding-top: 22px;
   }
 }
 
-/* ================================
+/* =====================================
    Responsive — Mobile
-================================ */
+===================================== */
 
 @media (max-width: 640px) {
-
   .container {
     padding: 0 18px;
   }
 
-  .nav-logo {
+  .ub-site-header .container {
+    padding: 0 16px;
+  }
+
+  .ub-site-header .nav-brand {
+    max-width: 170px;
+  }
+
+  header:not(.ub-site-header) .nav-logo {
     width: 210px;
-    height: auto;
     max-height: 48px;
   }
 
   .footer {
-    padding: 44px 22px 32px;
+    padding: 42px 20px 28px;
   }
 
   .footer-logo {
     width: 205px;
-    margin-bottom: 30px;
   }
 
   .footer-content {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 20px;
+    gap: 26px 20px;
   }
 
   .footer-links h3 {
-    margin-bottom: 16px;
-  }
-
-  .footer-links a,
-  .footer-product-pending {
-    font-size: 14px;
+    margin-bottom: 12px;
   }
 
   .footer-company-info {
-    margin-top: 28px;
     padding-top: 20px;
   }
 
-  .footer-company-info .footer-app-company,
-  .footer-company-info .footer-app-copyright {
-    font-size: 11px;
-  }
-
   .footer-bottom {
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 20px;
-    margin-top: 22px;
+    gap: 18px;
+    margin-top: -8px;
   }
 
   .footer-legal {
-    gap: 18px;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .ub-site-header .container {
+    padding: 0 12px;
   }
 
-  .footer-legal a {
-    font-size: 13px;
+  .ub-site-header .navbar {
+    gap: 8px;
+  }
+
+  .ub-site-header .nav-mobile-actions {
+    gap: 6px;
+  }
+
+  .ub-site-header .nav-mobile-actions .nav-button {
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+}
+
+/* =====================================
+   Accessibility — Reduced motion
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ub-site-header .nav-link,
+  .ub-site-header .nav-button,
+  .footer-social a {
+    transition: none;
   }
 }
