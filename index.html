@@ -713,6 +713,82 @@ body {
 @media (max-width: 768px) { .contact-container { grid-template-columns: 1fr; gap: 50px; } }
 @media (max-width: 640px) { .contact-section { padding: 72px 18px 82px; } .contact-form { padding: 24px; border-radius: 18px; } }
 @media (max-width: 480px) { .container { padding: 0 18px; } }
+
+    /* UniBridge — Twin-Canyon & Orbital Blade */
+
+.ub-home .hero-section {
+  background: radial-gradient(
+    54% 76% at 73% 50%,
+    rgba(16, 56, 110, .55) 0%,
+    rgba(4, 30, 66, .92) 56%,
+    #03152e 100%
+  ) #fff;
+}
+
+.ub-home .ub-hero-sculpture {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: clamp(300px, 35.2vw, 450px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ub-home .ub-hero-sculpture svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ub-home .ub-orbital-sheen {
+  stroke-dasharray: 22 78;
+  animation: ub-orbital-sweep 10s
+    cubic-bezier(.45, 0, .55, 1) infinite;
+}
+
+@keyframes ub-orbital-sweep {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+
+  50% {
+    opacity: .9;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+/* Responsive — Tablet & Mobile */
+
+@media (max-width: 900px) {
+  .ub-home .ub-hero-sculpture {
+    height: clamp(245px, 74vw, 320px);
+  }
+
+  .ub-home .hero-section {
+    background: radial-gradient(
+      75% 48% at 50% 76%,
+      rgba(16, 56, 110, .55) 0%,
+      rgba(4, 30, 66, .92) 56%,
+      #03152e 100%
+    ) #fff;
+  }
+}
+
+/* Accessibility — Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .ub-home .ub-orbital-sheen {
+    animation: none;
+    opacity: 0;
+  }
+}
   </style>
 </head>
 
