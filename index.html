@@ -758,22 +758,198 @@ body {
             </div>
           </div>
 
-          <div class="hero-video-container fade-in">
-            <video
-  class="video-bg"
-  autoplay
-  loop
-  muted
-  playsinline
-  preload="metadata"
->
-  <source
-    src="/public/icons/social/unibridge-hero-loop.mp4"
-    type="video/mp4"
-  />
-</video>
-            <div data-testid="video-overlay" class="video-overlay"></div>
-          </div>
+          <div class="ub-hero-sculpture" aria-hidden="true">
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 500 450"
+    fill="none"
+    focusable="false"
+  >
+    <defs>
+      <radialGradient
+        id="ub-hero-ex1Aura"
+        cx="50%"
+        cy="50%"
+        r="50%"
+      >
+        <stop offset="0%" stop-color="#00D4AA" stop-opacity="0.16"/>
+        <stop offset="48%" stop-color="#0B2E59" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#041E42" stop-opacity="0"/>
+      </radialGradient>
+
+      <linearGradient
+        id="ub-hero-silverFace"
+        x1="0%"
+        y1="0%"
+        x2="100%"
+        y2="100%"
+      >
+        <stop offset="0%" stop-color="#DCE5F2"/>
+        <stop offset="28%" stop-color="#8DA3C4"/>
+        <stop offset="68%" stop-color="#1E4170"/>
+        <stop offset="100%" stop-color="#071936"/>
+      </linearGradient>
+
+      <linearGradient
+        id="ub-hero-obsidianFace"
+        x1="0%"
+        y1="0%"
+        x2="100%"
+        y2="100%"
+      >
+        <stop offset="0%" stop-color="#13386B"/>
+        <stop offset="55%" stop-color="#071B3B"/>
+        <stop offset="100%" stop-color="#020B1C"/>
+      </linearGradient>
+
+      <linearGradient
+        id="ub-hero-bevelSide"
+        x1="0%"
+        y1="0%"
+        x2="0%"
+        y2="100%"
+      >
+        <stop offset="0%" stop-color="#F2F6FC" stop-opacity="0.85"/>
+        <stop offset="100%" stop-color="#284A7A" stop-opacity="0.9"/>
+      </linearGradient>
+
+      <linearGradient
+        id="ub-hero-bladeGrad"
+        x1="0%"
+        y1="0%"
+        x2="100%"
+        y2="100%"
+      >
+        <stop offset="0%" stop-color="#9EB3D4"/>
+        <stop offset="45%" stop-color="#00D4AA"/>
+        <stop offset="100%" stop-color="#EBF4FA"/>
+      </linearGradient>
+
+      <filter
+        id="ub-hero-monolithShadow"
+        x="-80%"
+        y="-30%"
+        width="260%"
+        height="175%"
+      >
+        <feDropShadow
+          dx="0"
+          dy="22"
+          stdDeviation="18"
+          flood-color="#010714"
+          flood-opacity="0.65"
+        />
+      </filter>
+    </defs>
+
+    <!-- Ambient architectural halo -->
+    <circle
+      cx="252"
+      cy="224"
+      r="185"
+      fill="url(#ub-hero-ex1Aura)"
+    />
+
+    <!-- Rear orbital loop -->
+    <path
+      d="M126 160 C166 96, 326 84, 396 144 C424 168, 412 204, 376 226"
+      stroke="rgba(200, 212, 232, 0.28)"
+      stroke-width="4"
+      stroke-linecap="round"
+    />
+
+    <!-- Right monolith -->
+    <g filter="url(#ub-hero-monolithShadow)">
+      <path
+        d="M276 92 L352 46 V324 L276 374 Z"
+        fill="url(#ub-hero-obsidianFace)"
+      />
+
+      <path
+        d="M262 100 L276 92 V374 L262 364 Z"
+        fill="#0B2752"
+      />
+
+      <polyline
+        points="262,100 276,92 352,46"
+        stroke="rgba(235, 242, 252, 0.72)"
+        stroke-width="1.6"
+        fill="none"
+      />
+
+      <line
+        x1="276"
+        y1="92"
+        x2="276"
+        y2="374"
+        stroke="rgba(215, 226, 255, 0.24)"
+        stroke-width="1"
+      />
+    </g>
+
+    <!-- Central orbital ribbon -->
+    <path
+      d="M376 226 C332 252, 256 268, 198 258"
+      stroke="url(#ub-hero-bladeGrad)"
+      stroke-width="6"
+      stroke-linecap="round"
+    />
+
+    <!-- Left monolith -->
+    <g filter="url(#ub-hero-monolithShadow)">
+      <path
+        d="M148 46 L224 92 V374 L148 324 Z"
+        fill="url(#ub-hero-silverFace)"
+      />
+
+      <path
+        d="M224 92 L238 100 V364 L224 374 Z"
+        fill="#0A2247"
+      />
+
+      <polyline
+        points="148,46 224,92 238,100"
+        stroke="#FFFFFF"
+        stroke-width="1.8"
+        stroke-opacity="0.85"
+        fill="none"
+      />
+
+      <line
+        x1="148"
+        y1="46"
+        x2="148"
+        y2="324"
+        stroke="rgba(255, 255, 255, 0.55)"
+        stroke-width="1.4"
+      />
+    </g>
+
+    <!-- Front orbital blade -->
+    <path
+      d="M126 160 C82 222, 146 292, 268 296 C348 298, 410 264, 414 218"
+      stroke="rgba(0, 212, 170, 0.22)"
+      stroke-width="12"
+      stroke-linecap="round"
+    />
+
+    <path
+      d="M126 160 C82 222, 146 292, 268 296 C348 298, 410 264, 414 218"
+      stroke="url(#ub-hero-bladeGrad)"
+      stroke-width="4.5"
+      stroke-linecap="round"
+    />
+
+    <path
+      d="M126 160 C82 222, 146 292, 268 296 C348 298, 410 264, 414 218"
+      stroke="#FFFFFF"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      class="ub-orbital-sheen"
+      pathLength="100"
+    />
+  </svg>
+</div>
         </div>
       </div>
     </section>
