@@ -325,26 +325,138 @@ body {
 .ub-home .solution-card h3 { margin: 0 0 9px; font-size: 1.06rem; }
 .ub-home .solution-card p { color: var(--home-muted); font-size: .94rem; line-height: 1.65; }
 
-/* Proof before scale: preserve the original background asset and lifecycle. */
+
+/* Proof before scale: architectural navy field with masked world-map integration */
 .ub-home .trust-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   padding: var(--home-section-space) 0;
-  background:
-    linear-gradient(
-      90deg,
-      #041e42 0%,
-      transparent 8%,
-      transparent 92%,
+  color: #ffffff;
+  background-color: var(--home-deep, #041e42);
+  background-image:
+    radial-gradient(
+      ellipse 72% 64% at 50% 46%,
+      rgba(8, 36, 71, 0.88) 0%,
+      rgba(4, 30, 66, 0.96) 62%,
       #041e42 100%
     ),
     linear-gradient(
-      180deg,
-      rgba(8, 36, 71, .25),
-      rgba(4, 30, 66, .35)
+      90deg,
+      rgba(215, 226, 255, 0.035) 1px,
+      transparent 1px
     ),
-    url("/unibridge-landing/images/trust-bg.png") center / cover no-repeat,
-    var(--home-deep);
-  color: #fff;
+    linear-gradient(
+      180deg,
+      rgba(215, 226, 255, 0.035) 1px,
+      transparent 1px
+    );
+  background-size: 100% 100%, 72px 72px, 72px 72px;
+  background-position: center center, center center, center center;
+  border-top: 1px solid rgba(215, 226, 255, 0.1);
+  border-bottom: 1px solid rgba(215, 226, 255, 0.1);
 }
+
+/* Integrated world map */
+.ub-home .trust-section::before {
+  content: "";
+  position: absolute;
+  inset: -4% -6%;
+  z-index: 0;
+  pointer-events: none;
+  background: url("/unibridge-landing/images/trust-bg.png") center 48% / cover no-repeat;
+  opacity: 0.58;
+  mix-blend-mode: screen;
+  filter: contrast(1.08) saturate(1.12);
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 68% at 50% 50%,
+    #000000 28%,
+    rgba(0, 0, 0, 0.62) 56%,
+    transparent 84%
+  );
+  mask-image: radial-gradient(
+    ellipse 70% 68% at 50% 50%,
+    #000000 28%,
+    rgba(0, 0, 0, 0.62) 56%,
+    transparent 84%
+  );
+}
+
+/* Restrained institutional focal lighting */
+.ub-home .trust-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 50% 42% at 50% 64%,
+      rgba(0, 212, 170, 0.1) 0%,
+      rgba(0, 212, 170, 0.03) 46%,
+      transparent 75%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(4, 13, 33, 0.28) 0%,
+      transparent 18%,
+      transparent 82%,
+      rgba(4, 13, 33, 0.36) 100%
+    );
+}
+
+/* Keep content above background layers */
+.ub-home .trust-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Responsive — Tablet */
+@media (max-width: 900px) {
+  .ub-home .trust-section::before {
+    inset: -2% -10%;
+    background-position: center 46%;
+    opacity: 0.52;
+    -webkit-mask-image: radial-gradient(
+      ellipse 80% 70% at 50% 50%,
+      #000000 24%,
+      rgba(0, 0, 0, 0.55) 54%,
+      transparent 84%
+    );
+    mask-image: radial-gradient(
+      ellipse 80% 70% at 50% 50%,
+      #000000 24%,
+      rgba(0, 0, 0, 0.55) 54%,
+      transparent 84%
+    );
+  }
+}
+
+/* Responsive — Mobile */
+@media (max-width: 640px) {
+  .ub-home .trust-section {
+    background-size: 100% 100%, 48px 48px, 48px 48px;
+  }
+
+  .ub-home .trust-section::before {
+    inset: 0 -18%;
+    background-position: center 44%;
+    opacity: 0.46;
+    -webkit-mask-image: radial-gradient(
+      ellipse 86% 66% at 50% 48%,
+      #000000 20%,
+      rgba(0, 0, 0, 0.5) 52%,
+      transparent 82%
+    );
+    mask-image: radial-gradient(
+      ellipse 86% 66% at 50% 48%,
+      #000000 20%,
+      rgba(0, 0, 0, 0.5) 52%,
+      transparent 82%
+    );
+  }
+}
+
 .ub-home .trust-panel { position: relative; }
 .ub-home .trust-content { max-width: 920px; margin: 0 auto; text-align: center; }
 .ub-home .trust-header h2 { margin: 0 0 14px; color: #fff; font-size: clamp(1.9rem,3.2vw,2.6rem); font-weight: 700; line-height: 1.15; letter-spacing: -.03em; }
