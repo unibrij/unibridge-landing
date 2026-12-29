@@ -1,7 +1,8 @@
-<header>
+
+<header class="ub-site-header">
   <div class="container">
-    <nav class="navbar">
-      <a href="/" aria-label="Back to UniBridge home">
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="/" class="nav-brand" aria-label="Back to UniBridge home">
         <img
           src="/public/icons/social/unibridge-orbit-lockup-dark.png"
           alt="UniBridge Logo"
@@ -15,6 +16,34 @@
         <a href="/#trust" class="nav-link">Validation</a>
         <a href="/docs.html" class="nav-link">Operating Model</a>
         <a href="/partner-portal/" class="nav-button">Partner Access</a>
+      </div>
+
+      <div class="nav-mobile-actions">
+        <a href="/partner-portal/" class="nav-button">Partner Access</a>
+
+        <details class="nav-mobile-menu">
+          <summary class="nav-menu-toggle" aria-label="Navigation menu">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </summary>
+
+          <div class="nav-mobile-drawer">
+            <a href="/#solutions" class="nav-link">Platform</a>
+            <a href="/#problem" class="nav-link">Model</a>
+            <a href="/#trust" class="nav-link">Validation</a>
+            <a href="/docs.html" class="nav-link">Operating Model</a>
+          </div>
+        </details>
       </div>
     </nav>
   </div>
