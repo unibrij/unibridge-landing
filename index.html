@@ -326,28 +326,19 @@ body {
 .ub-home .solution-card p { color: var(--home-muted); font-size: .94rem; line-height: 1.65; }
 
 
-/* Proof before scale — Refined Architectural Axis */
+/* Proof before scale — Refined Visual Hierarchy */
 
 .ub-home .trust-section {
   position: relative;
-  display: block;
-  padding: clamp(80px, 9.375vw, 120px) 0
-    clamp(88px, 10.625vw, 136px);
+  padding: 64px 0 68px;
   background: radial-gradient(
-    56% 68% at 39% 64%,
-    rgba(12, 42, 84, .36) 0%,
+    56% 72% at 39% 64%,
+    rgba(12, 42, 84, .34) 0%,
     rgba(4, 30, 66, .95) 58%,
     #03152e 100%
   ) #03152e;
   color: #fff;
   overflow: hidden;
-}
-
-/* Remove former background layers */
-
-.ub-home .trust-section::before,
-.ub-home .trust-section::after {
-  content: none;
 }
 
 /* Section header */
@@ -357,9 +348,9 @@ body {
   justify-content: space-between;
   align-items: flex-end;
   gap: 40px;
-  padding-bottom: clamp(32px, 3.75vw, 48px);
-  border-bottom: 1px solid rgba(215, 226, 255, .10);
-  margin-bottom: clamp(48px, 6.56vw, 84px);
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(215, 226, 255, .1);
+  margin-bottom: 36px;
 }
 
 .ub-home .ub-proof-copy {
@@ -368,30 +359,55 @@ body {
 
 .ub-home .ub-proof-title {
   color: #fff;
-  font-size: clamp(2rem, 3.9vw, 3.125rem);
+  font-size: clamp(1.8rem, 3vw, 2.375rem);
   font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -.03em;
-  margin: 0 0 14px;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  margin: 0 0 8px;
 }
 
 .ub-home .ub-proof-subtitle {
   max-width: 520px;
   margin: 0;
   color: #c9d7f2;
-  font-size: clamp(1rem, 1.48vw, 1.1875rem);
-  line-height: 1.6;
+  font-size: 1.0625rem;
+  line-height: 1.55;
 }
+
+/* Typewriter statement */
 
 .ub-home .ub-proof-statement {
   flex-shrink: 0;
+  width: 34ch;
+  max-width: 100%;
+  min-height: 1.5em;
   margin: 0;
   padding-bottom: 4px;
-  color: #cbd9f0;
-  font-size: clamp(.88rem, 1.33vw, 1.0625rem);
-  font-weight: 600;
+  color: #00D4AA;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: .875rem;
+  font-weight: 500;
   line-height: 1.5;
-  letter-spacing: .015em;
+}
+
+.ub-home .ub-proof-statement::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 4px;
+  vertical-align: -.12em;
+  background: #00D4AA;
+  animation: ub-proof-cursor 1.1s step-end infinite;
+}
+
+.ub-home .ub-proof-statement.is-complete::after {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes ub-proof-cursor {
+  50% { opacity: 0; }
 }
 
 /* Architectural lifecycle */
@@ -423,13 +439,12 @@ body {
 
 .ub-home .ub-proof-labels li {
   position: absolute;
-  top: 74.6%;
+  top: 80%;
   transform: translateX(-50%);
   color: #b8c8e0;
-  font-size: clamp(.75rem, 1.42vw, 1.125rem);
+  font-size: clamp(.75rem, 1.42vw, 1.0625rem);
   font-weight: 600;
   line-height: 1.3;
-  letter-spacing: .02em;
   white-space: nowrap;
 }
 
@@ -439,11 +454,10 @@ body {
 
 .ub-home .ub-proof-labels .ub-proof-validated {
   left: 37.41%;
-  top: 75%;
+  top: 80%;
   color: #fff;
-  font-size: clamp(.75rem, 1.65vw, 1.3125rem);
+  font-size: clamp(.75rem, 1.65vw, 1.25rem);
   font-weight: 700;
-  letter-spacing: .01em;
 }
 
 .ub-home .ub-proof-labels .ub-proof-committed {
@@ -459,7 +473,7 @@ body {
 
 .ub-home .ub-proof-calibration {
   transform-box: view-box;
-  transform-origin: 416px 144px;
+  transform-origin: 416px 99px;
   animation: ub-proof-ring-rotate 32s linear infinite;
 }
 
@@ -470,13 +484,8 @@ body {
 }
 
 @keyframes ub-proof-ring-rotate {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 @keyframes ub-proof-beam-sweep {
@@ -495,42 +504,24 @@ body {
   }
 }
 
-/* Responsive — Tablet */
+/* Responsive — Tablet & Mobile */
 
 @media (max-width: 768px) {
   .ub-home .trust-section {
-    padding: 80px 0 88px;
+    padding: 54px 0 58px;
   }
 
   .ub-home .ub-proof-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 20px;
-    padding-bottom: 32px;
-    margin-bottom: 44px;
-  }
-
-  .ub-home .ub-proof-statement {
-    padding-bottom: 0;
+    gap: 16px;
+    padding-bottom: 24px;
+    margin-bottom: 28px;
   }
 }
 
-/* Responsive — Mobile */
-
 @media (max-width: 480px) {
-  .ub-home .trust-section {
-    padding: 68px 0 76px;
-  }
-
-  .ub-home .ub-proof-header {
-    margin-bottom: 40px;
-  }
-
-  .ub-home .ub-proof-labels li {
-    font-size: .75rem;
-    letter-spacing: 0;
-  }
-
+  .ub-home .ub-proof-labels li,
   .ub-home .ub-proof-labels .ub-proof-validated {
     font-size: .75rem;
   }
@@ -547,11 +538,13 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .ub-home .ub-proof-calibration,
-  .ub-home .ub-proof-beam-sheen {
+  .ub-home .ub-proof-beam-sheen,
+  .ub-home .ub-proof-statement::after {
     animation: none;
   }
 
-  .ub-home .ub-proof-beam-sheen {
+  .ub-home .ub-proof-beam-sheen,
+  .ub-home .ub-proof-statement::after {
     opacity: 0;
   }
 }
