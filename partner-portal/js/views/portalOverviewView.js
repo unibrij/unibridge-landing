@@ -691,66 +691,10 @@ export function createPortalOverviewView({
   }
 
   /* --------------------------------------------------
-     Quick start
-  -------------------------------------------------- */
-
-  function renderQuickStart() {
-    return renderCard({
-      title: "Quick start",
-      description:
-        "Core execution flow. Full examples live in Developer Docs.",
-      className: "overview-quickstart-card",
-      body: `
-        <ol class="overview-quickstart-list">
-          <li>
-            <span aria-hidden="true">1</span>
-
-            <div>
-              <strong>Register session</strong>
-              <p>Create an execution session for the end user.</p>
-            </div>
-          </li>
-
-          <li>
-            <span aria-hidden="true">2</span>
-
-            <div>
-              <strong>Quote</strong>
-              <p>Request pricing and route availability.</p>
-            </div>
-          </li>
-
-          <li>
-            <span aria-hidden="true">3</span>
-
-            <div>
-              <strong>Settlement</strong>
-              <p>Create the settlement instruction.</p>
-            </div>
-          </li>
-
-          <li>
-            <span aria-hidden="true">4</span>
-
-            <div>
-              <strong>Funding</strong>
-              <p>Fund the transaction and track execution.</p>
-            </div>
-          </li>
-        </ol>
-
-        <a
-          class="portal-primary-link"
-          href="/developers/"
-        >
-          Open Developer Docs →
-        </a>
-      `
-    });
-  }
-
-  /* --------------------------------------------------
      Overview composition
+
+     Operational content follows a single DOM order.
+     Responsive layout is controlled by overview.css.
   -------------------------------------------------- */
 
   function renderOverview(state) {
@@ -781,13 +725,10 @@ export function createPortalOverviewView({
 
         ${metricSummaryView.renderOverviewMetrics(state)}
 
-        <div class="overview-two-column-grid overview-journey-grid">
+        <div class="overview-workspace-grid">
           ${renderJourneyTimeline(state, journey)}
-          ${renderQuickStart()}
-        </div>
 
-        <div class="overview-bottom-bleed">
-          <div class="overview-bottom-grid overview-activity-operations-grid">
+          <div class="overview-operations-stack">
             ${renderRecentActivity(state)}
             ${renderActiveOperations(state)}
           </div>
