@@ -1,3 +1,4 @@
+
 // partner-portal/js/integrationPortalViews.js
 
 import {
@@ -6,11 +7,11 @@ import {
 
 import {
   createPortalLayoutView
-} from "./views/portalLayoutView.js";
+} from "./views/portalLayoutView.js?v=10";
 
 import {
   createPortalOverviewView
-} from "./views/portalOverviewView.js?v=9";
+} from "./views/portalOverviewView.js?v=10";
 
 import {
   createPortalOnboardingView
@@ -22,7 +23,7 @@ import {
 
 import {
   createPortalPilotAccessView
-} from "./views/portalPilotAccessView.js";
+} from "./views/portalPilotAccessView.js?v=10";
 
 import {
   createPortalCorridorsView
