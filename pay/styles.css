@@ -582,3 +582,22 @@ option {
     grid-template-columns: 1fr;
   }
 }
+
+/* --------------------------------------------------
+   Accessibility — Keyboard focus
+-------------------------------------------------- */
+
+.choice-card:focus-visible,
+.button:focus-visible,
+.country-select-trigger:focus-visible,
+.country-select-option:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 3px;
+}
+
+.method-card:has(input:focus-visible) {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 3px;
+}
