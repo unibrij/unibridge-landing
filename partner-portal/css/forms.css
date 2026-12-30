@@ -1,0 +1,260 @@
+
+/* partner-portal/css/forms.css */
+
+/* --------------------------------------------------
+   Form layout — Mobile First
+-------------------------------------------------- */
+
+.portal-form,
+.portal-two-column-form {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.portal-two-column-form {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.portal-two-column-form > * {
+  min-width: 0;
+}
+
+.portal-two-column-form textarea,
+.portal-two-column-form .portal-form-actions {
+  grid-column: 1 / -1;
+}
+
+/* --------------------------------------------------
+   Form actions
+-------------------------------------------------- */
+
+.portal-form-actions {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.portal-form-actions > * {
+  width: 100%;
+}
+
+/* --------------------------------------------------
+   Form controls
+-------------------------------------------------- */
+
+.portal-form input,
+.portal-form textarea,
+.portal-form select,
+.portal-two-column-form input,
+.portal-two-column-form textarea,
+.portal-two-column-form select,
+.portal-country-trigger {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  padding: 12px 14px;
+  font-size: 16px;
+  outline: none;
+}
+
+/* --------------------------------------------------
+   Input focus
+-------------------------------------------------- */
+
+.portal-form input:focus,
+.portal-form textarea:focus,
+.portal-form select:focus,
+.portal-two-column-form input:focus,
+.portal-two-column-form textarea:focus,
+.portal-two-column-form select:focus,
+.portal-country-trigger:focus {
+  border-color: rgba(0, 51, 102, 0.34);
+  box-shadow: 0 0 0 4px var(--navy-soft);
+}
+
+/* --------------------------------------------------
+   Text areas
+-------------------------------------------------- */
+
+.portal-form textarea,
+.portal-two-column-form textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+/* --------------------------------------------------
+   Placeholders
+-------------------------------------------------- */
+
+.portal-form input::placeholder,
+.portal-form textarea::placeholder,
+.portal-two-column-form input::placeholder,
+.portal-two-column-form textarea::placeholder {
+  color: #667085;
+}
+
+/* --------------------------------------------------
+   Native selects
+-------------------------------------------------- */
+
+.portal-form select,
+.portal-two-column-form select {
+  cursor: pointer;
+}
+
+/* --------------------------------------------------
+   International phone field
+-------------------------------------------------- */
+
+.portal-phone-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+/* --------------------------------------------------
+   Country selector
+-------------------------------------------------- */
+
+.portal-country-shell {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.portal-country-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.portal-country-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.portal-country-value.has-value {
+  color: var(--text);
+}
+
+.portal-country-chevron {
+  flex: 0 0 auto;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------
+   Country dropdown menu
+-------------------------------------------------- */
+
+.portal-country-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  z-index: 40;
+  max-height: 280px;
+  max-height: min(280px, 45dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  padding: 8px;
+}
+
+.portal-country-menu.is-open {
+  display: grid;
+  gap: 4px;
+}
+
+/* --------------------------------------------------
+   Country options
+-------------------------------------------------- */
+
+.portal-country-option {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text);
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.portal-country-option:hover {
+  background: var(--navy-soft);
+}
+
+.portal-country-option input {
+  width: auto;
+  min-height: 0;
+  accent-color: var(--mint);
+}
+
+/* --------------------------------------------------
+   Tablet enhancement
+-------------------------------------------------- */
+
+@media (min-width: 640px) {
+  .portal-two-column-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portal-form-actions {
+    flex-direction: row;
+    align-items: normal;
+  }
+
+  .portal-form-actions > * {
+    width: auto;
+  }
+
+  .portal-phone-grid {
+    grid-template-columns:
+      minmax(145px, 190px)
+      minmax(0, 1fr);
+  }
+
+  .portal-country-option {
+    font-size: inherit;
+  }
+}
+
+/* --------------------------------------------------
+   Desktop enhancement
+-------------------------------------------------- */
+
+@media (min-width: 1024px) {
+  .portal-form input,
+  .portal-form textarea,
+  .portal-form select,
+  .portal-two-column-form input,
+  .portal-two-column-form textarea,
+  .portal-two-column-form select,
+  .portal-country-trigger {
+    font-size: inherit;
+  }
+}
