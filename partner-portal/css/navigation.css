@@ -100,6 +100,24 @@
 }
 
 /* --------------------------------------------------
+   Published resource indicator
+-------------------------------------------------- */
+
+.portal-sidebar-resource-indicator {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.portal-sidebar-item:hover
+.portal-sidebar-resource-indicator {
+  color: var(--navy);
+}
+
+/* --------------------------------------------------
    Sidebar footer
 -------------------------------------------------- */
 
@@ -107,45 +125,6 @@
   display: grid;
   gap: 16px;
   margin-top: auto;
-}
-
-/* --------------------------------------------------
-   Help card
--------------------------------------------------- */
-
-.portal-help-card {
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--card);
-  padding: 18px;
-  box-shadow: var(--shadow-soft);
-}
-
-.portal-help-card strong {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 15px;
-  font-weight: 850;
-}
-
-.portal-help-card p {
-  margin-bottom: 16px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.55;
-}
-
-.portal-help-card a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 44px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  color: var(--navy);
-  font-size: 13px;
-  font-weight: 850;
 }
 
 /* --------------------------------------------------
@@ -276,10 +255,6 @@ body.portal-sidebar-open {
   -webkit-overflow-scrolling: touch;
 }
 
-.portal-sidebar-ready .portal-topbar-nav {
-  display: none;
-}
-
 .portal-sidebar-ready.is-sidebar-open .portal-sidebar {
   animation: portal-drawer-enter 160ms ease-out;
 }
@@ -305,10 +280,6 @@ body.portal-sidebar-open {
   .portal-sidebar-mobile-header,
   .portal-sidebar-backdrop {
     display: none;
-  }
-
-  .portal-sidebar-ready .portal-topbar-nav {
-    display: flex;
   }
 
   .portal-sidebar,
