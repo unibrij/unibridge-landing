@@ -1,4 +1,3 @@
-
 // partner-portal/js/integrationPortal.js
 
 import {
@@ -32,6 +31,12 @@ import {
   reduceIntegrationPortalState
 } from "./integrationPortalState.js";
 
+import {
+  bindQuestionnaire,
+  buildQuestionnairePayload,
+  restoreQuestionnairePayload
+} from "./portalQuestionnaire.js";
+
 const root =
   document.getElementById("portal-root");
 
@@ -46,17 +51,10 @@ let state =
 
 let portalNotice = "";
 
-let outsideDropdownClickBound =
-  false;
-
-let hashChangeBound =
-  false;
-
-let sidebarEventsBound =
-  false;
-
-let sidebarOpen =
-  false;
+let outsideDropdownClickBound = false;
+let hashChangeBound = false;
+let sidebarEventsBound = false;
+let sidebarOpen = false;
 
 const sidebarMediaQuery =
   window.matchMedia("(width < 1024px)");
@@ -96,26 +94,6 @@ function linesToArray(value) {
 
 function getValue(id) {
   return document.getElementById(id)?.value || "";
-}
-
-function getCheckedValues(name) {
-  return Array.from(
-    document.querySelectorAll(
-      `input[name="${name}"]:checked`
-    )
-  )
-    .map(input => input.value)
-    .filter(Boolean);
-}
-
-function parsePhoneCountry(value) {
-  const [country, dialCode] =
-    normalizeString(value).split("|");
-
-  return {
-    country: normalizeString(country),
-    dial_code: normalizeString(dialCode)
-  };
 }
 
 function getPilotEnvironmentId() {
@@ -213,6 +191,7 @@ async function loadPortal() {
         pilot_access: null,
         production_status: null
       });
+
       return;
     }
 
@@ -255,9 +234,7 @@ async function verifyPortalTokenOnBootstrap() {
 
   try {
     const result =
-      await verifyPortalToken({
-        api
-      });
+      await verifyPortalToken({ api });
 
     if (!result.handled) {
       return false;
@@ -378,47 +355,38 @@ async function createApplication() {
   );
 }
 
+/* --------------------------------------------------
+   Business requirements questionnaire
+-------------------------------------------------- */
+
 async function submitQuestionnaire() {
-  const phoneCountry =
-    parsePhoneCountry(
-      getValue("questionnaire-contact-phone-country")
-    );
+  if (
+    state.loading ||
+    !state.organization?.id ||
+    !state.application?.id ||
+    !can(PORTAL_ACTION.submit_questionnaire)
+  ) {
+    return;
+  }
 
-  const targetDestinationMarkets =
-    getCheckedValues(
-      "questionnaire-requested-corridors"
-    );
+  const organizationId = state.organization.id;
+  const applicationId = state.application.id;
 
-  const payload = {
-    application_id: state.application.id,
-    integration_type:
-      state.application.integration_type || "api",
-    use_case:
-      getValue("questionnaire-use-case"),
-    requested_corridors:
-      targetDestinationMarkets,
-    target_destination_markets:
-      targetDestinationMarkets,
-    expected_monthly_transactions:
-      getValue("questionnaire-monthly-transactions"),
-    expected_monthly_volume:
-      getValue("questionnaire-monthly-volume"),
-    compliance_contact: {
-      name: getValue("questionnaire-contact-name"),
-      email: getValue("questionnaire-contact-email"),
-      role: getValue("questionnaire-contact-role"),
-      phone_country: phoneCountry.country,
-      phone_country_code: phoneCountry.dial_code,
-      phone: getValue("questionnaire-contact-phone")
-    }
-  };
+  const payload =
+    buildQuestionnairePayload(applicationId);
+
+  if (!payload) {
+    return;
+  }
+
+  let submitted = false;
 
   await run(
     PORTAL_ACTION.submit_questionnaire,
     async () => {
       const result =
         await api.submitQuestionnaire(
-          state.organization.id,
+          organizationId,
           payload
         );
 
@@ -427,8 +395,18 @@ async function submitQuestionnaire() {
         organization: result.organization,
         pilot_access: result.pilot_access
       });
+
+      submitted = true;
     }
   );
+
+  if (
+    !submitted &&
+    state.organization?.id === organizationId &&
+    state.application?.id === applicationId
+  ) {
+    restoreQuestionnairePayload(payload);
+  }
 }
 
 /* --------------------------------------------------
@@ -557,8 +535,7 @@ function toggleProfileMenu(event) {
   closeAllDropdowns();
   closeProfileMenu();
 
-  menu.hidden =
-    !shouldOpen;
+  menu.hidden = !shouldOpen;
 
   trigger.setAttribute(
     "aria-expanded",
@@ -716,18 +693,15 @@ function syncSidebar() {
   }
 
   if (backdrop) {
-    backdrop.hidden =
-      !isOpen;
+    backdrop.hidden = !isOpen;
   }
 
   if (main) {
-    main.inert =
-      isOpen;
+    main.inert = isOpen;
   }
 
   if (topbar) {
-    topbar.inert =
-      isOpen;
+    topbar.inert = isOpen;
   }
 }
 
@@ -1006,8 +980,7 @@ function bindSingleDropdown(shell) {
     return;
   }
 
-  shell.dataset.bound =
-    "true";
+  shell.dataset.bound = "true";
 
   const trigger =
     shell.querySelector(".country-select-trigger");
@@ -1049,11 +1022,8 @@ function bindSingleDropdown(shell) {
         option.dataset.dropdownLabel ||
         option.textContent.trim();
 
-      hiddenInput.value =
-        nextValue;
-
-      valueNode.textContent =
-        nextLabel;
+      hiddenInput.value = nextValue;
+      valueNode.textContent = nextLabel;
 
       shell.classList.toggle(
         "has-value",
@@ -1074,8 +1044,7 @@ function bindMultiDropdown(shell) {
     return;
   }
 
-  shell.dataset.bound =
-    "true";
+  shell.dataset.bound = "true";
 
   const trigger =
     shell.querySelector(".country-select-trigger");
@@ -1099,7 +1068,9 @@ function bindMultiDropdown(shell) {
     const selected =
       Array.from(checkboxes)
         .filter(input => input.checked)
-        .map(input => input.dataset.dropdownLabel || input.value);
+        .map(input =>
+          input.dataset.dropdownLabel || input.value
+        );
 
     if (!selected.length) {
       valueNode.textContent =
@@ -1148,8 +1119,7 @@ function bindDropdownOutsideClick() {
     return;
   }
 
-  outsideDropdownClickBound =
-    true;
+  outsideDropdownClickBound = true;
 
   document.addEventListener("click", () => {
     closeAllDropdowns();
@@ -1220,8 +1190,7 @@ function bindPortalNavigation() {
         return;
       }
 
-      link.dataset.navBound =
-        "true";
+      link.dataset.navBound = "true";
 
       link.addEventListener("click", () => {
         if (
@@ -1245,8 +1214,7 @@ function bindHashChange() {
     return;
   }
 
-  hashChangeBound =
-    true;
+  hashChangeBound = true;
 
   window.addEventListener("hashchange", () => {
     closeSidebar({
@@ -1278,6 +1246,7 @@ function render() {
         Loading partner portal…
       </div>
     `;
+
     return;
   }
 
@@ -1313,6 +1282,7 @@ function bindEvents() {
   bindSidebar();
 
   bindApplicationTypeChange();
+  bindQuestionnaire();
   bindDropdowns();
   bindPortalNavigation();
   bindHashChange();
