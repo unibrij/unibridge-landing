@@ -13,6 +13,15 @@ export function createPortalLayoutView({ shared } = {}) {
     getApplicationName
   } = shared;
 
+  /* --------------------------------------------------
+     Published resource destinations
+  -------------------------------------------------- */
+
+  const RESOURCE_LINKS = Object.freeze({
+    "developer-docs": "/developers/",
+    support: "/contact.html"
+  });
+
   const icon = {
     overview: `<svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10.5V20h14v-9.5"/><path d="M9 20v-6h6v6"/></svg>`,
     onboarding: `<svg viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>`,
@@ -140,7 +149,7 @@ export function createPortalLayoutView({ shared } = {}) {
           class="portal-topbar-nav"
           aria-label="Partner navigation"
         >
-          <a href="#developer-docs">
+          <a href="${RESOURCE_LINKS["developer-docs"]}">
             <span
               class="portal-topbar-icon"
               aria-hidden="true"
@@ -148,7 +157,7 @@ export function createPortalLayoutView({ shared } = {}) {
             Docs
           </a>
 
-          <a href="#support">
+          <a href="${RESOURCE_LINKS.support}">
             <span
               class="portal-topbar-icon"
               aria-hidden="true"
@@ -231,15 +240,38 @@ export function createPortalLayoutView({ shared } = {}) {
     [id, label, itemIcon],
     activeSection
   ) {
-    const sectionId = safeSectionId(id);
+    const sectionId =
+      safeSectionId(id);
+
+    const resourceHref =
+      Object.prototype.hasOwnProperty.call(
+        RESOURCE_LINKS,
+        sectionId
+      )
+        ? RESOURCE_LINKS[sectionId]
+        : "";
+
+    const isResourceLink =
+      Boolean(resourceHref);
+
+    const href =
+      isResourceLink
+        ? resourceHref
+        : `#${sectionId}`;
+
     const isActive =
+      !isResourceLink &&
       sectionId === safeSectionId(activeSection);
 
     return `
       <a
         class="portal-sidebar-item ${isActive ? "is-active" : ""}"
-        href="#${sectionId}"
-        data-portal-section-link="${sectionId}"
+        href="${text(href)}"
+        ${
+          isResourceLink
+            ? ""
+            : `data-portal-section-link="${sectionId}"`
+        }
         ${isActive ? 'aria-current="page"' : ""}
       >
         <span
@@ -326,7 +358,7 @@ export function createPortalLayoutView({ shared } = {}) {
           <div class="portal-help-card">
             <strong>Need help?</strong>
             <p>Our support team is here for you.</p>
-            <a href="#support">Contact Support</a>
+            <a href="${RESOURCE_LINKS.support}">Contact Support</a>
           </div>
 
           <div class="portal-status-card">
