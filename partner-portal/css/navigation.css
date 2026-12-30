@@ -1,0 +1,354 @@
+
+/* partner-portal/css/navigation.css */
+
+/* --------------------------------------------------
+   Navigation — Mobile First
+
+   Accessible fallback before JS enhancement.
+-------------------------------------------------- */
+
+.portal-sidebar {
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 20px;
+  padding: 16px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: thin;
+}
+
+.portal-sidebar-section {
+  min-width: 0;
+}
+
+.portal-sidebar-nav {
+  display: grid;
+  gap: 20px;
+}
+
+/* --------------------------------------------------
+   Navigation groups
+-------------------------------------------------- */
+
+.portal-sidebar-group {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.portal-sidebar-group-label {
+  padding: 0 12px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.portal-sidebar-group-items {
+  display: grid;
+  gap: 4px;
+}
+
+/* --------------------------------------------------
+   Navigation items
+-------------------------------------------------- */
+
+.portal-sidebar-item {
+  min-width: 0;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  color: #1d2939;
+  font-size: 14px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.portal-sidebar-item:hover,
+.portal-sidebar-item.is-active,
+.portal-sidebar-item[aria-current="page"] {
+  background: #eef4ff;
+  color: var(--navy);
+}
+
+.portal-sidebar-icon {
+  width: 22px;
+  flex: 0 0 22px;
+  display: inline-grid;
+  place-items: center;
+  color: currentColor;
+  font-weight: 900;
+}
+
+.portal-sidebar-icon svg,
+.portal-sidebar-close svg {
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --------------------------------------------------
+   Sidebar footer
+-------------------------------------------------- */
+
+.portal-sidebar-footer {
+  display: grid;
+  gap: 16px;
+  margin-top: auto;
+}
+
+/* --------------------------------------------------
+   Help card
+-------------------------------------------------- */
+
+.portal-help-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  padding: 18px;
+  box-shadow: var(--shadow-soft);
+}
+
+.portal-help-card strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 850;
+}
+
+.portal-help-card p {
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.portal-help-card a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 850;
+}
+
+/* --------------------------------------------------
+   Portal status
+-------------------------------------------------- */
+
+.portal-status-card {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 0 4px;
+}
+
+.portal-status-card strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.portal-status-card small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.portal-status-dot {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 11px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 4px var(--mint-soft);
+}
+
+/* --------------------------------------------------
+   Mobile drawer
+
+   JavaScript state contract:
+
+   .portal-sidebar-ready
+   .is-sidebar-open
+   body.portal-sidebar-open
+
+   The hidden attribute remains authoritative.
+-------------------------------------------------- */
+
+body.portal-sidebar-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.portal-sidebar-toggle {
+  flex-shrink: 0;
+}
+
+.portal-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(4, 30, 66, 0.48);
+  touch-action: none;
+}
+
+/* --------------------------------------------------
+   Mobile drawer header
+-------------------------------------------------- */
+
+.portal-sidebar-mobile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.portal-sidebar-mobile-header strong {
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 850;
+}
+
+.portal-sidebar-close {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--navy);
+}
+
+.portal-sidebar-close > span {
+  display: inline-grid;
+  place-items: center;
+}
+
+.portal-sidebar-close:hover {
+  background: var(--navy-soft);
+}
+
+/* --------------------------------------------------
+   Enhanced drawer layout
+-------------------------------------------------- */
+
+.portal-sidebar-ready .portal-sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 210;
+  width: min(var(--drawer-width), calc(100vw - 32px));
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  padding:
+    calc(16px + var(--safe-top))
+    16px
+    calc(20px + var(--safe-bottom))
+    max(16px, var(--safe-left));
+  border-right: 1px solid var(--border);
+  border-bottom: 0;
+  box-shadow: 12px 0 40px rgba(16, 24, 40, 0.16);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.portal-sidebar-ready .portal-topbar-nav {
+  display: none;
+}
+
+.portal-sidebar-ready.is-sidebar-open .portal-sidebar {
+  animation: portal-drawer-enter 160ms ease-out;
+}
+
+@keyframes portal-drawer-enter {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* --------------------------------------------------
+   Desktop enhancement
+
+   Persistent sidebar instead of modal drawer.
+-------------------------------------------------- */
+
+@media (min-width: 1024px) {
+  .portal-sidebar-toggle,
+  .portal-sidebar-mobile-header,
+  .portal-sidebar-backdrop {
+    display: none;
+  }
+
+  .portal-sidebar-ready .portal-topbar-nav {
+    display: flex;
+  }
+
+  .portal-sidebar,
+  .portal-sidebar-ready .portal-sidebar {
+    position: sticky;
+    top: var(--topbar-height);
+    bottom: auto;
+    left: auto;
+    z-index: auto;
+    width: 100%;
+    max-width: none;
+    height: calc(100vh - var(--topbar-height));
+    height: calc(100dvh - var(--topbar-height));
+    padding: 22px 16px;
+    gap: 24px;
+    border-right: 1px solid var(--border);
+    border-bottom: 0;
+    box-shadow: none;
+    overflow-x: hidden;
+    overflow-y: auto;
+    animation: none;
+  }
+
+  .portal-sidebar-nav {
+    gap: 22px;
+  }
+
+  .portal-sidebar-item {
+    padding: 11px 14px;
+    border-radius: 14px;
+  }
+}
+
+/* --------------------------------------------------
+   Wide desktop enhancement
+-------------------------------------------------- */
+
+@media (min-width: 1280px) {
+  .portal-sidebar,
+  .portal-sidebar-ready .portal-sidebar {
+    padding: 28px 20px;
+  }
+}
