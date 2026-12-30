@@ -35,14 +35,15 @@ export function createPortalLayoutView({ shared } = {}) {
     docs: `<svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>`,
     support: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"/><path d="M12 17h.01"/></svg>`,
     refresh: `<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>`,
-    book: `<svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg>`,
-    headset: `<svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h4v5H4z"/><path d="M16 14h4v5h-4z"/><path d="M16 19c0 1.5-1.5 2-4 2"/></svg>`,
     menu: `<svg viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>`,
     close: `<svg viewBox="0 0 24 24"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg>`
   };
 
   /* --------------------------------------------------
      Navigation groups
+
+     Operational sections remain inside the portal.
+     Published resources use direct navigation links.
   -------------------------------------------------- */
 
   const NAV_GROUPS = [
@@ -56,8 +57,8 @@ export function createPortalLayoutView({ shared } = {}) {
       ]
     },
     {
-      id: "integration",
-      label: "Integration",
+      id: "infrastructure",
+      label: "Infrastructure",
       items: [
         ["pilot", "Pilot Access", icon.pilot],
         ["corridors", "Corridors", icon.corridors],
@@ -70,7 +71,13 @@ export function createPortalLayoutView({ shared } = {}) {
       id: "governance",
       label: "Governance",
       items: [
-        ["audit-log", "Audit Log", icon.audit],
+        ["audit-log", "Audit Log", icon.audit]
+      ]
+    },
+    {
+      id: "resources",
+      label: "Resources",
+      items: [
         ["developer-docs", "Developer Docs", icon.docs],
         ["support", "Support", icon.support]
       ]
@@ -144,27 +151,6 @@ export function createPortalLayoutView({ shared } = {}) {
             <strong>Partner Portal</strong>
           </div>
         </div>
-
-        <nav
-          class="portal-topbar-nav"
-          aria-label="Partner navigation"
-        >
-          <a href="${RESOURCE_LINKS["developer-docs"]}">
-            <span
-              class="portal-topbar-icon"
-              aria-hidden="true"
-            >${icon.book}</span>
-            Docs
-          </a>
-
-          <a href="${RESOURCE_LINKS.support}">
-            <span
-              class="portal-topbar-icon"
-              aria-hidden="true"
-            >${icon.headset}</span>
-            Support
-          </a>
-        </nav>
 
         <div class="portal-topbar-actions">
           <button
@@ -280,6 +266,17 @@ export function createPortalLayoutView({ shared } = {}) {
         >${itemIcon}</span>
 
         <span>${text(label)}</span>
+
+        ${
+          isResourceLink
+            ? `
+              <span
+                class="portal-sidebar-resource-indicator"
+                aria-hidden="true"
+              >↗</span>
+            `
+            : ""
+        }
       </a>
     `;
   }
@@ -355,12 +352,6 @@ export function createPortalLayoutView({ shared } = {}) {
         </div>
 
         <div class="portal-sidebar-footer">
-          <div class="portal-help-card">
-            <strong>Need help?</strong>
-            <p>Our support team is here for you.</p>
-            <a href="${RESOURCE_LINKS.support}">Contact Support</a>
-          </div>
-
           <div class="portal-status-card">
             <span
               class="portal-status-dot"
