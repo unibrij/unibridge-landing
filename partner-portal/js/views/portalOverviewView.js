@@ -741,8 +741,7 @@ export function createPortalOverviewView({
 
         <a
           class="portal-primary-link"
-          href="#developer-docs"
-          data-portal-section-link="developer-docs"
+          href="/developers/"
         >
           Open Developer Docs →
         </a>
