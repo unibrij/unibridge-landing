@@ -1,3 +1,4 @@
+
 // partner-portal/js/views/portalMetricSummaryView.js
 
 export function createPortalMetricSummaryView({
@@ -246,18 +247,29 @@ export function createPortalMetricSummaryView({
   }
 
   function renderEnvironmentMetrics(state) {
+    const environmentCount =
+      getEnvironmentCount(state);
+
+    const activeEnvironmentCount =
+      getActiveEnvironmentCount(state);
+
+    const approvedCorridors =
+      getApprovedPilotCorridors(state);
+
     return `
       <section class="api-keys-summary-grid">
         ${metricCard({
-          label: "Environments",
-          value: formatCount(getEnvironmentCount(state)),
-          detail: "Total environments"
+          label: "Active environments",
+          value: `${formatCount(activeEnvironmentCount)} of ${formatCount(environmentCount)}`,
+          detail: "Environments with enabled status"
         })}
 
         ${metricCard({
-          label: "Enabled",
-          value: formatCount(getActiveEnvironmentCount(state)),
-          detail: "Environments with enabled status"
+          label: "Approved pilot corridors",
+          value: formatCount(approvedCorridors.length),
+          detail: approvedCorridors.length
+            ? "Approved for pilot access"
+            : "Waiting for corridor approval"
         })}
 
         ${metricCard({
