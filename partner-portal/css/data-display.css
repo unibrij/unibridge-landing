@@ -1,0 +1,109 @@
+
+/* partner-portal/css/data-display.css */
+
+/* --------------------------------------------------
+   Responsive table container
+-------------------------------------------------- */
+
+.portal-table-wrap {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* --------------------------------------------------
+   Data tables — Mobile First
+-------------------------------------------------- */
+
+.portal-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.portal-table th,
+.portal-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 11px 9px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.portal-table th {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------
+   Developer documentation and credential blocks
+-------------------------------------------------- */
+
+.portal-code-block,
+.code-block,
+.secret-code {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid #1f2937;
+  border-radius: 14px;
+  background: #0b1020;
+  padding: 12px;
+  color: #e5e7eb;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* --------------------------------------------------
+   Monospace typography
+-------------------------------------------------- */
+
+.portal-code-block code,
+.code-block code,
+.secret-code {
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    "Liberation Mono",
+    monospace;
+}
+
+/* --------------------------------------------------
+   Credential presentation
+-------------------------------------------------- */
+
+.secret-code {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--mint);
+}
+
+/* --------------------------------------------------
+   Tablet and desktop enhancement
+-------------------------------------------------- */
+
+@media (min-width: 640px) {
+  .portal-table {
+    min-width: 0;
+    font-size: 14px;
+  }
+
+  .portal-table th,
+  .portal-table td {
+    padding: 13px 10px;
+  }
+
+  .portal-code-block,
+  .code-block,
+  .secret-code {
+    padding: 16px;
+    font-size: 13px;
+  }
+}
