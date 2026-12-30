@@ -1,4 +1,3 @@
-
 // partner-portal/js/views/portalLayoutView.js
 
 export function createPortalLayoutView({ shared } = {}) {
@@ -26,11 +25,9 @@ export function createPortalLayoutView({ shared } = {}) {
     overview: `<svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10.5V20h14v-9.5"/><path d="M9 20v-6h6v6"/></svg>`,
     onboarding: `<svg viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>`,
     kyb: `<svg viewBox="0 0 24 24"><path d="M12 3 20 7v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4Z"/><path d="m9 12 2 2 4-4"/></svg>`,
-    pilot: `<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-8 0v2"/><circle cx="12" cy="7" r="4"/></svg>`,
     corridors: `<svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><circle cx="12" cy="6" r="2"/><path d="M8 17 11 8"/><path d="m13 8 3 9"/><path d="M8 18h8"/></svg>`,
     apiKeys: `<svg viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9-9"/><path d="m16 4 4 4"/><path d="m14 6 4 4"/></svg>`,
     environments: `<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="5" rx="2"/><rect x="4" y="15" width="16" height="5" rx="2"/><path d="M8 9v6"/><path d="M16 9v6"/></svg>`,
-    limits: `<svg viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20v-3"/><path d="M2 20h22"/></svg>`,
     audit: `<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 18h4"/><circle cx="17" cy="17" r="2"/></svg>`,
     docs: `<svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>`,
     support: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"/><path d="M12 17h.01"/></svg>`,
@@ -60,11 +57,9 @@ export function createPortalLayoutView({ shared } = {}) {
       id: "infrastructure",
       label: "Infrastructure",
       items: [
-        ["pilot", "Pilot Access", icon.pilot],
-        ["corridors", "Corridors", icon.corridors],
-        ["api-keys", "API Keys", icon.apiKeys],
         ["environments", "Environments", icon.environments],
-        ["limits", "Limits", icon.limits]
+        ["corridors", "Corridors", icon.corridors],
+        ["api-keys", "API Keys", icon.apiKeys]
       ]
     },
     {
@@ -349,20 +344,6 @@ export function createPortalLayoutView({ shared } = {}) {
               ))
               .join("")}
           </nav>
-        </div>
-
-        <div class="portal-sidebar-footer">
-          <div class="portal-status-card">
-            <span
-              class="portal-status-dot"
-              aria-hidden="true"
-            ></span>
-
-            <div>
-              <strong>Portal status</strong>
-              <small>All systems operational</small>
-            </div>
-          </div>
         </div>
       </aside>
     `;
