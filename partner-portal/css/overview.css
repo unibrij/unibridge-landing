@@ -63,13 +63,10 @@
 
 /* --------------------------------------------------
    Mobile integration progress
-
-   The important declaration temporarily overrides
-   the inline display:none in portalOverviewView.js.
 -------------------------------------------------- */
 
 .overview-mobile-progress {
-  display: grid !important;
+  display: grid;
   gap: 12px;
   min-width: 0;
   margin: 0 0 16px;
@@ -571,7 +568,7 @@
 
 @media (min-width: 640px) {
   .overview-mobile-progress {
-    display: none !important;
+    display: none;
   }
 
   .overview-desktop-progress {
