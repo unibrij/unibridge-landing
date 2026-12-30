@@ -76,7 +76,7 @@
 .two-column-form textarea:focus,
 .two-column-form select:focus,
 .country-select-trigger:focus {
-  border-color: rgba(0, 51, 102, 0.34);
+  border-color: rgba(4, 30, 66, 0.34);
   box-shadow: 0 0 0 4px var(--navy-soft);
 }
 
