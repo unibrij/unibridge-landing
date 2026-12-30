@@ -1,3 +1,4 @@
+
 // partner-portal/js/integrationPortalViews.js
 
 import {
@@ -36,10 +37,6 @@ import {
 import {
   createPortalApiKeysView
 } from "./views/portalApiKeysView.js";
-
-import {
-  createPortalDeveloperDocsView
-} from "./views/portalDeveloperDocsView.js";
 
 import {
   createPortalMetricSummaryView
@@ -112,18 +109,12 @@ export function createIntegrationPortalViews({
       can
     });
 
-  const developerDocsView =
-    createPortalDeveloperDocsView({
-      shared
-    });
-
   const {
     text,
     humanize,
     renderBadge,
     renderCard,
     renderPageHeader,
-    renderEmptyState,
     renderTable
   } = shared;
 
@@ -263,76 +254,14 @@ export function createIntegrationPortalViews({
     `;
   }
 
-  function renderSupport() {
-    return `
-      <div class="portal-support-page">
-        ${renderPageHeader({
-          eyebrow: "Support",
-          title: "Support",
-          description:
-            "Get help with onboarding, KYB, pilot access, API keys, or integration testing."
-        })}
+  /* --------------------------------------------------
+     Internal operational sections
 
-        <div class="portal-two-column-grid">
-          ${renderCard({
-            title: "Integration support",
-            description:
-              "Use this path if your API setup, environment, corridors, or credentials are blocked.",
-            body: `
-              <div class="portal-detail-list">
-                <div>
-                  <span>Best first step</span>
-                  <strong>Open Developer Docs and confirm your current integration step.</strong>
-                </div>
+     Developer Docs and Support are published resources
+     handled by standard navigation links in the layout.
+  -------------------------------------------------- */
 
-                <div>
-                  <span>Include</span>
-                  <strong>Organization, application, environment, and error details.</strong>
-                </div>
-
-                <div>
-                  <span>Response</span>
-                  <strong>UniBridge support will review blocked partner workflows.</strong>
-                </div>
-              </div>
-
-              <div class="portal-form-actions">
-                <a class="portal-primary-link" href="#developer-docs">
-                  Open Developer Docs
-                </a>
-              </div>
-            `
-          })}
-
-          ${renderCard({
-            title: "Operational status",
-            description:
-              "Current portal status for partner onboarding and pilot workflows.",
-            body: `
-              <div class="portal-detail-list">
-                <div>
-                  <span>Portal</span>
-                  <strong>Operational</strong>
-                </div>
-
-                <div>
-                  <span>Pilot access</span>
-                  <strong>Reviewed by UniBridge after onboarding submission.</strong>
-                </div>
-
-                <div>
-                  <span>Production</span>
-                  <strong>Requires KYB approval and go-live review.</strong>
-                </div>
-              </div>
-            `
-          })}
-        </div>
-      </div>
-    `;
-  }
-
-  const SECTION_RENDERERS = {
+  const SECTION_RENDERERS = Object.freeze({
     overview: state =>
       overviewView.renderOverview(state),
 
@@ -358,14 +287,15 @@ export function createIntegrationPortalViews({
       renderLimits(state),
 
     "audit-log": state =>
-      renderAuditLog(state),
+      renderAuditLog(state)
+  });
 
-    "developer-docs": state =>
-      developerDocsView.renderDeveloperDocs(state),
-
-    support: () =>
-      renderSupport()
-  };
+  function hasSection(section) {
+    return Object.prototype.hasOwnProperty.call(
+      SECTION_RENDERERS,
+      section
+    );
+  }
 
   function getActiveSection() {
     if (typeof window === "undefined") {
@@ -377,7 +307,7 @@ export function createIntegrationPortalViews({
         .replace(/^#/, "")
         .trim();
 
-    return SECTION_RENDERERS[hash]
+    return hasSection(hash)
       ? hash
       : "overview";
   }
@@ -458,13 +388,17 @@ export function createIntegrationPortalViews({
     state,
     activeSection
   }) {
+    const section =
+      hasSection(activeSection)
+        ? activeSection
+        : "overview";
+
     const renderSection =
-      SECTION_RENDERERS[activeSection] ||
-      SECTION_RENDERERS.overview;
+      SECTION_RENDERERS[section];
 
     return `
       <section
-        id="${text(activeSection)}"
+        id="${text(section)}"
         class="portal-section-anchor"
       >
         ${renderSection(state)}
