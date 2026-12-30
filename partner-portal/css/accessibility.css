@@ -1,0 +1,51 @@
+
+/* partner-portal/css/accessibility.css */
+
+/* --------------------------------------------------
+   Keyboard focus
+-------------------------------------------------- */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------
+   Focus on dark surfaces
+-------------------------------------------------- */
+
+.portal-topbar a:focus-visible,
+.portal-topbar button:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* --------------------------------------------------
+   Focus inside profile dropdown
+-------------------------------------------------- */
+
+.portal-profile-dropdown a:focus-visible,
+.portal-profile-dropdown button:focus-visible {
+  outline-color: var(--navy);
+}
+
+/* --------------------------------------------------
+   Reduced motion preferences
+-------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
