@@ -6,22 +6,22 @@
 -------------------------------------------------- */
 
 .portal-form,
-.portal-two-column-form {
+.two-column-form {
   display: grid;
   gap: 14px;
   min-width: 0;
 }
 
-.portal-two-column-form {
+.two-column-form {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.portal-two-column-form > * {
+.two-column-form > * {
   min-width: 0;
 }
 
-.portal-two-column-form textarea,
-.portal-two-column-form .portal-form-actions {
+.two-column-form textarea,
+.two-column-form .portal-form-actions {
   grid-column: 1 / -1;
 }
 
@@ -49,10 +49,10 @@
 .portal-form input,
 .portal-form textarea,
 .portal-form select,
-.portal-two-column-form input,
-.portal-two-column-form textarea,
-.portal-two-column-form select,
-.portal-country-trigger {
+.two-column-form input,
+.two-column-form textarea,
+.two-column-form select,
+.country-select-trigger {
   width: 100%;
   min-width: 0;
   min-height: 46px;
@@ -72,10 +72,10 @@
 .portal-form input:focus,
 .portal-form textarea:focus,
 .portal-form select:focus,
-.portal-two-column-form input:focus,
-.portal-two-column-form textarea:focus,
-.portal-two-column-form select:focus,
-.portal-country-trigger:focus {
+.two-column-form input:focus,
+.two-column-form textarea:focus,
+.two-column-form select:focus,
+.country-select-trigger:focus {
   border-color: rgba(0, 51, 102, 0.34);
   box-shadow: 0 0 0 4px var(--navy-soft);
 }
@@ -85,7 +85,7 @@
 -------------------------------------------------- */
 
 .portal-form textarea,
-.portal-two-column-form textarea {
+.two-column-form textarea {
   min-height: 96px;
   resize: vertical;
 }
@@ -96,8 +96,8 @@
 
 .portal-form input::placeholder,
 .portal-form textarea::placeholder,
-.portal-two-column-form input::placeholder,
-.portal-two-column-form textarea::placeholder {
+.two-column-form input::placeholder,
+.two-column-form textarea::placeholder {
   color: #667085;
 }
 
@@ -106,7 +106,7 @@
 -------------------------------------------------- */
 
 .portal-form select,
-.portal-two-column-form select {
+.two-column-form select {
   cursor: pointer;
 }
 
@@ -114,7 +114,7 @@
    International phone field
 -------------------------------------------------- */
 
-.portal-phone-grid {
+.phone-field {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -125,13 +125,13 @@
    Country selector
 -------------------------------------------------- */
 
-.portal-country-shell {
+.country-select-shell {
   position: relative;
   width: 100%;
   min-width: 0;
 }
 
-.portal-country-trigger {
+.country-select-trigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -139,7 +139,7 @@
   cursor: pointer;
 }
 
-.portal-country-value {
+.country-select-value {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -148,11 +148,11 @@
   font-weight: 600;
 }
 
-.portal-country-value.has-value {
+.country-select-shell.has-value .country-select-value {
   color: var(--text);
 }
 
-.portal-country-chevron {
+.country-select-chevron {
   flex: 0 0 auto;
   color: var(--muted);
 }
@@ -161,7 +161,7 @@
    Country dropdown menu
 -------------------------------------------------- */
 
-.portal-country-menu {
+.country-select-menu {
   display: none;
   position: absolute;
   top: calc(100% + 8px);
@@ -179,7 +179,7 @@
   padding: 8px;
 }
 
-.portal-country-menu.is-open {
+.country-select-shell.is-open .country-select-menu {
   display: grid;
   gap: 4px;
 }
@@ -188,7 +188,7 @@
    Country options
 -------------------------------------------------- */
 
-.portal-country-option {
+.country-select-option {
   width: 100%;
   min-height: 44px;
   display: flex;
@@ -204,11 +204,11 @@
   font-weight: 650;
 }
 
-.portal-country-option:hover {
+.country-select-option:hover {
   background: var(--navy-soft);
 }
 
-.portal-country-option input {
+.country-select-option input {
   width: auto;
   min-height: 0;
   accent-color: var(--mint);
@@ -219,7 +219,7 @@
 -------------------------------------------------- */
 
 @media (min-width: 640px) {
-  .portal-two-column-form {
+  .two-column-form {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -232,13 +232,13 @@
     width: auto;
   }
 
-  .portal-phone-grid {
+  .phone-field {
     grid-template-columns:
       minmax(145px, 190px)
       minmax(0, 1fr);
   }
 
-  .portal-country-option {
+  .country-select-option {
     font-size: inherit;
   }
 }
@@ -251,10 +251,10 @@
   .portal-form input,
   .portal-form textarea,
   .portal-form select,
-  .portal-two-column-form input,
-  .portal-two-column-form textarea,
-  .portal-two-column-form select,
-  .portal-country-trigger {
+  .two-column-form input,
+  .two-column-form textarea,
+  .two-column-form select,
+  .country-select-trigger {
     font-size: inherit;
   }
 }
