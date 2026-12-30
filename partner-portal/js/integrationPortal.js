@@ -22,7 +22,7 @@ import {
 
 import {
   createIntegrationPortalViews
-} from "./integrationPortalViews.js";
+} from "./integrationPortalViews.js?v=8";
 
 import {
   PORTAL_ACTION,
