@@ -20,7 +20,7 @@ import {
 
 import {
   createPortalOnboardingView
-} from "./views/portalOnboardingView.js";
+} from "./views/portalOnboardingView.js?v=8";
 
 import {
   createPortalKybView
