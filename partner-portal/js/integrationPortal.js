@@ -716,6 +716,34 @@ async function copySecret() {
   }
 }
 
+function bindEnvironmentCopy() {
+  root
+    .querySelectorAll("[data-copy-environment-id]")
+    .forEach(button => {
+      button.addEventListener("click", async () => {
+        const environmentId =
+          button.dataset.copyEnvironmentId;
+
+        if (!environmentId) {
+          return;
+        }
+
+        try {
+          await navigator.clipboard.writeText(
+            environmentId
+          );
+
+          button.textContent = "Copied";
+        } catch {
+          window.prompt(
+            "Copy this environment ID:",
+            environmentId
+          );
+        }
+      });
+    });
+}
+
 /* --------------------------------------------------
    Dropdowns and profile menu
 -------------------------------------------------- */
@@ -1523,6 +1551,8 @@ function bindEvents() {
   bind("issue-pilot-credential", issuePilotCredential);
   bind("start-didit-kyb", startDiditKyb);
   bind("copy-secret", copySecret);
+
+  bindEnvironmentCopy();
 
   bindProfileMenu();
   bindSidebar();
