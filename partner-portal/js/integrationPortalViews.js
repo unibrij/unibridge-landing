@@ -1,4 +1,3 @@
-
 // partner-portal/js/integrationPortalViews.js
 
 import {
@@ -16,7 +15,7 @@ import {
 
 import {
   createPortalOverviewView
-} from "./views/portalOverviewView.js";
+} from "./views/portalOverviewView.js?v=9";
 
 import {
   createPortalOnboardingView
@@ -119,9 +118,13 @@ export function createIntegrationPortalViews({
   } = shared;
 
   function getEnvironments(state) {
-    return Array.isArray(state.environments)
-      ? state.environments
-      : [];
+    if (Array.isArray(state.environments)) {
+      return state.environments.filter(Boolean);
+    }
+
+    return Object.values(
+      state.environments || {}
+    ).filter(Boolean);
   }
 
   function getAuditEvents(state) {
@@ -137,8 +140,8 @@ export function createIntegrationPortalViews({
     const rows =
       environments.map(environment => [
         text(environment.id || "Environment"),
-        text(humanize(environment.type || "pilot")),
-        renderBadge(environment.status || "active"),
+        text(humanize(environment.type || "unknown")),
+        renderBadge(environment.status || "unknown"),
         text(environment.created_at || "Not available")
       ]);
 
@@ -218,14 +221,24 @@ export function createIntegrationPortalViews({
   }
 
   function renderAuditLog(state) {
+    const hasOrganization =
+      Boolean(state.organization?.id);
+
+    const hasActivityData =
+      Array.isArray(state.audit_events);
+
     const auditEvents =
       getAuditEvents(state);
 
     const rows =
       auditEvents.map(event => [
         text(humanize(event.type || event.action || "Portal event")),
-        renderBadge(event.status || "recorded"),
-        text(event.actor || event.actor_email || "System"),
+        renderBadge("recorded"),
+        text(
+          event.resource_type
+            ? humanize(event.resource_type)
+            : "Not available"
+        ),
         text(event.created_at || event.timestamp || "Not available")
       ]);
 
@@ -241,13 +254,24 @@ export function createIntegrationPortalViews({
         ${renderCard({
           title: "Audit events",
           description:
-            "Sensitive actions and important portal changes appear here.",
+            "Important recorded portal actions and changes appear here.",
           body: renderTable({
-            columns: ["Event", "Status", "Actor", "Created"],
+            columns: ["Event", "Status", "Resource", "Created"],
             rows,
-            emptyTitle: "No audit events",
+
+            emptyTitle:
+              !hasOrganization
+                ? "Organization required"
+                : hasActivityData
+                  ? "No audit events"
+                  : "Activity unavailable",
+
             emptyDescription:
-              "Audit activity will appear after onboarding or credential actions are recorded."
+              !hasOrganization
+                ? "Create or access your organization to view its audit activity."
+                : hasActivityData
+                  ? "Audit activity will appear after onboarding or credential actions are recorded."
+                  : "Audit activity could not be loaded. Please try refreshing the portal."
           })
         })}
       </div>
