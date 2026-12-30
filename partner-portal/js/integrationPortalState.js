@@ -48,8 +48,9 @@ function hasId(record) {
   return Boolean(normalizeString(record?.id));
 }
 
-function isApproved(value) {
-  return value === "approved";
+function isKybSubmitted(value) {
+  return value === "submitted" ||
+    value === "approved";
 }
 
 function isSubmitted(value) {
@@ -87,8 +88,9 @@ function canIssuePilotCredential(normalized = {}) {
         normalized.organization
       )
     ) &&
-    isApproved(normalized.organization?.kyb_status) &&
-    isEnabled(normalized.environments?.pilot)
+    isKybSubmitted(normalized.organization?.kyb_status) &&
+    isEnabled(normalized.environments?.pilot) &&
+    getApprovedCorridors(normalized.organization).length > 0
   );
 }
 
@@ -235,7 +237,7 @@ export function getPortalStep(state = {}) {
     return PORTAL_STEP.questionnaire;
   }
 
-  if (!isApproved(normalized.organization?.kyb_status)) {
+  if (!isKybSubmitted(normalized.organization?.kyb_status)) {
     return PORTAL_STEP.kyb;
   }
 
@@ -276,7 +278,7 @@ export function derivePortalActions(state = {}) {
     actions.push(PORTAL_ACTION.submit_questionnaire);
   }
 
-  if (!isApproved(normalized.organization?.kyb_status)) {
+  if (!isKybSubmitted(normalized.organization?.kyb_status)) {
     actions.push(PORTAL_ACTION.start_didit_kyb);
   }
 
