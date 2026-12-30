@@ -59,7 +59,7 @@ let sidebarOpen =
   false;
 
 const sidebarMediaQuery =
-  window.matchMedia("(max-width: 1023px)");
+  window.matchMedia("(max-width: 1024px)");
 
 function htmlEscape(value) {
   return normalizeString(value)
