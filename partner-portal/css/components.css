@@ -49,6 +49,44 @@
   font-size: 14px;
 }
 
+.portal-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.portal-page-actions > * {
+  max-width: 100%;
+}
+
+/* --------------------------------------------------
+   Section titles
+-------------------------------------------------- */
+
+.portal-section-title {
+  min-width: 0;
+  margin-bottom: 16px;
+}
+
+.portal-section-title h2 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.portal-section-title p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
 /* --------------------------------------------------
    Shared card surfaces
 -------------------------------------------------- */
@@ -129,6 +167,22 @@
 .portal-badge-neutral {
   background: #f2f4f7;
   color: #475467;
+}
+
+.portal-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.portal-icon-badge-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  color: var(--navy);
+  font-weight: 850;
 }
 
 /* --------------------------------------------------
@@ -272,6 +326,27 @@
    System feedback
 -------------------------------------------------- */
 
+.loading-card {
+  width: calc(100% - 32px);
+  max-width: 420px;
+  min-width: 0;
+  min-height: 96px;
+  display: grid;
+  place-items: center;
+  margin: 24px auto;
+  padding: 24px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
 .error-card {
   border-color: rgba(239, 68, 68, 0.25);
   background: #fff;
@@ -310,6 +385,16 @@
 
   .portal-page-header p {
     font-size: inherit;
+  }
+
+  .portal-page-actions {
+    width: auto;
+    flex: 0 1 auto;
+    justify-content: flex-end;
+  }
+
+  .portal-section-title h2 {
+    font-size: 18px;
   }
 
   .portal-eyebrow,
