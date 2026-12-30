@@ -50,7 +50,7 @@ export function createPortalLayoutView({ shared } = {}) {
       items: [
         ["overview", "Overview", icon.overview],
         ["onboarding", "Onboarding", icon.onboarding],
-        ["kyb", "KYB", icon.kyb]
+        ["kyb", "Compliance", icon.kyb]
       ]
     },
     {
