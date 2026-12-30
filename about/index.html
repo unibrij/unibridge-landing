@@ -23,567 +23,578 @@
     content="Access licensed financial infrastructure across markets through a single integration, with less operational and regulatory complexity."
   />
 
-  <meta
-    property="og:url"
-    content="https://unibrij.io/about/"
-  />
+  <meta property="og:url" content="https://unibrij.io/about/" />
+  <meta property="og:type" content="website" />
 
-  <meta
-    property="og:type"
-    content="website"
-  />
+  <link rel="canonical" href="https://unibrij.io/about/" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="shortcut icon" type="image/png" href="/favicon.png" />
 
-  <link
-    rel="canonical"
-    href="https://unibrij.io/about/"
-  />
-
-  <link
-    rel="icon"
-    type="image/png"
-    href="/favicon.png"
-  />
-
-  <link
-    rel="shortcut icon"
-    type="image/png"
-    href="/favicon.png"
-  />
+  <link rel="stylesheet" href="/partials/css/common.css" />
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --navy: #003366;
-      --navy-dark: #0b1230;
-      --teal: #00D4AA;
-      --teal-hover: #00b894;
-      --teal-dark: #00a98a;
-      --text: #23282f;
-      --muted: #5a6c7d;
-      --bg: #f8fafc;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    /*
+    --------------------------------------------------
+    About — local design tokens and base
+    --------------------------------------------------
+    */
 
     body {
-      font-family:
-        Inter,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Roboto,
-        sans-serif;
+      margin: 0;
+    }
+
+    .about-main {
+      --about-navy: #041e42;
+      --about-midnight: #03152e;
+      --about-teal: #00d4aa;
+      --about-teal-hover: #00b894;
+      --about-accent: #007e67;
+      --about-text: #152338;
+      --about-muted: #506173;
+      --about-surface: #f5f7fa;
+      --about-border: #e1e6ed;
+      --about-light-border: rgba(215, 226, 255, 0.14);
+
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0;
 
       background: #ffffff;
-      color: var(--text);
+      color: var(--about-text);
+      font-family:
+        Inter, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
       line-height: 1.65;
-      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: var(--navy);
-      text-decoration: none;
+    .about-main *,
+    .about-main *::before,
+    .about-main *::after {
+      box-sizing: border-box;
     }
 
-    a:hover {
-      color: var(--teal-dark);
-      text-decoration: underline;
+    .about-main h1,
+    .about-main h2,
+    .about-main h3,
+    .about-main p {
+      margin: 0;
+      font-family: inherit;
+      overflow-wrap: break-word;
     }
 
-    .content-container {
+    .about-main .content-container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    .about-main {
-      background: #ffffff;
+    .about-main .accent {
+      color: var(--about-accent);
+    }
+
+    .about-main .about-label,
+    .about-main .section-label {
+      display: block;
+      margin: 0 0 14px;
+      color: var(--about-accent);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
 
     /*
     --------------------------------------------------
-    Intro
+    Editorial opening
     --------------------------------------------------
     */
 
-    .about-intro-section {
-      background:
-        radial-gradient(
-          circle at 78% 8%,
-          rgba(0, 212, 170, 0.07),
-          transparent 32%
-        ),
-        linear-gradient(
-          135deg,
-          #ffffff 0%,
-          #f8fafc 100%
-        );
-
-      padding: 64px 0;
+    .about-main .about-intro-section {
+      margin: 0;
+      padding: 72px 0 68px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--about-border);
     }
 
-    .about-intro {
-      max-width: 980px;
+    .about-main .opening-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.95fr);
+      align-items: end;
+      gap: 56px;
     }
 
-    .about-label {
-      display: inline-block;
-      margin-bottom: 16px;
-
-      color: var(--teal-dark);
-      font-size: 13px;
-      font-weight: 750;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
+    .about-main .about-intro {
+      min-width: 0;
     }
 
-    .about-intro h1 {
-      margin: 0 0 24px;
-
-      color: var(--navy);
-
-      font-size: clamp(
-        2.35rem,
-        4.5vw,
-        3.5rem
-      );
-
-      line-height: 1.08;
-      letter-spacing: -0.045em;
+    .about-main .about-intro h1 {
+      margin-bottom: 24px;
+      color: var(--about-navy);
+      font-size: clamp(2.1rem, 3.6vw, 2.9rem);
       font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
     }
 
-    .about-intro h1 .accent {
+    .about-main .about-intro h1 .accent {
       display: block;
-      color: var(--teal-dark);
     }
 
-    .about-lead {
-      max-width: 800px;
-      margin: 0 0 16px;
-
-      color: var(--text);
-
-      font-size: 20px;
-      line-height: 1.55;
-      letter-spacing: -0.012em;
+    .about-main .about-lead {
+      max-width: 60ch;
+      margin-bottom: 16px;
+      color: var(--about-text);
+      font-size: 18px;
+      line-height: 1.65;
       font-weight: 500;
     }
 
-    .about-support {
-      max-width: 780px;
-      margin: 0;
-
-      color: var(--muted);
-
-      font-size: 16px;
-      line-height: 1.75;
-    }
-
-    /*
-    --------------------------------------------------
-    Shared section headings
-    --------------------------------------------------
-    */
-
-    .section-header {
-      max-width: 800px;
-      margin: 0 0 28px;
-    }
-
-    .section-label {
-      display: inline-block;
-      margin-bottom: 10px;
-
-      color: var(--teal-dark);
-
-      font-size: 12px;
-      font-weight: 750;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-    }
-
-    .section-header h2 {
-      margin: 0 0 12px;
-
-      color: var(--navy);
-
-      font-size: clamp(
-        1.85rem,
-        3.2vw,
-        2.5rem
-      );
-
-      line-height: 1.15;
-      letter-spacing: -0.035em;
-      font-weight: 700;
-    }
-
-    .section-header h2 .accent {
-      color: var(--teal-dark);
-    }
-
-    .section-header p {
-      margin: 0;
-
-      max-width: 780px;
-
-      color: var(--muted);
-
+    .about-main .about-support {
+      max-width: 62ch;
+      color: var(--about-muted);
       font-size: 16px;
       line-height: 1.7;
     }
 
     /*
     --------------------------------------------------
-    Mission
+    Institutional credentials
     --------------------------------------------------
     */
 
-    .mission-section {
-      background: #ffffff;
-      padding: 48px 0;
-
-      border-bottom:
-        1px solid
-        rgba(0, 51, 102, 0.07);
+    .about-main .company-block {
+      min-width: 0;
+      margin: 0;
+      padding: 28px 30px;
+      background:
+        radial-gradient(
+          62% 58% at 18% 18%,
+          rgba(155, 182, 218, 0.14),
+          transparent 74%
+        ),
+        radial-gradient(
+          95% 95% at 22% 24%,
+          rgba(22, 66, 124, 0.42),
+          var(--about-midnight) 84%
+        ),
+        var(--about-midnight);
+      color: #ffffff;
+      border: 1px solid var(--about-light-border);
+      border-radius: 12px;
     }
 
-    .mission-section .section-header {
-      margin-bottom: 0;
+    .about-main .company-block .section-label {
+      margin-bottom: 10px;
+      color: var(--about-teal);
+    }
+
+    .about-main .company-block h2 {
+      margin-bottom: 16px;
+      color: #ffffff;
+      font-size: 20px;
+      line-height: 1.35;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .about-main .company-meta {
+      display: grid;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--about-light-border);
+    }
+
+    .about-main .company-meta p {
+      color: #c9d7f2;
+      font-size: 14px;
+      line-height: 1.6;
+      font-variant-numeric: tabular-nums;
     }
 
     /*
     --------------------------------------------------
-    Approach
+    Section headings and mission
     --------------------------------------------------
     */
 
-    .approach-section {
-      background: var(--bg);
-      padding: 48px 0 56px;
+    .about-main .section-header {
+      min-width: 0;
+      margin: 0 0 32px;
     }
 
-    .approach-grid {
+    .about-main .section-header h2 {
+      color: var(--about-navy);
+      font-size: clamp(1.8rem, 3vw, 2.1rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+
+    .about-main .mission-section {
+      margin: 0;
+      padding: 64px 0;
+      background: var(--about-surface);
+      border-bottom: 1px solid var(--about-border);
+    }
+
+    .about-main .mission-grid {
       display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+      align-items: center;
+      gap: 56px;
+    }
 
-      grid-template-columns:
-        repeat(4, minmax(0, 1fr));
+    .about-main .mission-section .section-header {
+      margin: 0;
+    }
 
+    .about-main .mission-section .accent {
+      display: block;
+    }
+
+    .about-main .mission-statement {
+      max-width: 58ch;
+      color: var(--about-muted);
+      font-size: 18px;
+      line-height: 1.75;
+    }
+
+    /*
+    --------------------------------------------------
+    Approach and principles
+    --------------------------------------------------
+    */
+
+    .about-main .approach-section {
+      margin: 0;
+      padding: 68px 0 56px;
+      background: #ffffff;
+    }
+
+    .about-main .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
     }
 
-    .approach-card {
-      position: relative;
-      overflow: hidden;
-
-      padding: 26px 24px;
-
-      background: #ffffff;
-
-      border:
-        1px solid
-        rgba(0, 51, 102, 0.075);
-
-      border-radius: 18px;
-
-      box-shadow:
-        0 10px 30px
-        rgba(0, 51, 102, 0.04);
-    }
-
-    .approach-card::before {
-      content: "";
-
-      position: absolute;
-      left: 0;
-      top: 0;
-
-      width: 100%;
-      height: 3px;
-
-      background:
-        linear-gradient(
-          90deg,
-          var(--teal),
-          rgba(0, 212, 170, 0)
-        );
-
-      opacity: 0.72;
-    }
-
-    .approach-card h3 {
-      margin: 0 0 10px;
-
-      color: var(--navy);
-
-      font-size: 1.16rem;
-      line-height: 1.3;
-      letter-spacing: -0.018em;
-      font-weight: 700;
-    }
-
-    .approach-card p {
+    .about-main .approach-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
       margin: 0;
+      padding: 28px 30px;
+      background: var(--about-surface);
+      border: 1px solid var(--about-border);
+      border-radius: 12px;
+    }
 
-      color: var(--muted);
+    .about-main .approach-card::before {
+      content: "";
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--about-teal);
+    }
 
+    .about-main .approach-card h3 {
+      color: var(--about-navy);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.015em;
+    }
+
+    .about-main .approach-card p {
+      color: var(--about-muted);
       font-size: 15px;
       line-height: 1.65;
     }
 
     /*
     --------------------------------------------------
-    Company
+    Institutional call to action
     --------------------------------------------------
     */
 
-    .company-section {
-      background: #ffffff;
-      padding: 40px 0;
-    }
-
-    .company-block {
-      padding: 0;
-    }
-
-    .company-block h2 {
-      margin: 0 0 8px;
-
-      color: var(--navy);
-
-      font-size: 22px;
-      line-height: 1.3;
-      letter-spacing: -0.025em;
-      font-weight: 700;
-    }
-
-    .company-block p {
+    .about-main .about-cta-section {
       margin: 0;
-
-      color: var(--muted);
-
-      font-size: 14px;
-      line-height: 1.7;
-    }
-
-    /*
-    --------------------------------------------------
-    Call to action
-    --------------------------------------------------
-    */
-
-    .about-cta-section {
+      padding: 48px 0 68px;
       background: #ffffff;
-      padding: 0 0 48px;
     }
 
-    .about-cta {
+    .about-main .about-cta {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-
-      gap: 24px;
-
-      padding: 30px 32px;
-
-      background: var(--navy);
-
-      border-radius: 18px;
+      gap: 28px;
+      padding: 36px 40px;
+      background:
+        radial-gradient(
+          38% 68% at 14% 25%,
+          rgba(155, 182, 218, 0.14),
+          transparent 72%
+        ),
+        radial-gradient(
+          66% 96% at 16% 30%,
+          rgba(22, 66, 124, 0.44),
+          var(--about-midnight) 85%
+        ),
+        var(--about-midnight);
+      border: 1px solid var(--about-light-border);
+      border-radius: 12px;
     }
 
-    .about-cta h2 {
-      margin: 0;
-
+    .about-main .about-cta h2 {
       color: #ffffff;
-
-      font-size: clamp(
-        1.65rem,
-        3vw,
-        2.1rem
-      );
-
-      line-height: 1.2;
-      letter-spacing: -0.035em;
+      font-size: clamp(1.45rem, 2.6vw, 1.75rem);
+      line-height: 1.25;
       font-weight: 700;
+      letter-spacing: -0.025em;
     }
 
-    .about-cta-actions {
+    .about-main .about-cta-actions {
       display: flex;
-      align-items: center;
       flex-wrap: wrap;
-
+      align-items: center;
       gap: 12px;
+      min-width: 0;
+      max-width: 100%;
     }
 
-    .about-cta-primary,
-    .about-cta-secondary {
+    .about-main .about-cta-primary,
+    .about-main .about-cta-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-
-      padding: 12px 20px;
-
+      min-height: 44px;
+      padding: 12px 18px;
+      border: 1px solid transparent;
       border-radius: 8px;
-
       font-size: 14px;
-      line-height: 1.4;
       font-weight: 650;
-
-      transition:
-        background 0.2s ease,
-        border-color 0.2s ease;
+      line-height: 1.4;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
 
-    .about-cta-primary {
-      background: var(--teal);
-      color: var(--navy-dark);
-
-      border: 1px solid var(--teal);
+    .about-main .about-cta-primary {
+      background: var(--about-teal);
+      color: var(--about-midnight);
+      border-color: var(--about-teal);
     }
 
-    .about-cta-primary:hover {
-      background: var(--teal-hover);
-      border-color: var(--teal-hover);
-      color: var(--navy-dark);
+    .about-main .about-cta-primary:hover {
+      background: var(--about-teal-hover);
+      color: var(--about-midnight);
+      border-color: var(--about-teal-hover);
       text-decoration: none;
     }
 
-    .about-cta-secondary {
-      background: transparent;
+    .about-main .about-cta-secondary {
+      background: rgba(255, 255, 255, 0.04);
       color: #ffffff;
-
-      border:
-        1px solid
-        rgba(255, 255, 255, 0.4);
+      border-color: rgba(215, 226, 255, 0.32);
     }
 
-    .about-cta-secondary:hover {
-      background:
-        rgba(255, 255, 255, 0.08);
-
-      border-color: #ffffff;
+    .about-main .about-cta-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
       color: #ffffff;
+      border-color: rgba(215, 226, 255, 0.75);
       text-decoration: none;
+    }
+
+    .about-main .about-cta a:focus-visible {
+      outline: 3px solid #ffffff;
+      outline-offset: 4px;
     }
 
     /*
     --------------------------------------------------
-    Responsive
+    Responsive — tablet
     --------------------------------------------------
     */
 
-    @media (max-width: 1000px) {
-      .approach-grid {
-        grid-template-columns:
-          repeat(2, minmax(0, 1fr));
-
-        gap: 16px;
+    @media (max-width: 900px) {
+      .about-main .about-intro-section {
+        padding: 52px 0;
       }
 
-      .approach-card {
-        padding: 24px 22px;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .content-container {
-        padding: 0 18px;
+      .about-main .opening-grid,
+      .about-main .mission-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
       }
 
-      .about-intro-section {
+      .about-main .company-block {
+        width: 100%;
+        max-width: 640px;
+      }
+
+      .about-main .mission-section {
         padding: 44px 0;
       }
 
-      .about-label {
-        margin-bottom: 12px;
+      .about-main .approach-section {
+        padding: 48px 0 36px;
       }
 
-      .about-intro h1 {
+      .about-main .approach-card {
+        padding: 24px;
+      }
+
+      .about-main .about-cta-section {
+        padding: 24px 0 48px;
+      }
+
+      .about-main .about-cta {
+        padding: 28px;
+      }
+    }
+
+    /*
+    --------------------------------------------------
+    Responsive — mobile
+    --------------------------------------------------
+    */
+
+    @media (max-width: 640px) {
+      .about-main .content-container {
+        padding: 0 20px;
+      }
+
+      .about-main .about-intro-section {
+        padding: 38px 0 40px;
+      }
+
+      .about-main .opening-grid {
+        gap: 24px;
+      }
+
+      .about-main .about-label,
+      .about-main .section-label {
+        margin-bottom: 10px;
+        font-size: 11px;
+      }
+
+      .about-main .about-intro h1 {
         margin-bottom: 20px;
-
-        font-size: 34px;
-        line-height: 1.1;
+        font-size: clamp(1.85rem, 8.3vw, 2.1rem);
+        line-height: 1.12;
       }
 
-      .about-lead {
-        font-size: 18px;
-        line-height: 1.55;
+      .about-main .about-lead {
+        margin-bottom: 12px;
+        font-size: 16px;
+        line-height: 1.65;
       }
 
-      .about-support {
+      .about-main .about-support {
         font-size: 15px;
+        line-height: 1.65;
       }
 
-      .mission-section {
-        padding: 32px 0;
-      }
-
-      .approach-section {
-        padding: 32px 0 40px;
-      }
-
-      .section-header {
-        margin-bottom: 24px;
-      }
-
-      .section-header h2 {
-        font-size: 28px;
-      }
-
-      .approach-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .approach-card {
+      .about-main .company-block {
         padding: 22px;
-        border-radius: 16px;
       }
 
-      .company-section {
-        padding: 32px 0;
+      .about-main .company-block h2 {
+        margin-bottom: 12px;
+        font-size: 18px;
       }
 
-      .company-block h2 {
-        font-size: 20px;
+      .about-main .company-meta {
+        gap: 8px;
+        padding-top: 12px;
       }
 
-      .about-cta-section {
-        padding-bottom: 32px;
+      .about-main .section-header {
+        margin-bottom: 22px;
       }
 
-      .about-cta {
+      .about-main .section-header h2 {
+        font-size: 27px;
+      }
+
+      .about-main .mission-section {
+        padding: 36px 0;
+      }
+
+      .about-main .mission-grid {
+        gap: 14px;
+      }
+
+      .about-main .mission-statement {
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      .about-main .approach-section {
+        padding: 38px 0;
+      }
+
+      .about-main .approach-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+
+      .about-main .approach-card {
+        gap: 8px;
+        padding: 20px;
+      }
+
+      .about-main .approach-card h3 {
+        font-size: 17px;
+      }
+
+      .about-main .about-cta-section {
+        padding: 12px 0 40px;
+      }
+
+      .about-main .about-cta {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
         padding: 26px 22px;
-        gap: 20px;
       }
 
-      .about-cta-actions {
+      .about-main .about-cta-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
         width: 100%;
       }
 
-      .about-cta-primary,
-      .about-cta-secondary {
+      .about-main .about-cta-primary,
+      .about-main .about-cta-secondary {
         width: 100%;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .about-main .content-container {
+        padding: 0 16px;
+      }
+
+      .about-main .company-block,
+      .about-main .about-cta {
+        padding: 20px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
+      .about-main *,
+      .about-main *::before,
+      .about-main *::after {
+        animation: none !important;
+        transition: none !important;
       }
     }
   </style>
@@ -594,25 +605,17 @@
 
   <main class="about-main">
 
-    <!--
-    ==================================================
-    About UniBridge
-    ==================================================
-    -->
+    <!-- About UniBridge and company credentials -->
 
-    <section class="about-intro-section">
-      <div class="content-container">
+    <section class="about-intro-section" aria-labelledby="about-title">
+      <div class="content-container opening-grid">
+
         <div class="about-intro">
+          <span class="about-label">About UniBridge</span>
 
-          <span class="about-label">
-            About UniBridge
-          </span>
-
-          <h1>
+          <h1 id="about-title">
             Global financial infrastructure.
-            <span class="accent">
-              Made accessible.
-            </span>
+            <span class="accent">Made accessible.</span>
           </h1>
 
           <p class="about-lead">
@@ -627,153 +630,14 @@
             supported local payment methods without
             taking custody of customer funds.
           </p>
-
-        </div>
-      </div>
-    </section>
-
-    <!--
-    ==================================================
-    Our mission
-    ==================================================
-    -->
-
-    <section class="mission-section">
-      <div class="content-container">
-
-        <div class="section-header">
-
-          <span class="section-label">
-            Our mission
-          </span>
-
-          <h2>
-            Simplify access.
-            <span class="accent">
-              Expand opportunity.
-            </span>
-          </h2>
-
-          <p>
-            We believe expanding into new markets
-            should not require rebuilding financial
-            infrastructure from the ground up or
-            committing to substantial fixed costs.
-          </p>
-
         </div>
 
-      </div>
-    </section>
+        <section class="company-block" aria-labelledby="company-title">
+          <span class="section-label">Company</span>
 
-    <!--
-    ==================================================
-    Our approach
-    ==================================================
-    -->
+          <h2 id="company-title">UniBridge Technologies Ltd.</h2>
 
-    <section class="approach-section">
-      <div class="content-container">
-
-        <div class="section-header">
-
-          <span class="section-label">
-            Our approach
-          </span>
-
-          <h2>
-            Infrastructure built around
-            <span class="accent">
-              simplicity.
-            </span>
-          </h2>
-
-        </div>
-
-        <div class="approach-grid">
-
-          <article class="approach-card">
-
-            <h3>
-              One integration
-            </h3>
-
-            <p>
-              Access multiple financial capabilities
-              without building separate provider
-              integrations.
-            </p>
-
-          </article>
-
-          <article class="approach-card">
-
-            <h3>
-              Pay as you go
-            </h3>
-
-            <p>
-              No UniBridge setup fees or mandatory
-              subscriptions under our standard
-              pay-as-you-go model.
-              Pay for what you use.
-            </p>
-
-          </article>
-
-          <article class="approach-card">
-
-            <h3>
-              Local infrastructure
-            </h3>
-
-            <p>
-              Access established financial infrastructure
-              across supported markets without rebuilding
-              local connectivity.
-            </p>
-
-          </article>
-
-          <article class="approach-card">
-
-            <h3>
-              Reduced complexity
-            </h3>
-
-            <p>
-              Coordinated financial workflows and
-              clearly defined operating
-              responsibilities.
-            </p>
-
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!--
-    ==================================================
-    Company
-    ==================================================
-    -->
-
-    <section class="company-section">
-      <div class="content-container">
-
-        <div class="company-block">
-
-          <div>
-
-            <span class="section-label">
-              Company
-            </span>
-
-            <h2>
-              UniBridge Technologies Ltd.
-            </h2>
-
+          <div class="company-meta">
             <p>
               Registered in the United Kingdom ·
               Company No. 16823304
@@ -783,47 +647,114 @@
               Related U.S. corporation:
               UniBridge Technologies Inc.
             </p>
-
           </div>
-
-        </div>
+        </section>
 
       </div>
     </section>
 
-    <!--
-    ==================================================
-    Call to action
-    ==================================================
-    -->
+    <!-- Our mission -->
 
-    <section class="about-cta-section">
+    <section class="mission-section" aria-labelledby="mission-title">
+      <div class="content-container mission-grid">
+
+        <div class="section-header">
+          <span class="section-label">Our mission</span>
+
+          <h2 id="mission-title">
+            Simplify access.
+            <span class="accent">Expand opportunity.</span>
+          </h2>
+        </div>
+
+        <p class="mission-statement">
+          We believe expanding into new markets
+          should not require rebuilding financial
+          infrastructure from the ground up or
+          committing to substantial fixed costs.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- Our approach -->
+
+    <section class="approach-section" aria-labelledby="approach-title">
+      <div class="content-container">
+
+        <div class="section-header">
+          <span class="section-label">Our approach</span>
+
+          <h2 id="approach-title">
+            Infrastructure built around
+            <span class="accent">simplicity.</span>
+          </h2>
+        </div>
+
+        <div class="approach-grid">
+
+          <article class="approach-card">
+            <h3>One integration</h3>
+
+            <p>
+              Access multiple financial capabilities
+              without building separate provider
+              integrations.
+            </p>
+          </article>
+
+          <article class="approach-card">
+            <h3>Pay as you go</h3>
+
+            <p>
+              No UniBridge setup fees or mandatory
+              subscriptions under our standard
+              pay-as-you-go model.
+              Pay for what you use.
+            </p>
+          </article>
+
+          <article class="approach-card">
+            <h3>Local infrastructure</h3>
+
+            <p>
+              Access established financial infrastructure
+              across supported markets without rebuilding
+              local connectivity.
+            </p>
+          </article>
+
+          <article class="approach-card">
+            <h3>Reduced complexity</h3>
+
+            <p>
+              Coordinated financial workflows and
+              clearly defined operating
+              responsibilities.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to action -->
+
+    <section class="about-cta-section" aria-labelledby="about-cta-title">
       <div class="content-container">
 
         <div class="about-cta">
-
-          <h2>
-            Go global. Stay simple.
-          </h2>
+          <h2 id="about-cta-title">Go global. Stay simple.</h2>
 
           <div class="about-cta-actions">
-
-            <a
-              href="/developers/"
-              class="about-cta-primary"
-            >
+            <a href="/developers/" class="about-cta-primary">
               Explore Developer Platform
             </a>
 
-            <a
-              href="/contact.html"
-              class="about-cta-secondary"
-            >
+            <a href="/contact.html" class="about-cta-secondary">
               Contact us
             </a>
-
           </div>
-
         </div>
 
       </div>
