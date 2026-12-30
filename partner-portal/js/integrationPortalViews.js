@@ -1,11 +1,6 @@
 // partner-portal/js/integrationPortalViews.js
 
 import {
-  getApprovedPilotCorridors,
-  getPilotEnvironment
-} from "./integrationPortalState.js";
-
-import {
   createPortalSharedView
 } from "./views/portalSharedView.js";
 
@@ -37,10 +32,6 @@ import {
   createPortalApiKeysView
 } from "./views/portalApiKeysView.js";
 
-import {
-  createPortalMetricSummaryView
-} from "./views/portalMetricSummaryView.js";
-
 export function createIntegrationPortalViews({
   htmlEscape,
   can
@@ -67,13 +58,6 @@ export function createIntegrationPortalViews({
       shared
     });
 
-  const metricSummaryView =
-    createPortalMetricSummaryView({
-      shared,
-      getApprovedPilotCorridors,
-      getPilotEnvironment
-    });
-
   const overviewView =
     createPortalOverviewView({
       shared
@@ -93,8 +77,7 @@ export function createIntegrationPortalViews({
 
   const pilotAccessView =
     createPortalPilotAccessView({
-      shared,
-      can
+      shared
     });
 
   const corridorsView =
@@ -117,107 +100,10 @@ export function createIntegrationPortalViews({
     renderTable
   } = shared;
 
-  function getEnvironments(state) {
-    if (Array.isArray(state.environments)) {
-      return state.environments.filter(Boolean);
-    }
-
-    return Object.values(
-      state.environments || {}
-    ).filter(Boolean);
-  }
-
   function getAuditEvents(state) {
     return Array.isArray(state.audit_events)
       ? state.audit_events
       : [];
-  }
-
-  function renderEnvironments(state) {
-    const environments =
-      getEnvironments(state);
-
-    const rows =
-      environments.map(environment => [
-        text(environment.id || "Environment"),
-        text(humanize(environment.type || "unknown")),
-        renderBadge(environment.status || "unknown"),
-        text(environment.created_at || "Not available")
-      ]);
-
-    return `
-      <div class="portal-environments-page">
-        ${renderPageHeader({
-          eyebrow: "Environments",
-          title: "Integration environments",
-          description:
-            "Review environments assigned to this application."
-        })}
-
-        ${metricSummaryView.renderEnvironmentMetrics(state)}
-
-        ${renderCard({
-          title: "Environment list",
-          description:
-            "Environment records currently visible to the partner portal.",
-          body: renderTable({
-            columns: ["Environment ID", "Type", "Status", "Created"],
-            rows,
-            emptyTitle: "No environments",
-            emptyDescription:
-              "Environments will appear after an application is created."
-          })
-        })}
-      </div>
-    `;
-  }
-
-  function renderLimits(state) {
-    const pilotLimits =
-      state.pilot_access?.limits ||
-      state.application?.pilot_limits ||
-      state.organization?.pilot_limits ||
-      {};
-
-    return `
-      <div class="portal-limits-page">
-        ${renderPageHeader({
-          eyebrow: "Limits",
-          title: "Pilot limits",
-          description:
-            "Review the current limits configured for your pilot environment."
-        })}
-
-        ${metricSummaryView.renderLimitMetrics({
-          ...state,
-          pilot_limits: pilotLimits
-        })}
-
-        ${renderCard({
-          title: "Limit policy",
-          description:
-            "Pilot and production limits are reviewed separately.",
-          body: `
-            <div class="portal-detail-list">
-              <div>
-                <span>Pilot limits</span>
-                <strong>Configured after onboarding review and corridor approval.</strong>
-              </div>
-
-              <div>
-                <span>Production limits</span>
-                <strong>Reviewed during go-live approval.</strong>
-              </div>
-
-              <div>
-                <span>API enforcement</span>
-                <strong>Requests must stay within the approved environment limits.</strong>
-              </div>
-            </div>
-          `
-        })}
-      </div>
-    `;
   }
 
   function renderAuditLog(state) {
@@ -295,9 +181,6 @@ export function createIntegrationPortalViews({
     kyb: state =>
       kybView.renderKyb(state),
 
-    pilot: state =>
-      pilotAccessView.renderPilotAccess(state),
-
     corridors: state =>
       corridorsView.renderCorridors(state),
 
@@ -305,10 +188,7 @@ export function createIntegrationPortalViews({
       apiKeysView.renderApiKeys(state),
 
     environments: state =>
-      renderEnvironments(state),
-
-    limits: state =>
-      renderLimits(state),
+      pilotAccessView.renderPilotAccess(state),
 
     "audit-log": state =>
       renderAuditLog(state)
@@ -330,6 +210,16 @@ export function createIntegrationPortalViews({
       String(window.location.hash || "")
         .replace(/^#/, "")
         .trim();
+
+    if (hash === "pilot" || hash === "limits") {
+      window.history.replaceState(
+        window.history.state,
+        "",
+        "#environments"
+      );
+
+      return "environments";
+    }
 
     return hasSection(hash)
       ? hash
