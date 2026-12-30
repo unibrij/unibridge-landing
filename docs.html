@@ -23,34 +23,22 @@
     content="One financial infrastructure. Independent capabilities. Clear operating responsibilities without UniBridge taking custody of customer funds."
   />
 
-  <meta
-    property="og:url"
-    content="https://unibrij.io/docs.html"
-  />
+  <meta property="og:url" content="https://unibrij.io/docs.html" />
+  <meta property="og:type" content="website" />
 
-  <meta
-    property="og:type"
-    content="website"
-  />
+  <link rel="canonical" href="https://unibrij.io/docs.html" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="shortcut icon" type="image/png" href="/favicon.png" />
 
-  <link
-    rel="canonical"
-    href="https://unibrij.io/docs.html"
-  />
-
-  <link
-    rel="icon"
-    type="image/png"
-    href="/favicon.png"
-  />
-
-  <link
-    rel="shortcut icon"
-    type="image/png"
-    href="/favicon.png"
-  />
+  <link rel="stylesheet" href="/partials/css/common.css" />
 
   <style>
+    /*
+    --------------------------------------------------
+    Base — preserve shared header and footer inheritance
+    --------------------------------------------------
+    */
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -67,8 +55,7 @@
       --muted: #5a6c7d;
       --bg: #f8fafc;
       --border: rgba(0, 51, 102, 0.08);
-      --shadow:
-        0 10px 30px rgba(0, 51, 102, 0.04);
+      --shadow: 0 10px 30px rgba(0, 51, 102, 0.04);
     }
 
     html {
@@ -76,6 +63,8 @@
     }
 
     body {
+      margin: 0;
+
       font-family:
         Inter,
         -apple-system,
@@ -100,73 +89,119 @@
       text-decoration: underline;
     }
 
-    .docs-container {
+    /*
+    --------------------------------------------------
+    Operating Model — local design tokens
+    --------------------------------------------------
+    */
+
+    .operating-model {
+      --model-navy: #041e42;
+      --model-midnight: #03152e;
+      --model-teal: #00d4aa;
+      --model-accent: #007e67;
+      --model-text: #152338;
+      --model-muted: #506173;
+      --model-bg: #f5f7fa;
+      --model-surface: #ffffff;
+      --model-border: #e1e6ed;
+      --model-light-border: rgba(215, 226, 255, 0.14);
+
+      --model-dark-gradient:
+        radial-gradient(
+          38% 68% at 14% 25%,
+          rgba(155, 182, 218, 0.14),
+          transparent 72%
+        ),
+        radial-gradient(
+          66% 96% at 16% 30%,
+          rgba(22, 66, 124, 0.44),
+          #03152e 85%
+        ),
+        #03152e;
+
+      --model-font-mono:
+        "IBM Plex Mono",
+        ui-monospace,
+        SFMono-Regular,
+        Consolas,
+        monospace;
+
       width: 100%;
-      max-width: 1120px;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+
+      background: var(--model-bg);
+      color: var(--model-text);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .operating-model h1,
+    .operating-model h2,
+    .operating-model h3,
+    .operating-model p {
+      margin: 0;
+      font-family: inherit;
+      overflow-wrap: break-word;
+    }
+
+    .operating-model .docs-container {
+      width: 100%;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
     /*
     --------------------------------------------------
-    Hero
+    Editorial hero
     --------------------------------------------------
     */
 
-    .docs-hero {
-      padding: 64px 0 48px;
+    .operating-model .docs-hero {
+      margin: 0;
+      padding: 72px 0 64px;
 
-      background:
-        radial-gradient(
-          circle at 78% 12%,
-          rgba(0, 212, 170, 0.055),
-          transparent 30%
-        ),
-        linear-gradient(
-          135deg,
-          #ffffff 0%,
-          #f8fafc 100%
-        );
+      background: var(--model-surface);
+      border-bottom: 1px solid var(--model-border);
     }
 
-    .subtle-label {
-      display: inline-block;
-      margin-bottom: 16px;
+    .operating-model .subtle-label {
+      display: block;
+      margin-bottom: 14px;
 
-      color: var(--teal-dark);
+      color: var(--model-accent);
 
-      font-size: 13px;
-      font-weight: 750;
-      letter-spacing: 0.09em;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
     }
 
-    .docs-hero h1 {
+    .operating-model .docs-hero h1 {
       max-width: 980px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
 
-      color: var(--navy);
+      color: var(--model-navy);
 
-      font-size: clamp(
-        2.35rem,
-        4.5vw,
-        3.5rem
-      );
-
-      line-height: 1.08;
+      font-size: clamp(2.1rem, 3.6vw, 2.9rem);
+      line-height: 1.12;
       font-weight: 700;
-      letter-spacing: -0.045em;
+      letter-spacing: -0.035em;
     }
 
-    .docs-hero h1 .accent {
+    .operating-model .docs-hero h1 .accent {
       display: block;
-      color: var(--teal-dark);
+      color: var(--model-accent);
     }
 
-    .intro {
-      max-width: 800px;
+    .operating-model .intro {
+      max-width: 740px;
 
-      color: var(--muted);
+      color: var(--model-muted);
 
       font-size: 18px;
       line-height: 1.7;
@@ -174,351 +209,740 @@
 
     /*
     --------------------------------------------------
-    Operating model
+    Operating Model — content layout
     --------------------------------------------------
     */
 
-    .docs-main {
-      padding: 24px 0 56px;
+    .operating-model .docs-main {
+      margin: 0;
+      padding: 44px 0 68px;
+      background: var(--model-bg);
     }
 
-    .docs-grid {
+    .operating-model .docs-grid {
       display: grid;
-      gap: 20px;
+      gap: 28px;
     }
 
-    .card {
-      background: #ffffff;
+    .operating-model .card {
+      min-width: 0;
+      margin: 0;
+      padding: 36px 40px;
 
-      padding: 28px;
+      background: var(--model-surface);
 
-      border: 1px solid var(--border);
-      border-radius: 18px;
-
-      box-shadow: var(--shadow);
+      border: 1px solid var(--model-border);
+      border-radius: 12px;
     }
 
-    .card h2 {
-      margin-bottom: 14px;
+    .operating-model .card h2 {
+      margin-bottom: 12px;
 
-      color: var(--navy);
+      color: var(--model-navy);
 
-      font-size: 1.5rem;
+      font-size: 25px;
       line-height: 1.28;
       font-weight: 700;
       letter-spacing: -0.025em;
     }
 
-    .card p {
+    .operating-model .card p {
       margin-bottom: 14px;
 
-      color: var(--muted);
+      color: var(--model-muted);
 
       font-size: 15px;
       line-height: 1.75;
     }
 
-    .card p:last-child {
-      margin-bottom: 0;
+    .operating-model .card > p:not(.capability-note):not(.highlight) {
+      max-width: 78ch;
     }
 
-    .highlight {
-      color: var(--teal-dark) !important;
-      font-weight: 650;
-    }
-
-    .flow {
-      margin: 18px 0;
-      padding: 20px;
-
-      background: var(--navy);
-      color: #ffffff;
-
-      border-radius: 12px;
-
-      text-align: center;
-      font-size: 15px;
-      font-weight: 650;
-      line-height: 1.6;
-      letter-spacing: -0.01em;
-
-      overflow-wrap: anywhere;
-    }
-
-    .card ul {
-      margin: 0 0 16px 20px;
-      padding: 0;
-
-      color: var(--muted);
-
-      font-size: 15px;
-    }
-
-    .card li {
-      margin-bottom: 8px;
-      line-height: 1.65;
-    }
-
-    .card li:last-child {
+    .operating-model .card p:last-child {
       margin-bottom: 0;
     }
 
     /*
     --------------------------------------------------
-    Capability panels
+    Capability and responsibility panels
     --------------------------------------------------
     */
 
-    .split-card {
+    .operating-model .split-card {
       display: grid;
-
-      grid-template-columns:
-        repeat(2, minmax(0, 1fr));
-
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
     }
 
-    .mini-panel {
-      padding: 24px;
+    .operating-model .mini-panel {
+      min-width: 0;
+      margin: 0;
+      padding: 24px 26px;
 
-      background: var(--bg);
+      background: var(--model-bg);
 
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      border: 1px solid var(--model-border);
+      border-radius: 10px;
     }
 
-    .mini-panel h3 {
+    .operating-model .mini-panel h3 {
       margin-bottom: 10px;
 
-      color: var(--navy);
+      color: var(--model-navy);
 
-      font-size: 1.16rem;
-      line-height: 1.35;
+      font-size: 18px;
+      line-height: 1.4;
       font-weight: 700;
-      letter-spacing: -0.018em;
+      letter-spacing: -0.015em;
     }
 
-    .mini-panel p {
+    .operating-model .mini-panel p {
       font-size: 15px;
-      line-height: 1.7;
+      line-height: 1.65;
     }
 
-    .mini-panel .flow {
-      margin: 16px 0;
-      padding: 16px;
-
-      font-size: 14px;
-    }
-
-    .capability-link {
+    .operating-model .capability-link {
       display: inline-block;
       margin-top: 4px;
 
-      color: var(--navy);
+      color: var(--model-accent);
 
       font-size: 14px;
       font-weight: 650;
+      line-height: 1.5;
     }
 
-    .capability-note {
-      margin-top: 18px;
+    .operating-model .capability-link:hover {
+      color: var(--model-navy);
+    }
+
+    .operating-model .card .capability-note {
+      margin-top: 20px;
     }
 
     /*
     --------------------------------------------------
-    Call to action
+    Shared architectural diagram surface
     --------------------------------------------------
     */
 
-    .docs-cta {
+    .operating-model .flow {
+      min-width: 0;
+      margin: 20px 0;
+      padding: 26px 28px;
+
+      background: var(--model-dark-gradient);
+      color: #eaf1ff;
+
+      border: 1px solid var(--model-light-border);
+      border-radius: 10px;
+
+      font-family: var(--model-font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .operating-model .flow ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .operating-model .flow li {
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+
+      color: inherit;
+      overflow-wrap: break-word;
+    }
+
+    /*
+    --------------------------------------------------
+    Independent capability conduits
+    --------------------------------------------------
+    */
+
+    .operating-model .flow-conduit {
+      margin: 16px 0;
+      padding: 17px 18px;
+    }
+
+    .operating-model .flow-conduit ol {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .operating-model .flow-conduit li {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      font-size: 12px;
+    }
+
+    .operating-model .flow-conduit li::before {
+      content: "";
+
+      display: block;
+      width: 8px;
+      height: 8px;
+
+      flex: 0 0 8px;
+
+      background: #91a8c8;
+      border-radius: 50%;
+    }
+
+    .operating-model .flow-conduit li:first-child {
+      flex: 1 1 auto;
+    }
+
+    .operating-model .flow-conduit li:first-child::after {
+      content: "";
+
+      display: block;
+      flex: 1 1 28px;
+      min-width: 12px;
+      height: 1px;
+
+      margin-left: 4px;
+
+      background: linear-gradient(
+        90deg,
+        rgba(145, 168, 200, 0.35),
+        rgba(0, 212, 170, 0.75)
+      );
+    }
+
+    .operating-model .flow-conduit li:last-child::before {
+      background: var(--model-teal);
+    }
+
+    /*
+    --------------------------------------------------
+    Execution lifecycle — neutral illustrative stations
+    --------------------------------------------------
+    */
+
+    .operating-model .flow-lifecycle {
+      padding: 28px;
+    }
+
+    .operating-model .flow-lifecycle ol {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .operating-model .flow-lifecycle li {
+      position: relative;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+
+      text-align: center;
+    }
+
+    .operating-model .flow-lifecycle li::before {
+      content: "";
+
+      position: relative;
+      z-index: 1;
+
+      display: block;
+      width: 20px;
+      height: 20px;
+
+      flex-shrink: 0;
+
+      background:
+        radial-gradient(
+          circle,
+          #8da5c7 0 3px,
+          #10294b 4px
+        );
+
+      border: 1px solid rgba(145, 168, 200, 0.65);
+      border-radius: 50%;
+    }
+
+    .operating-model .flow-lifecycle li:not(:last-child)::after {
+      content: "";
+
+      position: absolute;
+      top: 9px;
+      left: 50%;
+
+      width: 100%;
+      height: 1px;
+
+      background: rgba(0, 212, 170, 0.45);
+    }
+
+    .operating-model .lifecycle-details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 28px;
+
+      margin: 0 0 18px;
+      padding-left: 20px;
+
+      color: var(--model-text);
+
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .operating-model .lifecycle-details li {
+      margin: 0;
+    }
+
+    .operating-model .lifecycle-details li::marker {
+      color: var(--model-accent);
+    }
+
+    /*
+    --------------------------------------------------
+    Regulatory qualification
+    --------------------------------------------------
+    */
+
+    .operating-model .card .highlight {
+      margin-top: 16px;
+      padding: 14px 18px;
+
+      background: #eef9f6;
+      color: var(--model-accent);
+
+      border-left: 3px solid var(--model-teal);
+      border-radius: 0 8px 8px 0;
+
+      font-size: 14px;
+      line-height: 1.65;
+      font-weight: 650;
+    }
+
+    /*
+    --------------------------------------------------
+    Operating layers — architectural separation
+    --------------------------------------------------
+    */
+
+    .operating-model .flow-layers {
+      padding: 24px;
+    }
+
+    .operating-model .flow-layers ol {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .operating-model .flow-layers li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+
+      min-height: 52px;
+      padding: 14px 16px;
+
+      background: rgba(23, 57, 99, 0.32);
+
+      border: 1px solid rgba(145, 168, 200, 0.2);
+      border-top: 2px solid rgba(0, 212, 170, 0.7);
+      border-radius: 6px;
+
+      font-size: 12px;
+    }
+
+    .operating-model .layer-direction {
+      flex-shrink: 0;
+      color: var(--model-teal);
+    }
+
+    .operating-model .layer-direction::before {
+      content: "→";
+    }
+
+    .operating-model .layer-end::before {
+      content: "•";
+    }
+
+    /*
+    --------------------------------------------------
+    Institutional call to action
+    --------------------------------------------------
+    */
+
+    .operating-model .docs-cta {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
 
-      gap: 24px;
-      padding: 28px 32px;
+      gap: 28px;
+      margin: 24px 0 0;
+      padding: 36px 40px;
 
-      background: var(--navy);
+      background: var(--model-dark-gradient);
 
-      border-radius: 18px;
+      border: 1px solid var(--model-light-border);
+      border-radius: 12px;
     }
 
-    .docs-cta h2 {
-      margin: 0;
-
+    .operating-model .docs-cta h2 {
       color: #ffffff;
 
-      font-size: clamp(
-        1.65rem,
-        3vw,
-        2.1rem
-      );
-
-      line-height: 1.2;
-      letter-spacing: -0.035em;
+      font-size: clamp(1.45rem, 2.6vw, 1.75rem);
+      line-height: 1.25;
+      letter-spacing: -0.025em;
       font-weight: 700;
     }
 
-    .docs-cta-actions {
+    .operating-model .docs-cta-actions {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
 
       gap: 12px;
+      min-width: 0;
+      max-width: 100%;
     }
 
-    .docs-cta-primary,
-    .docs-cta-secondary {
+    .operating-model .docs-cta-primary,
+    .operating-model .docs-cta-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
 
-      padding: 12px 20px;
+      min-height: 44px;
+      padding: 12px 18px;
 
+      border: 1px solid transparent;
       border-radius: 8px;
 
       font-size: 14px;
       line-height: 1.4;
       font-weight: 650;
+      text-align: center;
+      text-decoration: none;
 
       transition:
         background 0.2s ease,
         border-color 0.2s ease;
     }
 
-    .docs-cta-primary {
-      background: var(--teal);
-      color: var(--navy-dark);
-
-      border: 1px solid var(--teal);
+    .operating-model .docs-cta-primary {
+      background: var(--model-teal);
+      color: var(--model-midnight);
+      border-color: var(--model-teal);
     }
 
-    .docs-cta-primary:hover {
-      background: var(--teal-hover);
-      border-color: var(--teal-hover);
-      color: var(--navy-dark);
+    .operating-model .docs-cta-primary:hover {
+      background: #00b894;
+      color: var(--model-midnight);
+      border-color: #00b894;
       text-decoration: none;
     }
 
-    .docs-cta-secondary {
-      background: transparent;
+    .operating-model .docs-cta-secondary {
+      background: rgba(255, 255, 255, 0.04);
       color: #ffffff;
-
-      border:
-        1px solid
-        rgba(255, 255, 255, 0.4);
+      border-color: rgba(215, 226, 255, 0.32);
     }
 
-    .docs-cta-secondary:hover {
-      background:
-        rgba(255, 255, 255, 0.08);
-
-      border-color: #ffffff;
+    .operating-model .docs-cta-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
       color: #ffffff;
+      border-color: rgba(215, 226, 255, 0.75);
       text-decoration: none;
+    }
+
+    .operating-model a:focus-visible {
+      outline: 3px solid var(--model-accent);
+      outline-offset: 4px;
+    }
+
+    .operating-model .docs-cta a:focus-visible {
+      outline-color: #ffffff;
     }
 
     /*
     --------------------------------------------------
-    Responsive
+    Responsive — tablet
     --------------------------------------------------
     */
 
     @media (max-width: 900px) {
-      .docs-hero {
-        padding: 56px 0 40px;
+      .operating-model .docs-hero {
+        padding: 52px 0 44px;
       }
 
-      .split-card {
+      .operating-model .docs-main {
+        padding: 32px 0 48px;
+      }
+
+      .operating-model .docs-grid {
+        gap: 22px;
+      }
+
+      .operating-model .card {
+        padding: 28px;
+      }
+
+      .operating-model .split-card {
         gap: 16px;
       }
 
-      .mini-panel {
+      .operating-model .mini-panel {
         padding: 22px;
       }
-    }
 
-    @media (max-width: 760px) {
-      .split-card {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .docs-container {
-        padding: 0 18px;
-      }
-
-      .docs-hero {
-        padding: 44px 0 32px;
-      }
-
-      .subtle-label {
-        margin-bottom: 12px;
-      }
-
-      .docs-hero h1 {
-        margin-bottom: 20px;
-
-        font-size: 34px;
-        line-height: 1.1;
-      }
-
-      .intro {
-        font-size: 16px;
-        line-height: 1.7;
-      }
-
-      .docs-main {
-        padding: 20px 0 32px;
-      }
-
-      .docs-grid {
+      .operating-model .flow-conduit ol {
+        flex-direction: column;
+        align-items: stretch;
         gap: 16px;
       }
 
-      .card {
-        padding: 22px;
-        border-radius: 16px;
+      .operating-model .flow-conduit li:first-child::after {
+        position: absolute;
+        left: 4px;
+        top: calc(100% - 2px);
+
+        width: 1px;
+        min-width: 0;
+        height: 20px;
+        margin: 0;
+
+        background: linear-gradient(
+          180deg,
+          rgba(145, 168, 200, 0.4),
+          rgba(0, 212, 170, 0.7)
+        );
       }
 
-      .card h2 {
-        font-size: 1.3rem;
-      }
-
-      .flow {
-        padding: 16px;
-        font-size: 14px;
-      }
-
-      .mini-panel {
+      .operating-model .flow-layers {
         padding: 20px;
       }
 
-      .docs-cta {
+      .operating-model .flow-layers li {
+        padding: 12px;
+      }
+
+      .operating-model .docs-cta {
+        padding: 28px;
+        margin-top: 12px;
+      }
+    }
+
+    /*
+    --------------------------------------------------
+    Responsive — one-column content
+    --------------------------------------------------
+    */
+
+    @media (max-width: 760px) {
+      .operating-model .split-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .operating-model .lifecycle-details {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .operating-model .flow-layers ol {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+      }
+
+      .operating-model .flow-layers li {
+        min-height: 46px;
+
+        border-top: 1px solid rgba(145, 168, 200, 0.2);
+        border-left: 2px solid rgba(0, 212, 170, 0.7);
+      }
+
+      .operating-model .layer-direction::before {
+        content: "↓";
+      }
+
+      .operating-model .layer-end::before {
+        content: "•";
+      }
+    }
+
+    /*
+    --------------------------------------------------
+    Responsive — mobile
+    --------------------------------------------------
+    */
+
+    @media (max-width: 640px) {
+      .operating-model .docs-container {
+        padding: 0 20px;
+      }
+
+      .operating-model .docs-hero {
+        padding: 38px 0 40px;
+      }
+
+      .operating-model .subtle-label {
+        margin-bottom: 10px;
+        font-size: 11px;
+      }
+
+      .operating-model .docs-hero h1 {
+        margin-bottom: 18px;
+
+        font-size: clamp(1.85rem, 8.3vw, 2.1rem);
+        line-height: 1.12;
+      }
+
+      .operating-model .intro {
+        font-size: 16px;
+        line-height: 1.65;
+      }
+
+      .operating-model .docs-main {
+        padding: 24px 0 40px;
+      }
+
+      .operating-model .docs-grid {
+        gap: 18px;
+      }
+
+      .operating-model .card {
+        padding: 20px;
+      }
+
+      .operating-model .card h2 {
+        font-size: 22px;
+      }
+
+      .operating-model .card p {
+        font-size: 15px;
+        line-height: 1.65;
+      }
+
+      .operating-model .mini-panel {
+        padding: 20px;
+      }
+
+      .operating-model .mini-panel h3 {
+        font-size: 17px;
+      }
+
+      .operating-model .flow {
+        margin: 16px 0;
+      }
+
+      .operating-model .flow-conduit {
+        padding: 18px 16px;
+      }
+
+      .operating-model .flow-lifecycle {
+        padding: 22px;
+      }
+
+      .operating-model .flow-lifecycle ol {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+
+      .operating-model .flow-lifecycle li {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+
+        text-align: left;
+      }
+
+      .operating-model .flow-lifecycle li:not(:last-child)::after {
+        top: 10px;
+        left: 9px;
+
+        width: 1px;
+        height: calc(100% + 16px);
+      }
+
+      .operating-model .lifecycle-details {
+        gap: 8px;
+        font-size: 15px;
+      }
+
+      .operating-model .card .highlight {
+        padding: 12px 14px;
+        font-size: 14px;
+      }
+
+      .operating-model .flow-layers {
+        padding: 16px;
+      }
+
+      .operating-model .docs-cta {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 18px;
+        margin-top: 12px;
         padding: 26px 22px;
-        gap: 20px;
       }
 
-      .docs-cta-actions {
+      .operating-model .docs-cta-actions {
+        flex-direction: column;
+        align-items: stretch;
+
         width: 100%;
+        gap: 10px;
       }
 
-      .docs-cta-primary,
-      .docs-cta-secondary {
+      .operating-model .docs-cta-primary,
+      .operating-model .docs-cta-secondary {
         width: 100%;
       }
     }
 
+    @media (max-width: 360px) {
+      .operating-model .docs-container {
+        padding: 0 16px;
+      }
+
+      .operating-model .card {
+        padding: 18px;
+      }
+
+      .operating-model .mini-panel {
+        padding: 16px;
+      }
+
+      .operating-model .docs-cta {
+        padding: 22px 20px;
+      }
+    }
+
+    /*
+    --------------------------------------------------
+    Accessibility — reduced motion
+    --------------------------------------------------
+    */
+
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
+      html {
+        scroll-behavior: auto;
+      }
+
+      .operating-model *,
+      .operating-model *::before,
+      .operating-model *::after {
+        animation: none !important;
+        transition: none !important;
       }
     }
   </style>
@@ -527,7 +951,7 @@
 <body>
   <div id="site-header"></div>
 
-  <main>
+  <main class="operating-model">
 
     <!--
     ==================================================
@@ -535,14 +959,14 @@
     ==================================================
     -->
 
-    <section class="docs-hero">
+    <section class="docs-hero" aria-labelledby="model-title">
       <div class="docs-container">
 
         <span class="subtle-label">
           Operating Model
         </span>
 
-        <h1>
+        <h1 id="model-title">
           One infrastructure.
           <span class="accent">
             Clear roles at every step.
@@ -595,9 +1019,23 @@
                   supported stablecoin balances.
                 </p>
 
-                <div class="flow">
-                  Stablecoin funding
-                  → Local payout
+                <div class="flow flow-conduit">
+
+                  <ol
+                    role="list"
+                    aria-label="Global Payouts flow"
+                  >
+
+                    <li>
+                      Stablecoin funding
+                    </li>
+
+                    <li>
+                      Local payout
+                    </li>
+
+                  </ol>
+
                 </div>
 
                 <p>
@@ -628,9 +1066,23 @@
                   capabilities to your financial product.
                 </p>
 
-                <div class="flow">
-                  Fiat collection
-                  → Supported settlement
+                <div class="flow flow-conduit">
+
+                  <ol
+                    role="list"
+                    aria-label="Fiat Collection flow"
+                  >
+
+                    <li>
+                      Fiat collection
+                    </li>
+
+                    <li>
+                      Supported settlement
+                    </li>
+
+                  </ol>
+
                 </div>
 
                 <p>
@@ -679,12 +1131,35 @@
               integration model, and supported payment path.
             </p>
 
-            <div class="flow">
-              Initiation
-              → Validation
-              → Authorization
-              → Execution
-              → Status
+            <div class="flow flow-lifecycle">
+
+              <ol
+                role="list"
+                aria-label="Illustrative execution lifecycle"
+              >
+
+                <li>
+                  Initiation
+                </li>
+
+                <li>
+                  Validation
+                </li>
+
+                <li>
+                  Authorization
+                </li>
+
+                <li>
+                  Execution
+                </li>
+
+                <li>
+                  Status
+                </li>
+
+              </ol>
+
             </div>
 
             <p>
@@ -692,7 +1167,8 @@
               lifecycle may include:
             </p>
 
-            <ul>
+            <ul class="lifecycle-details">
+
               <li>
                 Payment or collection initiation
               </li>
@@ -717,6 +1193,7 @@
               <li>
                 Return handling where applicable
               </li>
+
             </ul>
 
             <p>
@@ -814,11 +1291,67 @@
               into clearly defined operating layers.
             </p>
 
-            <div class="flow">
-              Integration
-              → Coordination
-              → Settlement Context
-              → Execution
+            <div class="flow flow-layers">
+
+              <ol
+                role="list"
+                aria-label="Operating layers"
+              >
+
+                <li>
+
+                  <span>
+                    Integration
+                  </span>
+
+                  <span
+                    class="layer-direction"
+                    aria-hidden="true"
+                  ></span>
+
+                </li>
+
+                <li>
+
+                  <span>
+                    Coordination
+                  </span>
+
+                  <span
+                    class="layer-direction"
+                    aria-hidden="true"
+                  ></span>
+
+                </li>
+
+                <li>
+
+                  <span>
+                    Settlement Context
+                  </span>
+
+                  <span
+                    class="layer-direction"
+                    aria-hidden="true"
+                  ></span>
+
+                </li>
+
+                <li>
+
+                  <span>
+                    Execution
+                  </span>
+
+                  <span
+                    class="layer-direction layer-end"
+                    aria-hidden="true"
+                  ></span>
+
+                </li>
+
+              </ol>
+
             </div>
 
             <p>
@@ -917,9 +1450,12 @@
           ==================================================
           -->
 
-          <section class="docs-cta">
+          <section
+            class="docs-cta"
+            aria-labelledby="model-cta-title"
+          >
 
-            <h2>
+            <h2 id="model-cta-title">
               Go global. Stay simple.
             </h2>
 
