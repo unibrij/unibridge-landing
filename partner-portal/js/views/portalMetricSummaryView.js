@@ -20,37 +20,47 @@ export function createPortalMetricSummaryView({
   const {
     text,
     displayStatus,
-    formatCount
+    formatCount,
+    renderBadge
   } = shared;
 
   function getCredentialCount(state) {
     return Array.isArray(state.credentials)
-      ? state.credentials.length
+      ? state.credentials.filter(Boolean).length
       : 0;
   }
 
   function getActiveCredentialCount(state) {
     return Array.isArray(state.credentials)
       ? state.credentials.filter(credential =>
-          String(credential.status || "").toLowerCase() === "active"
+          String(credential?.status || "").toLowerCase() === "active"
         ).length
       : 0;
+  }
+
+  function getEnvironments(state) {
+    return (
+      Array.isArray(state.environments)
+        ? state.environments
+        : Object.values(state.environments || {})
+    ).filter(Boolean);
   }
 
   function getEnvironmentCount(state) {
-    return Array.isArray(state.environments)
-      ? state.environments.length
-      : state.application
-        ? 1
-        : 0;
+    return getEnvironments(state).length;
   }
 
   function getActiveEnvironmentCount(state) {
-    return Array.isArray(state.environments)
-      ? state.environments.filter(environment =>
-          String(environment.status || "").toLowerCase() === "active"
-        ).length
-      : 0;
+    return getEnvironments(state).filter(environment =>
+      [
+        "active",
+        "enabled",
+        "pilot_enabled",
+        "production_enabled"
+      ].includes(
+        String(environment.status || "").toLowerCase()
+      )
+    ).length;
   }
 
   function getPilotStatus(state) {
@@ -78,6 +88,8 @@ export function createPortalMetricSummaryView({
 
   function getProductionStatus(state) {
     return (
+      state.environments?.production?.status ||
+      state.production_status?.status ||
       state.organization?.production_status ||
       state.production_access?.status ||
       state.go_live?.status ||
@@ -116,9 +128,7 @@ export function createPortalMetricSummaryView({
         <span class="portal-metric-label">Pilot status</span>
 
         <div class="portal-metric-status-row">
-          <span class="portal-badge portal-badge-success">
-            ${text(displayStatus(getPilotStatus(state)))}
-          </span>
+          ${renderBadge(getPilotStatus(state))}
 
           <p>${text(pilotEnvironment?.id || "Pilot environment pending")}</p>
         </div>
@@ -134,7 +144,7 @@ export function createPortalMetricSummaryView({
       label: "Approved corridors",
       value: formatCount(approvedCorridors.length),
       detail: approvedCorridors.length
-        ? "Ready for pilot testing"
+        ? "Approved for pilot access"
         : "Waiting for corridor approval"
     });
   }
@@ -154,7 +164,7 @@ export function createPortalMetricSummaryView({
     return metricCard({
       label: "Environments",
       value: formatCount(getEnvironmentCount(state)),
-      detail: pilotEnvironment?.id || "No environment available yet"
+      detail: pilotEnvironment?.id || "No pilot environment available yet"
     });
   }
 
@@ -222,7 +232,7 @@ export function createPortalMetricSummaryView({
         ${metricCard({
           label: "Active",
           value: formatCount(getActiveCredentialCount(state)),
-          detail: "Ready for authenticated requests"
+          detail: "Credentials with active status"
         })}
 
         ${metricCard({
@@ -245,9 +255,9 @@ export function createPortalMetricSummaryView({
         })}
 
         ${metricCard({
-          label: "Active",
+          label: "Enabled",
           value: formatCount(getActiveEnvironmentCount(state)),
-          detail: "Ready for testing"
+          detail: "Environments with enabled status"
         })}
 
         ${metricCard({
@@ -270,21 +280,21 @@ export function createPortalMetricSummaryView({
       <section class="pilot-summary-grid">
         ${metricCard({
           label: "Daily transactions",
-          value: limits.daily_transactions || "Not configured",
+          value: limits.daily_transactions ?? "Not configured",
           detail: "Pilot limit",
           valueClass: "metric-status"
         })}
 
         ${metricCard({
           label: "Monthly transactions",
-          value: limits.monthly_transactions || "Not configured",
+          value: limits.monthly_transactions ?? "Not configured",
           detail: "Pilot limit",
           valueClass: "metric-status"
         })}
 
         ${metricCard({
           label: "Monthly volume",
-          value: limits.monthly_volume || "Not configured",
+          value: limits.monthly_volume ?? "Not configured",
           detail: "Pilot limit",
           valueClass: "metric-status"
         })}
