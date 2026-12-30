@@ -1,0 +1,701 @@
+
+/* partner-portal/css/overview.css */
+
+/* --------------------------------------------------
+   Overview workspace
+-------------------------------------------------- */
+
+.portal-overview-page > .portal-page-header,
+.portal-overview-page > .overview-progress-stepper,
+.portal-overview-page > .overview-mobile-progress,
+.portal-overview-page > .overview-top-grid,
+.portal-overview-page > .overview-metric-grid,
+.portal-overview-page > .overview-two-column-grid {
+  max-width: var(--content-max);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.overview-bottom-bleed {
+  width: 100%;
+  min-width: 0;
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.overview-bottom-bleed > .overview-bottom-grid {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0;
+  padding: 0;
+}
+
+/* --------------------------------------------------
+   Overview grids — Mobile First
+-------------------------------------------------- */
+
+.overview-top-grid,
+.overview-two-column-grid,
+.overview-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.overview-top-grid-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.overview-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.overview-top-grid > *,
+.overview-metric-grid > *,
+.overview-two-column-grid > *,
+.overview-bottom-grid > * {
+  min-width: 0;
+}
+
+/* --------------------------------------------------
+   Mobile integration progress
+
+   The important declaration temporarily overrides
+   the inline display:none in portalOverviewView.js.
+-------------------------------------------------- */
+
+.overview-mobile-progress {
+  display: grid !important;
+  gap: 12px;
+  min-width: 0;
+  margin: 0 0 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.overview-mobile-progress-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.overview-mobile-progress-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.overview-mobile-progress-status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: var(--navy);
+}
+
+.overview-mobile-progress-title {
+  color: var(--text);
+  font-size: 19px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.overview-mobile-progress-track {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.overview-mobile-progress-segment {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.overview-mobile-progress-segment-completed {
+  background: #027a63;
+}
+
+.overview-mobile-progress-segment-current {
+  background: var(--navy);
+}
+
+.overview-mobile-progress-segment-locked {
+  background: #e4e7ec;
+}
+
+.overview-mobile-progress-next {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------
+   Desktop integration progress
+-------------------------------------------------- */
+
+.overview-progress-stepper {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  margin: 0 0 30px;
+  padding: 0 28px;
+}
+
+.overview-desktop-progress {
+  display: none;
+}
+
+.overview-progress-stepper::before {
+  content: "";
+  position: absolute;
+  top: 21px;
+  left: calc(10% + 22px);
+  right: calc(10% + 22px);
+  height: 2px;
+  background: repeating-linear-gradient(
+    to right,
+    #cfd6e0 0,
+    #cfd6e0 8px,
+    transparent 8px,
+    transparent 14px
+  );
+}
+
+.overview-progress-stepper .overview-step {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.overview-progress-stepper .overview-step-marker {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #cfd6e0;
+  border-radius: 50%;
+  background: var(--card);
+  color: #344054;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.overview-progress-stepper .overview-step-copy {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.overview-progress-stepper .overview-step strong {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+
+.overview-progress-stepper .overview-step span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.overview-progress-stepper
+.overview-step-completed
+.overview-step-marker {
+  border-color: #027a63;
+  background: #027a63;
+  color: #ffffff;
+}
+
+.overview-progress-stepper .overview-step-completed span {
+  color: #027a63;
+}
+
+.overview-progress-stepper
+.overview-step-current
+.overview-step-marker {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.overview-progress-stepper .overview-step-current span {
+  color: var(--navy);
+}
+
+.overview-progress-stepper
+.overview-step-locked
+.overview-step-marker {
+  background: var(--card);
+  color: var(--muted);
+}
+
+/* --------------------------------------------------
+   Current action hero — Mobile First
+-------------------------------------------------- */
+
+.overview-hero-card {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 14px;
+  padding: 18px;
+  border-left: 3px solid #027a63;
+}
+
+.overview-hero-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.overview-hero-card h2 {
+  max-width: 520px;
+  margin: 10px 0;
+  font-size: 23px;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.overview-hero-card p {
+  max-width: 500px;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.overview-hero-actions {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.overview-hero-actions > * {
+  width: 100%;
+}
+
+.overview-hero-visual {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 24px;
+  background: transparent;
+}
+
+.overview-hero-illustration {
+  width: 100%;
+  max-width: 120px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* --------------------------------------------------
+   Overview supporting components
+-------------------------------------------------- */
+
+.overview-orbit-card {
+  width: min(100%, 230px);
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px 18px;
+  border: 1px solid rgba(0, 51, 102, 0.1);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 44px rgba(16, 24, 40, 0.08);
+  text-align: center;
+}
+
+.overview-orbit-card span {
+  width: 54px;
+  height: 54px;
+  display: block;
+  border-radius: 16px;
+  background:
+    radial-gradient(
+      circle at 32% 30%,
+      var(--mint),
+      transparent 35%
+    ),
+    var(--navy);
+}
+
+.overview-orbit-card strong {
+  font-size: 16px;
+}
+
+.overview-orbit-card small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.overview-help-card {
+  min-height: 0;
+}
+
+.overview-help-card .portal-card-header {
+  margin-bottom: 24px;
+}
+
+.overview-help-actions {
+  display: grid;
+  gap: 12px;
+}
+
+.overview-help-actions a {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--navy);
+  padding: 11px 14px;
+  font-size: 14px;
+  font-weight: 850;
+}
+
+.overview-help-actions a::after {
+  content: "↗";
+  font-weight: 900;
+}
+
+/* --------------------------------------------------
+   Integration timeline
+-------------------------------------------------- */
+
+.portal-timeline {
+  display: grid;
+  gap: 0;
+}
+
+.portal-timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  padding: 0 0 16px;
+}
+
+.portal-timeline-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 6px;
+  width: 1px;
+  height: calc(100% - 12px);
+  background: var(--border);
+}
+
+.portal-timeline-dot {
+  width: 14px;
+  height: 14px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: #98a2b3;
+  z-index: 1;
+}
+
+.portal-timeline-success,
+.portal-timeline-completed {
+  background: #0ea77f;
+}
+
+.portal-timeline-current {
+  background: var(--navy);
+}
+
+.portal-timeline-warning,
+.portal-timeline-pending {
+  background: var(--amber);
+}
+
+.portal-timeline-locked,
+.portal-timeline-not_started {
+  background: #98a2b3;
+}
+
+.portal-timeline-danger,
+.portal-timeline-failed {
+  background: var(--danger);
+}
+
+.portal-timeline-item strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+
+.portal-timeline-item p {
+  margin: 4px 0;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.portal-timeline-item small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* --------------------------------------------------
+   Recent activity
+-------------------------------------------------- */
+
+.overview-activity-list {
+  display: grid;
+}
+
+.overview-activity-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+  overflow-wrap: anywhere;
+}
+
+.overview-activity-item > * {
+  min-width: 0;
+}
+
+.overview-activity-item:first-child {
+  padding-top: 0;
+}
+
+.overview-activity-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.overview-activity-item strong {
+  font-size: 14px;
+}
+
+.overview-activity-item p,
+.overview-activity-item small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* --------------------------------------------------
+   Quick start
+-------------------------------------------------- */
+
+.overview-quickstart-list {
+  display: grid;
+  gap: 14px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.overview-quickstart-list li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.overview-quickstart-list li > span {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.overview-quickstart-list strong {
+  display: block;
+  font-size: 14px;
+}
+
+.overview-quickstart-list p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+/* --------------------------------------------------
+   Narrow mobile
+-------------------------------------------------- */
+
+@media (max-width: 359px) {
+  .overview-metric-grid {
+    gap: 8px;
+  }
+
+  .overview-mobile-progress {
+    padding: 12px;
+  }
+}
+
+/* --------------------------------------------------
+   Tablet enhancement
+-------------------------------------------------- */
+
+@media (min-width: 640px) {
+  .overview-mobile-progress {
+    display: none !important;
+  }
+
+  .overview-desktop-progress {
+    display: grid;
+  }
+
+  .overview-top-grid,
+  .overview-two-column-grid,
+  .overview-bottom-grid {
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .overview-bottom-grid {
+    margin-bottom: 0;
+  }
+
+  .overview-metric-grid {
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .overview-hero-card {
+    min-height: 200px;
+    grid-template-columns:
+      minmax(0, 1.3fr)
+      minmax(160px, 0.7fr);
+    gap: 24px;
+    padding: 26px;
+  }
+
+  .overview-top-grid-single .overview-hero-card {
+    grid-template-columns:
+      minmax(0, 1.3fr)
+      minmax(180px, 0.7fr);
+  }
+
+  .overview-hero-card h2 {
+    margin: 14px 0 12px;
+    font-size: 28px;
+  }
+
+  .overview-hero-card p {
+    margin-bottom: 18px;
+    font-size: inherit;
+    line-height: 1.65;
+  }
+
+  .overview-hero-actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .overview-hero-actions > * {
+    width: auto;
+  }
+
+  .overview-hero-visual {
+    min-height: 160px;
+  }
+
+  .overview-hero-illustration {
+    max-width: 200px;
+  }
+
+  .portal-timeline-item {
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 14px;
+    padding-bottom: 20px;
+  }
+
+  .portal-timeline-item strong {
+    font-size: 14px;
+  }
+
+  .portal-timeline-item p {
+    font-size: 13px;
+  }
+
+  .overview-activity-item {
+    gap: 16px;
+  }
+}
+
+/* --------------------------------------------------
+   Desktop enhancement
+-------------------------------------------------- */
+
+@media (min-width: 1024px) {
+  .overview-metric-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .overview-two-column-grid,
+  .overview-bottom-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .overview-hero-card {
+    min-height: 220px;
+  }
+}
+
+/* --------------------------------------------------
+   Wide desktop enhancement
+-------------------------------------------------- */
+
+@media (min-width: 1280px) {
+  .overview-top-grid {
+    grid-template-columns:
+      minmax(0, 1.65fr)
+      minmax(240px, 0.72fr);
+  }
+
+  .overview-top-grid-single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .overview-metric-grid {
+    gap: 18px;
+  }
+
+  .overview-help-card {
+    min-height: 220px;
+  }
+}
