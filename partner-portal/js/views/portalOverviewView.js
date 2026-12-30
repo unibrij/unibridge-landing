@@ -1,6 +1,8 @@
+
 // partner-portal/js/views/portalOverviewView.js
 
 import {
+  PORTAL_STEP,
   getApprovedPilotCorridors,
   getPortalStep,
   getPilotEnvironment
@@ -47,6 +49,16 @@ export function createPortalOverviewView({
     ["production", "Production"]
   ];
 
+  /* --------------------------------------------------
+     State helpers
+  -------------------------------------------------- */
+
+  function hasRecordId(record) {
+    return Boolean(
+      String(record?.id || "").trim()
+    );
+  }
+
   function getKybStatus(state) {
     return (
       state.organization?.kyb_status ||
@@ -57,64 +69,37 @@ export function createPortalOverviewView({
 
   function getCredentialCount(state) {
     return Array.isArray(state.credentials)
-      ? state.credentials.length
+      ? state.credentials.filter(Boolean).length
       : 0;
   }
 
-  function getCurrentStepCopy(step) {
-    const normalized =
-      String(step || "").toLowerCase();
+  /* --------------------------------------------------
+     Journey presentation
 
-    if (
-      normalized.includes("production") ||
-      normalized.includes("go")
-    ) {
-      return {
-        title: "Go Live review",
-        description:
-          "Live access is reviewed after pilot validation and KYB approval.",
-        cta: "Review pilot access",
-        href: "#pilot"
-      };
+     The operational state remains authoritative.
+     Production is not inferred from credential count.
+  -------------------------------------------------- */
+
+  function getCurrentJourneyIndex(step) {
+    switch (step) {
+      case PORTAL_STEP.organization:
+      case PORTAL_STEP.application:
+      case PORTAL_STEP.questionnaire:
+        return 0;
+
+      case PORTAL_STEP.kyb:
+        return 1;
+
+      case PORTAL_STEP.pilot_access:
+      case PORTAL_STEP.approved_corridors:
+        return 2;
+
+      case PORTAL_STEP.api_keys:
+        return 3;
+
+      default:
+        return 0;
     }
-
-    if (normalized.includes("api")) {
-      return {
-        title: "Issue pilot API key",
-        description:
-          "Create a pilot key once pilot access and corridors are approved.",
-        cta: "Go to API keys",
-        href: "#api-keys"
-      };
-    }
-
-    if (normalized.includes("pilot")) {
-      return {
-        title: "Pilot access review",
-        description:
-          "UniBridge is reviewing pilot access, approved corridors, and limits.",
-        cta: "View pilot access",
-        href: "#pilot"
-      };
-    }
-
-    if (normalized.includes("kyb")) {
-      return {
-        title: "KYB review",
-        description:
-          "Submit KYB to unlock pilot API key issuance and continue toward go-live.",
-        cta: "Open KYB",
-        href: "#kyb"
-      };
-    }
-
-    return {
-      title: "Complete onboarding",
-      description:
-        "Submit your onboarding questionnaire so UniBridge can review your use case and requested corridors.",
-      cta: "Open onboarding",
-      href: "#onboarding"
-    };
   }
 
   function getStepState(index, currentIndex) {
@@ -129,50 +114,162 @@ export function createPortalOverviewView({
     return "locked";
   }
 
-  function getCurrentJourneyIndex(step) {
-    const normalized =
-      String(step || "").toLowerCase();
+  function getJourneyPresentation(state) {
+    const step =
+      getPortalStep(state);
 
-    if (
-      normalized.includes("production") ||
-      normalized.includes("go")
-    ) {
-      return 4;
-    }
+    const currentIndex =
+      getCurrentJourneyIndex(step);
 
-    if (normalized.includes("api")) {
-      return 3;
-    }
+    return {
+      step,
+      currentIndex,
 
-    if (normalized.includes("pilot")) {
-      return 2;
-    }
+      currentLabel:
+        JOURNEY_STEPS[currentIndex][1],
 
-    if (normalized.includes("kyb")) {
-      return 1;
-    }
+      nextLabel:
+        JOURNEY_STEPS[currentIndex + 1]?.[1] ||
+        null,
 
-    return 0;
+      totalSteps:
+        JOURNEY_STEPS.length,
+
+      hasCredentials:
+        getCredentialCount(state) > 0
+    };
   }
 
-  function renderStepper(state) {
-    const currentIndex =
-      getCredentialCount(state) > 0
-    ? 4
-    : getCurrentJourneyIndex(getPortalStep(state));
+  /* --------------------------------------------------
+     Current action
+  -------------------------------------------------- */
 
+  function getCurrentStepCopy(journey) {
+    switch (journey.step) {
+      case PORTAL_STEP.organization:
+        return {
+          title: "Create your organization",
+          description:
+            "Create your partner organization or continue with an existing organization to begin onboarding.",
+          cta: "Open onboarding",
+          href: "#onboarding",
+          section: "onboarding"
+        };
+
+      case PORTAL_STEP.application:
+        return {
+          title: "Create your application",
+          description:
+            "Register your application to continue your partner onboarding.",
+          cta: "Continue onboarding",
+          href: "#onboarding",
+          section: "onboarding"
+        };
+
+      case PORTAL_STEP.questionnaire:
+        return {
+          title: "Complete onboarding",
+          description:
+            "Submit your onboarding questionnaire so UniBridge can review your use case and requested corridors.",
+          cta: "Open onboarding",
+          href: "#onboarding",
+          section: "onboarding"
+        };
+
+      case PORTAL_STEP.kyb:
+        return {
+          title: "KYB review",
+          description:
+            "Complete your business verification and follow its review status to continue toward pilot access.",
+          cta: "Open KYB",
+          href: "#kyb",
+          section: "kyb"
+        };
+
+      case PORTAL_STEP.pilot_access:
+        return {
+          title: "Pilot access review",
+          description:
+            "Follow the review of your pilot access, requested corridors, and operational limits.",
+          cta: "View pilot access",
+          href: "#pilot",
+          section: "pilot"
+        };
+
+      case PORTAL_STEP.approved_corridors:
+        return {
+          title: "Review approved corridors",
+          description:
+            "Review corridor availability and approval status before continuing with your pilot integration.",
+          cta: "View corridors",
+          href: "#corridors",
+          section: "corridors"
+        };
+
+      case PORTAL_STEP.api_keys:
+        if (journey.hasCredentials) {
+          return {
+            title: "Continue your pilot integration",
+            description:
+              "Review your existing API credentials and continue integration testing. Production access is reviewed separately.",
+            cta: "Manage API keys",
+            href: "#api-keys",
+            section: "api-keys"
+          };
+        }
+
+        return {
+          title: "Issue pilot API key",
+          description:
+            "Create a pilot key once pilot access and corridors are approved.",
+          cta: "Go to API keys",
+          href: "#api-keys",
+          section: "api-keys"
+        };
+
+      default:
+        return {
+          title: "Complete onboarding",
+          description:
+            "Review your partner onboarding and integration requirements.",
+          cta: "Open onboarding",
+          href: "#onboarding",
+          section: "onboarding"
+        };
+    }
+  }
+
+  /* --------------------------------------------------
+     Desktop integration progress
+  -------------------------------------------------- */
+
+  function renderDesktopStepper(journey) {
     return `
-      <section class="overview-stepper overview-progress-stepper" aria-label="Integration progress">
+      <section
+        class="overview-stepper overview-progress-stepper overview-desktop-progress"
+        aria-label="Integration progress"
+      >
         ${JOURNEY_STEPS.map(([id, label], index) => {
           const stepState =
-            getStepState(index, currentIndex);
+            getStepState(
+              index,
+              journey.currentIndex
+            );
 
           return `
             <div
               class="overview-step overview-step-${classToken(stepState)}"
               data-step-id="${classToken(id)}"
+              ${
+                stepState === "current"
+                  ? 'aria-current="step"'
+                  : ""
+              }
             >
-              <div class="overview-step-marker">
+              <div
+                class="overview-step-marker"
+                aria-hidden="true"
+              >
                 ${
                   stepState === "completed"
                     ? "✓"
@@ -191,29 +288,116 @@ export function createPortalOverviewView({
     `;
   }
 
-  function renderHero(state) {
-    const step =
-      getPortalStep(state);
+  /* --------------------------------------------------
+     Mobile integration progress
 
+     Uses the same journey presentation as desktop.
+     Hidden until responsive styles are integrated.
+  -------------------------------------------------- */
+
+  function renderMobileStepper(journey) {
+    const currentNumber =
+      journey.currentIndex + 1;
+
+    return `
+      <section
+        class="overview-mobile-progress"
+        aria-label="Integration progress"
+        style="display: none;"
+      >
+        <div class="overview-mobile-progress-header">
+          <span class="portal-eyebrow">
+            Step ${currentNumber} of ${journey.totalSteps}
+          </span>
+
+          <span class="overview-mobile-progress-status">
+            Current
+          </span>
+        </div>
+
+        <strong class="overview-mobile-progress-title">
+          ${text(journey.currentLabel)}
+        </strong>
+
+        <div
+          class="overview-mobile-progress-track"
+          aria-hidden="true"
+        >
+          ${JOURNEY_STEPS.map(([id], index) => {
+            const stepState =
+              getStepState(
+                index,
+                journey.currentIndex
+              );
+
+            return `
+              <span
+                class="overview-mobile-progress-segment overview-mobile-progress-segment-${classToken(stepState)}"
+                data-step-id="${classToken(id)}"
+              ></span>
+            `;
+          }).join("")}
+        </div>
+
+        ${
+          journey.nextLabel
+            ? `
+              <p class="overview-mobile-progress-next">
+                Next: ${text(journey.nextLabel)}
+                ${
+                  journey.nextLabel === "Production"
+                    ? " — separate review"
+                    : ""
+                }
+              </p>
+            `
+            : ""
+        }
+      </section>
+    `;
+  }
+
+  function renderStepper(journey) {
+    return `
+      ${renderMobileStepper(journey)}
+      ${renderDesktopStepper(journey)}
+    `;
+  }
+
+  /* --------------------------------------------------
+     Current step hero
+  -------------------------------------------------- */
+
+  function renderHero(journey) {
     const copy =
-      getCurrentStepCopy(step);
+      getCurrentStepCopy(journey);
 
     return `
       <section class="overview-hero-card">
         <div class="overview-hero-content">
           <span class="portal-eyebrow">Current step</span>
+
           <h2>${text(copy.title)}</h2>
+
           <p>${text(copy.description)}</p>
 
           <div class="overview-hero-actions">
-            <a class="portal-primary-link" href="${text(copy.href)}">
+            <a
+              class="portal-primary-link"
+              href="${text(copy.href)}"
+              data-portal-section-link="${classToken(copy.section)}"
+            >
               ${text(copy.cta)}
             </a>
-            ${renderBadge(step)}
+
+            ${renderBadge(journey.step)}
           </div>
         </div>
 
-        <div class="overview-hero-visual" aria-hidden="true">
+        <div
+          class="overview-hero-visual"
+          aria-hidden="true"
+        >
           <img
             class="overview-hero-illustration"
             src="/public/icons/social/pilot-review-illustration1.png"
@@ -224,9 +408,16 @@ export function createPortalOverviewView({
     `;
   }
 
-  function renderJourneyTimeline(state) {
+  /* --------------------------------------------------
+     Integration journey
+  -------------------------------------------------- */
+
+  function renderJourneyTimeline(state, journey) {
     const hasOrganization =
-      Boolean(state.organization);
+      hasRecordId(state.organization);
+
+    const hasApplication =
+      hasRecordId(state.application);
 
     const hasQuestionnaire =
       (
@@ -244,15 +435,63 @@ export function createPortalOverviewView({
       (
         pilotEnvironment?.status ||
         state.pilot_access?.status ||
-        "pending"
+        "not_started"
       );
 
+    const pilotEnabled =
+      [
+        "enabled",
+        "pilot_enabled",
+        "active"
+      ].includes(pilotEnvironment?.status);
+
+    const hasApprovedCorridors =
+      getApprovedPilotCorridors(state).length > 0;
+
     const hasKeys =
-      getCredentialCount(state) > 0;
+      journey.hasCredentials;
+
+    const organizationTimelineStatus =
+      hasOrganization
+        ? "completed"
+        : "current";
+
+    const questionnaireTimelineStatus =
+      hasQuestionnaire
+        ? "completed"
+        : hasOrganization && hasApplication
+          ? "current"
+          : "locked";
+
+    const kybTimelineStatus =
+      kybStatus === "approved"
+        ? "completed"
+        : kybStatus !== "not_started"
+          ? kybStatus
+          : journey.step === PORTAL_STEP.kyb
+            ? "current"
+            : "not_started";
+
+    const pilotTimelineStatus =
+      pilotEnabled
+        ? "completed"
+        : pilotStatus !== "not_started"
+          ? pilotStatus
+          : journey.step === PORTAL_STEP.pilot_access
+            ? "current"
+            : "locked";
+
+    const credentialTimelineStatus =
+      hasKeys
+        ? "completed"
+        : journey.step === PORTAL_STEP.api_keys
+          ? "current"
+          : "locked";
 
     return renderCard({
       title: "Integration journey",
-      description: "A high-level timeline of your partner setup.",
+      description:
+        "A high-level timeline of your partner setup.",
       className: "overview-journey-card",
       body: `
         <div class="portal-timeline">
@@ -261,7 +500,7 @@ export function createPortalOverviewView({
             description: hasOrganization
               ? getOrganizationName(state)
               : "Create your partner organization.",
-            status: hasOrganization ? "completed" : "pending"
+            status: organizationTimelineStatus
           })}
 
           ${renderTimelineItem({
@@ -269,49 +508,87 @@ export function createPortalOverviewView({
             description: hasQuestionnaire
               ? "Your onboarding questionnaire was submitted."
               : "Submit your use case and target corridors.",
-            status: hasQuestionnaire ? "completed" : "pending"
+            status: questionnaireTimelineStatus
           })}
 
           ${renderTimelineItem({
             title: "KYB submitted",
-            description: `Current KYB status: ${displayStatus(kybStatus)}.`,
-            status: kybStatus
+            description:
+              `Current KYB status: ${displayStatus(kybStatus)}.`,
+            status: kybTimelineStatus
           })}
 
           ${renderTimelineItem({
             title: "Pilot enabled",
-            description: `Pilot status: ${displayStatus(pilotStatus)}.`,
-            status: pilotStatus
+            description: pilotEnabled
+              ? hasApprovedCorridors
+                ? "Pilot access is enabled and approved corridors are available."
+                : "Pilot access is enabled. Corridor approval is still required to advance."
+              : `Pilot status: ${displayStatus(pilotStatus)}.`,
+            status: pilotTimelineStatus
           })}
 
           ${renderTimelineItem({
             title: "API key issued",
             description: hasKeys
-              ? "At least one pilot API key exists."
+              ? "API credentials are available in your workspace."
               : "Issue a pilot API key after pilot access is ready.",
-            status: hasKeys ? "completed" : "locked"
+            status: credentialTimelineStatus
           })}
         </div>
       `
     });
   }
 
+  /* --------------------------------------------------
+     Recent activity
+  -------------------------------------------------- */
+
   function renderRecentActivity(state) {
+    const hasActivityData =
+      Array.isArray(state.audit_events);
+
     const auditEvents =
-      Array.isArray(state.audit_events)
+      hasActivityData
         ? state.audit_events.slice(0, 5)
         : [];
 
     if (!auditEvents.length) {
       return renderCard({
         title: "Recent activity",
-        description: "Latest portal events and operational changes.",
+        description:
+          "Latest portal events and operational changes.",
         className: "overview-activity-card",
         body: `
           <div class="portal-empty-state compact">
-            <div class="portal-empty-icon">≡</div>
-            <h3>No recent activity</h3>
-            <p>Activity will appear here once onboarding actions are recorded.</p>
+            <div
+              class="portal-empty-icon"
+              aria-hidden="true"
+            >≡</div>
+
+            <h3>
+              ${
+                hasActivityData
+                  ? "No recent activity"
+                  : "Activity unavailable"
+              }
+            </h3>
+
+            <p>
+              ${
+                hasActivityData
+                  ? "Activity will appear here once onboarding actions are recorded."
+                  : "Recent activity data is not currently available in this workspace."
+              }
+            </p>
+
+            <a
+              class="portal-primary-link"
+              href="#audit-log"
+              data-portal-section-link="audit-log"
+            >
+              View audit log
+            </a>
           </div>
         `
       });
@@ -319,7 +596,8 @@ export function createPortalOverviewView({
 
     return renderCard({
       title: "Recent activity",
-      description: "Latest portal events and operational changes.",
+      description:
+        "Latest portal events and operational changes.",
       className: "overview-activity-card",
       body: `
         <div class="overview-activity-list">
@@ -329,10 +607,12 @@ export function createPortalOverviewView({
                 <strong>
                   ${text(humanize(event.type || event.action || "Portal event"))}
                 </strong>
+
                 <p>
                   ${text(event.message || event.description || event.actor || "Partner portal activity")}
                 </p>
               </div>
+
               <small>
                 ${text(event.created_at || event.timestamp || "")}
               </small>
@@ -343,43 +623,89 @@ export function createPortalOverviewView({
     });
   }
 
+  /* --------------------------------------------------
+     Active operations
+  -------------------------------------------------- */
+
   function renderActiveOperations(state) {
+    const hasOperationsData =
+      Array.isArray(state.operations);
+
     const operations =
-      Array.isArray(state.operations)
+      hasOperationsData
         ? state.operations.slice(0, 5)
         : [];
 
     const rows =
       operations.map(operation => [
-        text(operation.id || operation.reference || "Operation"),
-        text(humanize(operation.type || operation.kind || "Execution")),
-        renderBadge(operation.status || "pending"),
-        text(operation.created_at || operation.updated_at || "")
+        text(
+          operation.id ||
+          operation.reference ||
+          "Operation"
+        ),
+
+        text(
+          humanize(
+            operation.type ||
+            operation.kind ||
+            "Execution"
+          )
+        ),
+
+        renderBadge(
+          operation.status || "unknown"
+        ),
+
+        text(
+          operation.created_at ||
+          operation.updated_at ||
+          ""
+        )
       ]);
 
     return renderCard({
       title: "Active operations",
-      description: "A compact view of recent execution activity.",
+      description:
+        "A compact view of recent execution activity.",
       className: "overview-operations-card",
       body: renderTable({
-        columns: ["Reference", "Type", "Status", "Updated"],
+        columns: [
+          "Reference",
+          "Type",
+          "Status",
+          "Updated"
+        ],
+
         rows,
-        emptyTitle: "No active operations",
+
+        emptyTitle:
+          hasOperationsData
+            ? "No active operations"
+            : "Operations unavailable",
+
         emptyDescription:
-          "Operations will appear here when partner execution activity starts."
+          hasOperationsData
+            ? "Operations will appear here when partner execution activity starts."
+            : "Execution activity data is not currently available in this workspace."
       })
     });
   }
 
+  /* --------------------------------------------------
+     Quick start
+  -------------------------------------------------- */
+
   function renderQuickStart() {
     return renderCard({
       title: "Quick start",
-      description: "Core execution flow. Full examples live in Developer Docs.",
+      description:
+        "Core execution flow. Full examples live in Developer Docs.",
       className: "overview-quickstart-card",
       body: `
         <ol class="overview-quickstart-list">
           <li>
-            <span>1</span>
+            <span aria-hidden="true">1</span>
+
             <div>
               <strong>Register session</strong>
               <p>Create an execution session for the end user.</p>
@@ -387,7 +713,8 @@ export function createPortalOverviewView({
           </li>
 
           <li>
-            <span>2</span>
+            <span aria-hidden="true">2</span>
+
             <div>
               <strong>Quote</strong>
               <p>Request pricing and route availability.</p>
@@ -395,7 +722,8 @@ export function createPortalOverviewView({
           </li>
 
           <li>
-            <span>3</span>
+            <span aria-hidden="true">3</span>
+
             <div>
               <strong>Settlement</strong>
               <p>Create the settlement instruction.</p>
@@ -403,7 +731,8 @@ export function createPortalOverviewView({
           </li>
 
           <li>
-            <span>4</span>
+            <span aria-hidden="true">4</span>
+
             <div>
               <strong>Funding</strong>
               <p>Fund the transaction and track execution.</p>
@@ -411,40 +740,58 @@ export function createPortalOverviewView({
           </li>
         </ol>
 
-        <a class="portal-primary-link" href="#developer-docs">
+        <a
+          class="portal-primary-link"
+          href="#developer-docs"
+          data-portal-section-link="developer-docs"
+        >
           Open Developer Docs →
         </a>
       `
     });
   }
 
+  /* --------------------------------------------------
+     Overview composition
+  -------------------------------------------------- */
+
   function renderOverview(state) {
+    const journey =
+      getJourneyPresentation(state);
+
+    const hasOrganization =
+      hasRecordId(state.organization);
+
     return `
       <div class="portal-overview-page">
         ${renderPageHeader({
           eyebrow: "Overview",
-          title: `Welcome back, ${getOrganizationName(state)}`,
+
+          title: hasOrganization
+            ? `Welcome back, ${getOrganizationName(state)}`
+            : "Welcome to UniBridge",
+
           description:
             "Track your onboarding, KYB, pilot access, corridors, and API readiness."
         })}
 
-        ${renderStepper(state)}
+        ${renderStepper(journey)}
 
         <div class="overview-top-grid overview-top-grid-single">
-          ${renderHero(state)}
+          ${renderHero(journey)}
         </div>
 
         ${metricSummaryView.renderOverviewMetrics(state)}
 
-        <div class="overview-two-column-grid">
-          ${renderJourneyTimeline(state)}
-          ${renderRecentActivity(state)}
+        <div class="overview-two-column-grid overview-journey-grid">
+          ${renderJourneyTimeline(state, journey)}
+          ${renderQuickStart()}
         </div>
 
         <div class="overview-bottom-bleed">
-          <div class="overview-bottom-grid">
+          <div class="overview-bottom-grid overview-activity-operations-grid">
+            ${renderRecentActivity(state)}
             ${renderActiveOperations(state)}
-            ${renderQuickStart()}
           </div>
         </div>
       </div>
