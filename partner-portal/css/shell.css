@@ -44,8 +44,7 @@
 .portal-topbar,
 .portal-topbar a,
 .portal-brand-text strong,
-.portal-brand-text span,
-.portal-topbar-nav a {
+.portal-brand-text span {
   color: #ffffff;
 }
 
@@ -101,26 +100,6 @@
   font-weight: 700;
 }
 
-.portal-topbar-nav {
-  order: 3;
-  flex: 1 0 100%;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 16px;
-}
-
-.portal-topbar-nav a {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
 .portal-topbar-actions {
   flex: 1 1 auto;
   justify-content: flex-end;
@@ -146,12 +125,6 @@
   place-items: center;
 }
 
-.portal-topbar-icon {
-  display: inline-flex;
-  align-items: center;
-}
-
-.portal-topbar-icon svg,
 .portal-icon-button svg {
   width: 21px;
   height: 21px;
@@ -321,9 +294,7 @@
 .portal-api-keys-page,
 .portal-environments-page,
 .portal-limits-page,
-.portal-audit-log-page,
-.portal-support-page,
-.portal-developer-docs-page {
+.portal-audit-log-page {
   width: 100%;
   min-width: 0;
   max-width: var(--content-max);
@@ -501,19 +472,6 @@
     font-size: 16px;
   }
 
-  .portal-topbar-nav {
-    order: 0;
-    flex: 0 0 auto;
-    display: flex;
-    justify-content: flex-end;
-    gap: 14px;
-    margin-left: auto;
-  }
-
-  .portal-topbar-nav a {
-    font-size: 14px;
-  }
-
   .portal-topbar-actions {
     flex: 0 0 auto;
     gap: 12px;
@@ -559,10 +517,6 @@
 
   .portal-brand-logo {
     width: 185px;
-  }
-
-  .portal-topbar-nav {
-    gap: 22px;
   }
 
   .portal-org-switcher {
