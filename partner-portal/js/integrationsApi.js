@@ -104,13 +104,28 @@ export function createIntegrationsApi({
 } = {}) {
   const options = {
     baseUrl,
-    headers
+    headers: { ...headers }
   };
 
   return {
+    setAccessToken(token) {
+      const value = String(token || "").trim();
+
+      if (value) {
+        options.headers.Authorization = `Bearer ${value}`;
+      } else {
+        delete options.headers.Authorization;
+      }
+    },
+
+    clearAccessToken() {
+      delete options.headers.Authorization;
+    },
+
     startPortalSession(input) {
       return request({
         ...options,
+        headers,
         method: "POST",
         path: "/portal-sessions/start",
         body: input
@@ -120,9 +135,18 @@ export function createIntegrationsApi({
     verifyPortalSession(input) {
       return request({
         ...options,
+        headers,
         method: "POST",
         path: "/portal-sessions/verify",
         body: input
+      });
+    },
+
+    revokePortalSession() {
+      return request({
+        ...options,
+        method: "POST",
+        path: "/portal-sessions/revoke"
       });
     },
 
@@ -173,6 +197,22 @@ export function createIntegrationsApi({
         ...options,
         path:
           `/applications/${applicationId}/webhooks`
+      });
+    },
+
+    listAuditEvents(organizationId, limit = 20) {
+      return request({
+        ...options,
+        path:
+          `/organizations/${organizationId}/audit-events${buildQuery({ limit })}`
+      });
+    },
+
+    listOperations(organizationId, limit = 20) {
+      return request({
+        ...options,
+        path:
+          `/organizations/${organizationId}/operations${buildQuery({ limit })}`
       });
     },
 
