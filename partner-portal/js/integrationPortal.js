@@ -2,12 +2,12 @@
 
 import {
   createIntegrationsApi
-} from "./integrationsApi.js";
+} from "./integrationsApi.js?v=9";
 
 import {
   requestPortalLink,
   verifyPortalToken
-} from "./portalAuth.js";
+} from "./portalAuth.js?v=9";
 
 import {
   clearStoredOrganizationId,
@@ -22,14 +22,14 @@ import {
 
 import {
   createIntegrationPortalViews
-} from "./integrationPortalViews.js?v=8";
+} from "./integrationPortalViews.js?v=9";
 
 import {
   PORTAL_ACTION,
   canRunPortalAction,
   createEmptyIntegrationPortalState,
   reduceIntegrationPortalState
-} from "./integrationPortalState.js";
+} from "./integrationPortalState.js?v=9";
 
 import {
   bindQuestionnaire,
@@ -39,7 +39,7 @@ import {
 
 import {
   loadPortalActivity
-} from "./portalActivity.js";
+} from "./portalActivity.js?v=9";
 
 const root =
   document.getElementById("portal-root");
