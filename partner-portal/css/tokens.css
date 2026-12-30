@@ -1,0 +1,69 @@
+/* partner-portal/css/tokens.css */
+
+:root {
+  /* Surface colors */
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --card-soft: #f9fbfd;
+
+  /* Brand colors */
+  --navy: #003366;
+  --navy-soft: rgba(0, 51, 102, 0.08);
+  --mint: #00d4aa;
+  --mint-soft: rgba(0, 212, 170, 0.12);
+
+  /* Semantic colors */
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.1);
+
+  /* Typography and borders */
+  --text: #101828;
+  --muted: #667085;
+  --border: #e6eaf0;
+
+  /* Elevation */
+  --shadow: 0 10px 28px rgba(16, 24, 40, 0.06);
+  --shadow-soft: 0 1px 2px rgba(16, 24, 40, 0.04);
+
+  /* Layout — Mobile First */
+  --radius: 14px;
+  --sidebar-width: 260px;
+  --topbar-height: 56px;
+  --content-max: 1120px;
+  --drawer-width: 320px;
+
+  /* Device safe areas */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+/* Tablet */
+
+@media (min-width: 640px) {
+  :root {
+    --topbar-height: 64px;
+    --radius: 18px;
+  }
+}
+
+/* Desktop */
+
+@media (min-width: 1024px) {
+  :root {
+    --sidebar-width: 240px;
+    --topbar-height: 64px;
+  }
+}
+
+/* Wide desktop */
+
+@media (min-width: 1280px) {
+  :root {
+    --sidebar-width: 260px;
+    --topbar-height: 72px;
+  }
+}
