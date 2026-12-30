@@ -1,4 +1,3 @@
-
 // partner-portal/js/views/portalOverviewView.js
 
 import {
@@ -544,6 +543,10 @@ export function createPortalOverviewView({
   -------------------------------------------------- */
 
   function renderRecentActivity(state) {
+    if (!hasRecordId(state.organization)) {
+      return "";
+    }
+
     const hasActivityData =
       Array.isArray(state.audit_events);
 
@@ -577,7 +580,7 @@ export function createPortalOverviewView({
               ${
                 hasActivityData
                   ? "Activity will appear here once onboarding actions are recorded."
-                  : "Recent activity data is not currently available in this workspace."
+                  : "Recent activity could not be loaded. Please try refreshing the portal."
               }
             </p>
 
@@ -623,10 +626,14 @@ export function createPortalOverviewView({
   }
 
   /* --------------------------------------------------
-     Active operations
+     Recent operations
   -------------------------------------------------- */
 
-  function renderActiveOperations(state) {
+  function renderRecentOperations(state) {
+    if (!hasRecordId(state.organization)) {
+      return "";
+    }
+
     const hasOperationsData =
       Array.isArray(state.operations);
 
@@ -634,6 +641,17 @@ export function createPortalOverviewView({
       hasOperationsData
         ? state.operations.slice(0, 5)
         : [];
+
+    const hasExecutionReadiness =
+      getPortalStep(state) === PORTAL_STEP.api_keys &&
+      getCredentialCount(state) > 0;
+
+    if (
+      !hasExecutionReadiness &&
+      !operations.length
+    ) {
+      return "";
+    }
 
     const rows =
       operations.map(operation => [
@@ -656,14 +674,20 @@ export function createPortalOverviewView({
         ),
 
         text(
-          operation.created_at ||
+          operation.mode
+            ? humanize(operation.mode)
+            : "Not available"
+        ),
+
+        text(
           operation.updated_at ||
+          operation.created_at ||
           ""
         )
       ]);
 
     return renderCard({
-      title: "Active operations",
+      title: "Recent operations",
       description:
         "A compact view of recent execution activity.",
       className: "overview-operations-card",
@@ -672,6 +696,7 @@ export function createPortalOverviewView({
           "Reference",
           "Type",
           "Status",
+          "Environment",
           "Updated"
         ],
 
@@ -679,13 +704,13 @@ export function createPortalOverviewView({
 
         emptyTitle:
           hasOperationsData
-            ? "No active operations"
+            ? "No recent operations"
             : "Operations unavailable",
 
         emptyDescription:
           hasOperationsData
             ? "Operations will appear here when partner execution activity starts."
-            : "Execution activity data is not currently available in this workspace."
+            : "Execution activity could not be loaded. Please try refreshing the portal."
       })
     });
   }
@@ -703,6 +728,10 @@ export function createPortalOverviewView({
 
     const hasOrganization =
       hasRecordId(state.organization);
+
+    const operationalContent =
+      renderRecentActivity(state) +
+      renderRecentOperations(state);
 
     return `
       <div class="portal-overview-page">
@@ -725,14 +754,19 @@ export function createPortalOverviewView({
 
         ${metricSummaryView.renderOverviewMetrics(state)}
 
-        <div class="overview-workspace-grid">
-          ${renderJourneyTimeline(state, journey)}
+        ${
+          operationalContent
+            ? `
+              <div class="overview-workspace-grid">
+                ${renderJourneyTimeline(state, journey)}
 
-          <div class="overview-operations-stack">
-            ${renderRecentActivity(state)}
-            ${renderActiveOperations(state)}
-          </div>
-        </div>
+                <div class="overview-operations-stack">
+                  ${operationalContent}
+                </div>
+              </div>
+            `
+            : renderJourneyTimeline(state, journey)
+        }
       </div>
     `;
   }
