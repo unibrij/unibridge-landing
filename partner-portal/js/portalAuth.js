@@ -59,9 +59,25 @@ export async function verifyPortalToken({
       );
     }
 
+    const accessToken =
+      normalizeString(result.session?.access_token);
+
+    const expiresAt =
+      normalizeString(result.session?.expires_at);
+
+    if (
+      !accessToken ||
+      !Number.isFinite(Date.parse(expiresAt)) ||
+      Date.parse(expiresAt) <= Date.now()
+    ) {
+      throw new Error("Invalid portal session.");
+    }
+
     return {
       handled: true,
-      organization
+      organization,
+      accessToken,
+      expiresAt
     };
   } finally {
     removePortalTokenFromUrl();
