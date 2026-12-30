@@ -334,7 +334,6 @@ async function loadPortal() {
         credentials: [],
         webhooks: [],
         ...activity,
-        operations: null,
         kyb: null,
         pilot_access: null,
         production_status: null
@@ -377,7 +376,6 @@ async function loadPortal() {
       credentials: credentialsResult.credentials || [],
       webhooks: [],
       ...activity,
-      operations: null,
       kyb: kybStatusResult.kyb || null,
       pilot_access: kybStatusResult.pilot_access || null,
       production_status: null
