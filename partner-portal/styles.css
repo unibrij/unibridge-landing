@@ -1,13 +1,13 @@
 
 /* partner-portal/styles.css */
 
-@import url("./css/tokens.css");
-@import url("./css/base.css");
-@import url("./css/shell.css");
-@import url("./css/navigation.css");
-@import url("./css/components.css");
-@import url("./css/overview.css");
-@import url("./css/forms.css");
-@import url("./css/pages.css");
-@import url("./css/data-display.css");
-@import url("./css/accessibility.css");
+@import url("./css/tokens.css?v=7");
+@import url("./css/base.css?v=7");
+@import url("./css/shell.css?v=7");
+@import url("./css/navigation.css?v=7");
+@import url("./css/components.css?v=7");
+@import url("./css/overview.css?v=7");
+@import url("./css/forms.css?v=7");
+@import url("./css/pages.css?v=7");
+@import url("./css/data-display.css?v=7");
+@import url("./css/accessibility.css?v=7");
