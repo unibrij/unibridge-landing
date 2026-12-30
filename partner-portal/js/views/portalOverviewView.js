@@ -1,3 +1,4 @@
+
 // partner-portal/js/views/portalOverviewView.js
 
 import {
@@ -5,11 +6,11 @@ import {
   getApprovedPilotCorridors,
   getPortalStep,
   getPilotEnvironment
-} from "../integrationPortalState.js";
+} from "../integrationPortalState.js?v=10";
 
 import {
   createPortalMetricSummaryView
-} from "./portalMetricSummaryView.js";
+} from "./portalMetricSummaryView.js?v=10";
 
 export function createPortalOverviewView({
   shared
