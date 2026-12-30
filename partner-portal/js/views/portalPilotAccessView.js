@@ -1,3 +1,4 @@
+
 // partner-portal/js/views/portalPilotAccessView.js
 
 import {
@@ -154,6 +155,15 @@ export function createPortalPilotAccessView({
 
         ${renderLimitPolicy()}
 
+        <div class="portal-form-actions">
+          <a
+            href="#corridors"
+            class="portal-secondary-button"
+          >
+            View corridors
+          </a>
+        </div>
+
         <div class="portal-environment-footer">
           <p>
             ${text(keyCount)}
@@ -243,7 +253,7 @@ export function createPortalPilotAccessView({
             href="#kyb"
             class="portal-secondary-button"
           >
-            View KYB status
+            View compliance status
           </a>
         </div>
       `
@@ -360,8 +370,6 @@ export function createPortalPilotAccessView({
           ${renderEnvironmentCard(state)}
           ${renderProductionEnvironmentCard(state)}
         </div>
-
-        ${renderCorridorsCard(state)}
       </div>
     `;
   }
