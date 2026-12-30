@@ -1,3 +1,4 @@
+
 // partner-portal/js/views/portalSharedView.js
 
 export function createPortalSharedView({
@@ -48,41 +49,104 @@ export function createPortalSharedView({
     return humanize(value, fallback);
   }
 
+  /* --------------------------------------------------
+     Status presentation
+  -------------------------------------------------- */
+
+  function normalizeStatusKey(value) {
+    return normalizePartnerStatus(value)
+      .trim()
+      .toLowerCase()
+      .replace(/[\s-]+/g, "_");
+  }
+
   function statusTone(status) {
     const normalized =
-      normalizePartnerStatus(status).toLowerCase();
+      normalizeStatusKey(status);
+
+    const tokens =
+      normalized.split("_").filter(Boolean);
 
     if (
-      normalized.includes("approved") ||
-      normalized.includes("enabled") ||
-      normalized.includes("completed") ||
-      normalized.includes("active") ||
-      normalized.includes("submitted") ||
-      normalized === "passed"
+      [
+        "rejected",
+        "failed",
+        "revoked",
+        "suspended",
+        "denied",
+        "expired",
+        "blocked",
+        "error"
+      ].some(token => tokens.includes(token))
     ) {
-      return "success";
+      return "danger";
     }
 
     if (
-      normalized.includes("review") ||
-      normalized.includes("pending") ||
-      normalized.includes("started") ||
-      normalized.includes("progress")
+      normalized.startsWith("not_") ||
+      normalized.startsWith("no_") ||
+      [
+        "inactive",
+        "disabled",
+        "locked",
+        "unavailable",
+        "unknown",
+        "draft"
+      ].some(token => tokens.includes(token))
+    ) {
+      return "neutral";
+    }
+
+    if (
+      [
+        "review",
+        "pending",
+        "started",
+        "progress",
+        "processing",
+        "awaiting"
+      ].some(token => tokens.includes(token))
     ) {
       return "warning";
     }
 
     if (
-      normalized.includes("rejected") ||
-      normalized.includes("failed") ||
-      normalized.includes("revoked") ||
-      normalized.includes("suspended")
+      [
+        "approved",
+        "enabled",
+        "completed",
+        "active",
+        "submitted",
+        "passed"
+      ].some(token => tokens.includes(token))
     ) {
-      return "danger";
+      return "success";
     }
 
     return "neutral";
   }
+
+  function timelineStatusClass(status) {
+    const normalized =
+      normalizeStatusKey(status);
+
+    switch (normalized) {
+      case "completed":
+      case "current":
+      case "locked":
+      case "not_started":
+      case "pending":
+      case "failed":
+        return normalized;
+
+      default:
+        return statusTone(normalized);
+    }
+  }
+
+  /* --------------------------------------------------
+     Badges
+  -------------------------------------------------- */
 
   function renderBadge(
     label,
@@ -109,6 +173,10 @@ export function createPortalSharedView({
       </span>
     `;
   }
+
+  /* --------------------------------------------------
+     Empty states and cards
+  -------------------------------------------------- */
 
   function renderEmptyState({
     title,
@@ -204,6 +272,10 @@ export function createPortalSharedView({
     `;
   }
 
+  /* --------------------------------------------------
+     Section and page headers
+  -------------------------------------------------- */
+
   function renderSectionTitle({
     title,
     description = ""
@@ -250,15 +322,22 @@ export function createPortalSharedView({
     `;
   }
 
+  /* --------------------------------------------------
+     Integration timeline
+  -------------------------------------------------- */
+
   function renderTimelineItem({
     title,
     description = "",
     status = "",
     meta = ""
   }) {
+    const timelineClass =
+      timelineStatusClass(status || title);
+
     return `
       <div class="portal-timeline-item">
-        <span class="portal-timeline-dot portal-timeline-${classToken(statusTone(status || title))}"></span>
+        <span class="portal-timeline-dot portal-timeline-${classToken(timelineClass)}"></span>
         <div>
           <strong>${text(title)}</strong>
           ${
@@ -275,6 +354,10 @@ export function createPortalSharedView({
       </div>
     `;
   }
+
+  /* --------------------------------------------------
+     Tables and code blocks
+  -------------------------------------------------- */
 
   function renderTable({
     columns = [],
@@ -319,6 +402,10 @@ export function createPortalSharedView({
     `;
   }
 
+  /* --------------------------------------------------
+     Display helpers
+  -------------------------------------------------- */
+
   function getOrganizationName(state) {
     return (
       state.organization?.name ||
@@ -346,6 +433,10 @@ export function createPortalSharedView({
 
     return String(number);
   }
+
+  /* --------------------------------------------------
+     Public shared view interface
+  -------------------------------------------------- */
 
   return {
     text,
