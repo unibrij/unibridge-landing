@@ -1,3 +1,4 @@
+
 // partner-portal/js/integrationPortalState.js
 
 const EMPTY_LIST = Object.freeze([]);
@@ -49,8 +50,11 @@ function hasId(record) {
 }
 
 function isKybSubmitted(value) {
-  return value === "submitted" ||
-    value === "approved";
+  return [
+    "submitted",
+    "in_review",
+    "approved"
+  ].includes(value);
 }
 
 function isSubmitted(value) {
@@ -71,13 +75,20 @@ function getQuestionnaireStatus(organization = {}) {
 }
 
 function getApprovedCorridors(organization = {}) {
-  return asArray(
-    organization?.requested_corridors
-  ).filter(corridor => (
-    corridor?.approved_for_pilot === true ||
-    corridor?.status === "approved" ||
-    corridor?.pilot_status === "approved"
-  ));
+  const approvals =
+    organization?.corridor_approvals || {};
+
+  return asArray(organization?.requested_corridors)
+    .map(corridor =>
+      normalizeString(corridor).toUpperCase()
+    )
+    .filter(corridor =>
+      corridor &&
+      [
+        "approved_for_pilot",
+        "approved_for_production"
+      ].includes(approvals[corridor])
+    );
 }
 
 function canIssuePilotCredential(normalized = {}) {
