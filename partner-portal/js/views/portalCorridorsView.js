@@ -1,3 +1,4 @@
+
 // partner-portal/js/views/portalCorridorsView.js
 
 import {
@@ -42,23 +43,54 @@ export function createPortalCorridorsView({
   }
 
   function normalizeCorridorName(corridor) {
-    return (
+    return String(
       corridor?.corridor ||
       corridor?.destination_country ||
       corridor?.receiver_country ||
       corridor?.country ||
       corridor?.id ||
-      String(corridor || "Corridor")
+      corridor ||
+      ""
+    ).trim().toUpperCase();
+  }
+
+  function getCorridorStatus(state, corridor) {
+    const corridorName =
+      normalizeCorridorName(corridor);
+
+    return (
+      state.organization?.corridor_approvals?.[corridorName] ||
+      "requested"
     );
   }
 
-  function getCorridorStatus(corridor, fallback = "requested") {
-    return (
-      corridor?.status ||
-      corridor?.pilot_status ||
-      corridor?.approval_status ||
-      fallback
-    );
+  function getPilotApproval(state, corridor) {
+    const status =
+      getCorridorStatus(state, corridor);
+
+    if (
+      status === "approved_for_pilot" ||
+      status === "approved_for_production"
+    ) {
+      return "approved";
+    }
+
+    return status;
+  }
+
+  function getProductionApproval(state, corridor) {
+    const status =
+      getCorridorStatus(state, corridor);
+
+    if (status === "approved_for_production") {
+      return "approved";
+    }
+
+    if (status === "approved_for_pilot") {
+      return "not_approved";
+    }
+
+    return status;
   }
 
   function renderCorridorSummary(state) {
@@ -72,7 +104,7 @@ export function createPortalCorridorsView({
     return renderCard({
       title: "Approved pilot corridors",
       description:
-        "These corridors may be used with pilot API keys.",
+        "Corridors approved for Pilot, subject to environment permissions and operational limits.",
       className: "corridors-approved-card",
       body: corridors.length
         ? `
@@ -81,7 +113,7 @@ export function createPortalCorridorsView({
               <div class="corridor-card">
                 <div>
                   <strong>${text(normalizeCorridorName(corridor))}</strong>
-                  <p>${text(humanize(getCorridorStatus(corridor, "approved")))}</p>
+                  <p>${text(humanize(getCorridorStatus(state, corridor)))}</p>
                 </div>
                 ${renderBadge("approved")}
               </div>
@@ -103,21 +135,17 @@ export function createPortalCorridorsView({
     const rows =
       requested.map(corridor => [
         text(normalizeCorridorName(corridor)),
-        renderBadge(getCorridorStatus(corridor)),
-        text(
-          corridor?.requested_at ||
-          corridor?.created_at ||
-          "Not available"
-        )
+        renderBadge(getPilotApproval(state, corridor)),
+        renderBadge(getProductionApproval(state, corridor))
       ]);
 
     return renderCard({
       title: "Requested corridors",
       description:
-        "Corridors submitted in your onboarding questionnaire.",
+        "Corridors submitted during onboarding and their current approval status by environment.",
       className: "corridors-requested-card",
       body: renderTable({
-        columns: ["Corridor", "Status", "Requested"],
+        columns: ["Corridor", "Pilot", "Production"],
         rows,
         emptyTitle: "No requested corridors",
         emptyDescription:
@@ -128,26 +156,30 @@ export function createPortalCorridorsView({
 
   function renderCorridorGuidance() {
     return renderCard({
-      title: "Corridor access",
+      title: "Access policy",
       description:
-        "Pilot and production access are reviewed separately.",
+        "Corridor approval and environment access are separate requirements.",
       className: "corridors-guidance-card",
       body: `
         <div class="portal-detail-list">
           <div>
             <span>Pilot</span>
-            <strong>Requires onboarding review and corridor approval.</strong>
+            <strong>Requires pilot eligibility and corridor approval.</strong>
           </div>
 
           <div>
             <span>Production</span>
-            <strong>Requires KYB approval, go-live review, and production corridor approval.</strong>
+            <strong>Requires production access and production corridor approval.</strong>
           </div>
+        </div>
 
-          <div>
-            <span>API usage</span>
-            <strong>API keys may only use corridors approved for their environment.</strong>
-          </div>
+        <div class="portal-form-actions">
+          <a
+            href="#environments"
+            class="portal-secondary-button"
+          >
+            View environments
+          </a>
         </div>
       `
     });
@@ -158,8 +190,8 @@ export function createPortalCorridorsView({
       return `
         <div class="portal-corridors-page">
           ${renderPageHeader({
-            eyebrow: "Corridors",
-            title: "Corridor access",
+            eyebrow: "Infrastructure",
+            title: "Corridors",
             description:
               "Create or continue an organization before viewing corridor access."
           })}
@@ -176,10 +208,10 @@ export function createPortalCorridorsView({
     return `
       <div class="portal-corridors-page">
         ${renderPageHeader({
-          eyebrow: "Corridors",
-          title: "Corridor access",
+          eyebrow: "Infrastructure",
+          title: "Corridors",
           description:
-            "Review requested corridors, pilot approvals, and production readiness."
+            "Review your requested markets and corridor approvals across Pilot and Production."
         })}
 
         ${renderCorridorSummary(state)}
