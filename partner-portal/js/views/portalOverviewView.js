@@ -292,7 +292,7 @@ export function createPortalOverviewView({
      Mobile integration progress
 
      Uses the same journey presentation as desktop.
-     Hidden until responsive styles are integrated.
+     Responsive visibility is controlled by overview.css.
   -------------------------------------------------- */
 
   function renderMobileStepper(journey) {
@@ -303,7 +303,6 @@ export function createPortalOverviewView({
       <section
         class="overview-mobile-progress"
         aria-label="Integration progress"
-        style="display: none;"
       >
         <div class="overview-mobile-progress-header">
           <span class="portal-eyebrow">
