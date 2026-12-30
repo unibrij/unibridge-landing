@@ -105,6 +105,9 @@ export function createEmptyIntegrationPortalState() {
     credentials: [],
     webhooks: [],
 
+    audit_events: null,
+    operations: null,
+
     kyb: null,
     pilot_access: null,
     production_status: null,
@@ -146,6 +149,16 @@ export function normalizeIntegrationPortalState(input = {}) {
 
     webhooks:
       asArray(input.webhooks),
+
+    audit_events:
+      Array.isArray(input.audit_events)
+        ? input.audit_events
+        : null,
+
+    operations:
+      Array.isArray(input.operations)
+        ? input.operations
+        : null,
 
     kyb:
       input.kyb || null,
@@ -300,10 +313,32 @@ export function reduceIntegrationPortalState(
       return normalizeIntegrationPortalState({
         ...current,
         ...event,
+        audit_events: event.audit_events ?? null,
+        operations: event.operations ?? null,
         one_time_secret: null,
         loading: false,
         loaded: true,
         error: null
+      });
+
+    case "activity_loaded":
+      if (
+        !current.organization?.id ||
+        current.organization.id !== event.organization_id
+      ) {
+        return current;
+      }
+
+      return normalizeIntegrationPortalState({
+        ...current,
+        audit_events:
+          event.audit_events === undefined
+            ? current.audit_events
+            : event.audit_events,
+        operations:
+          event.operations === undefined
+            ? current.operations
+            : event.operations
       });
 
     case "error":
@@ -318,6 +353,8 @@ export function reduceIntegrationPortalState(
       return normalizeIntegrationPortalState({
         ...current,
         organization: event.organization,
+        audit_events: null,
+        operations: null,
         loading: false,
         loaded: true,
         error: null
