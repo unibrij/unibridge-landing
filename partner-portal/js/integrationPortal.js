@@ -37,6 +37,10 @@ import {
   restoreQuestionnairePayload
 } from "./portalQuestionnaire.js";
 
+import {
+  loadPortalActivity
+} from "./portalActivity.js";
+
 const root =
   document.getElementById("portal-root");
 
@@ -50,6 +54,9 @@ let state =
   createEmptyIntegrationPortalState();
 
 let portalNotice = "";
+
+let portalSession = null;
+let sessionGeneration = 0;
 
 let outsideDropdownClickBound = false;
 let hashChangeBound = false;
@@ -69,6 +76,13 @@ function htmlEscape(value) {
 }
 
 function can(action) {
+  if (
+    action !== PORTAL_ACTION.create_organization &&
+    !hasPortalSession()
+  ) {
+    return false;
+  }
+
   return canRunPortalAction(state, action);
 }
 
@@ -97,24 +111,63 @@ function getValue(id) {
 }
 
 function getPilotEnvironmentId() {
-  const environments =
-    Array.isArray(state.environments)
-      ? state.environments
-      : [];
+  return state.environments?.pilot?.id || "";
+}
 
-  const pilotEnvironment =
-    environments.find(environment =>
-      String(environment?.type || "")
-        .toLowerCase()
-        .includes("pilot")
-    ) ||
-    environments.find(environment =>
-      String(environment?.id || "")
-        .toLowerCase()
-        .includes("pilot")
+/* --------------------------------------------------
+   Portal session
+-------------------------------------------------- */
+
+function hasPortalSession() {
+  return Boolean(
+    portalSession?.accessToken &&
+    Date.parse(portalSession.expiresAt) > Date.now()
+  );
+}
+
+function clearPortalSession() {
+  sessionGeneration += 1;
+  portalSession = null;
+
+  api.clearAccessToken();
+  clearStoredOrganizationId();
+}
+
+function resetPortalSession(message = "") {
+  clearPortalSession();
+
+  portalNotice = message;
+
+  state =
+    createEmptyIntegrationPortalState();
+
+  window.history.replaceState(
+    {},
+    document.title,
+    `${window.location.pathname}#onboarding`
+  );
+
+  dispatchEmptyLoaded();
+}
+
+function handlePortalError(error) {
+  if (
+    error?.status === 401 ||
+    error?.code === "portal_access_required" ||
+    error?.code === "portal_access_invalid" ||
+    error?.code === "portal_access_denied"
+  ) {
+    resetPortalSession(
+      "Please request a new portal link to continue."
     );
 
-  return pilotEnvironment?.id || "";
+    return;
+  }
+
+  dispatch({
+    type: "error",
+    error
+  });
 }
 
 /* --------------------------------------------------
@@ -122,20 +175,43 @@ function getPilotEnvironmentId() {
 -------------------------------------------------- */
 
 async function run(action, handler) {
+  if (state.loading) {
+    return;
+  }
+
+  if (
+    action !== PORTAL_ACTION.create_organization &&
+    !hasPortalSession()
+  ) {
+    resetPortalSession(
+      "Please request a new portal link to continue."
+    );
+
+    return;
+  }
+
   if (!can(action)) {
     return;
   }
+
+  const generation = sessionGeneration;
 
   portalNotice = "";
   dispatch({ type: "loading" });
 
   try {
-    await handler();
+    await handler(generation);
+
+    if (
+      generation === sessionGeneration &&
+      action !== PORTAL_ACTION.create_organization
+    ) {
+      await refreshPortalActivity();
+    }
   } catch (error) {
-    dispatch({
-      type: "error",
-      error
-    });
+    if (generation === sessionGeneration) {
+      handlePortalError(error);
+    }
   }
 }
 
@@ -147,34 +223,104 @@ function dispatchEmptyLoaded() {
     environments: [],
     credentials: [],
     webhooks: [],
+    audit_events: null,
+    operations: null,
     kyb: null,
     pilot_access: null,
     production_status: null
   });
 }
 
+async function refreshPortalActivity() {
+  const organizationId =
+    state.organization?.id;
+
+  if (!organizationId || !hasPortalSession()) {
+    return;
+  }
+
+  const generation = sessionGeneration;
+
+  const activity =
+    await loadPortalActivity({
+      api,
+      organizationId
+    });
+
+  if (
+    generation !== sessionGeneration ||
+    state.organization?.id !== organizationId
+  ) {
+    return;
+  }
+
+  dispatch({
+    type: "activity_loaded",
+    organization_id: organizationId,
+    ...activity
+  });
+}
+
 async function loadPortal() {
+  if (!hasPortalSession()) {
+    const hadOrganization =
+      Boolean(readStoredOrganizationId());
+
+    resetPortalSession(
+      hadOrganization
+        ? "Please request a new portal link to continue."
+        : ""
+    );
+
+    return;
+  }
+
+  const generation = sessionGeneration;
+
   dispatch({ type: "loading" });
 
   try {
     const organizationId =
-      readStoredOrganizationId();
+      portalSession.organizationId;
 
     const organizationsResult =
       await api.listOrganizations(organizationId);
 
+    if (generation !== sessionGeneration) {
+      return;
+    }
+
     const organization =
       pickFirst(organizationsResult.organizations);
 
-    if (!organization) {
-      dispatchEmptyLoaded();
+    if (
+      !organization ||
+      organization.id !== organizationId
+    ) {
+      resetPortalSession(
+        "Please request a new portal link to continue."
+      );
+
       return;
     }
 
     storeOrganizationId(organization.id);
 
-    const applicationsResult =
-      await api.listApplications(organization.id);
+    const [
+      applicationsResult,
+      activity
+    ] = await Promise.all([
+      api.listApplications(organization.id),
+
+      loadPortalActivity({
+        api,
+        organizationId: organization.id
+      })
+    ]);
+
+    if (generation !== sessionGeneration) {
+      return;
+    }
 
     const application =
       pickFirst(applicationsResult.applications);
@@ -187,6 +333,8 @@ async function loadPortal() {
         environments: [],
         credentials: [],
         webhooks: [],
+        ...activity,
+        operations: null,
         kyb: null,
         pilot_access: null,
         production_status: null
@@ -203,8 +351,23 @@ async function loadPortal() {
       await Promise.all([
         api.listEnvironments(application.id),
         api.listCredentials(application.id),
-        api.getKybStatus(organization.id).catch(() => ({}))
+
+        api.getKybStatus(organization.id)
+          .catch(error => {
+            if (
+              error?.status === 401 ||
+              error?.status === 403
+            ) {
+              throw error;
+            }
+
+            return {};
+          })
       ]);
+
+    if (generation !== sessionGeneration) {
+      return;
+    }
 
     dispatch({
       type: "loaded",
@@ -213,15 +376,16 @@ async function loadPortal() {
       environments: environmentsResult.environments || [],
       credentials: credentialsResult.credentials || [],
       webhooks: [],
+      ...activity,
+      operations: null,
       kyb: kybStatusResult.kyb || null,
       pilot_access: kybStatusResult.pilot_access || null,
       production_status: null
     });
   } catch (error) {
-    dispatch({
-      type: "error",
-      error
-    });
+    if (generation === sessionGeneration) {
+      handlePortalError(error);
+    }
   }
 }
 
@@ -240,14 +404,30 @@ async function verifyPortalTokenOnBootstrap() {
       return false;
     }
 
-    if (result.organization?.id) {
-      storeOrganizationId(result.organization.id);
-    }
+    portalSession = {
+      accessToken: result.accessToken,
+      expiresAt: result.expiresAt,
+      organizationId: result.organization.id
+    };
+
+    sessionGeneration += 1;
+
+    api.setAccessToken(
+      portalSession.accessToken
+    );
+
+    storeOrganizationId(
+      portalSession.organizationId
+    );
 
     await loadPortal();
 
     return true;
   } catch (error) {
+    resetPortalSession(
+      "Please request a new portal link to continue."
+    );
+
     dispatch({
       type: "error",
       error
@@ -258,8 +438,14 @@ async function verifyPortalTokenOnBootstrap() {
 }
 
 async function continuePortalSession() {
+  if (state.loading) {
+    return;
+  }
+
   const ownerEmail =
     getValue("continue-owner-email");
+
+  const generation = sessionGeneration;
 
   portalNotice = "";
   dispatch({ type: "loading" });
@@ -270,6 +456,10 @@ async function continuePortalSession() {
         api,
         ownerEmail
       });
+
+    if (generation !== sessionGeneration) {
+      return;
+    }
 
     portalNotice =
       result.message ||
@@ -282,15 +472,16 @@ async function continuePortalSession() {
       environments: state.environments,
       credentials: state.credentials,
       webhooks: state.webhooks,
+      audit_events: state.audit_events,
+      operations: state.operations,
       kyb: state.kyb,
       pilot_access: state.pilot_access,
       production_status: state.production_status
     });
   } catch (error) {
-    dispatch({
-      type: "error",
-      error
-    });
+    if (generation === sessionGeneration) {
+      handlePortalError(error);
+    }
   }
 }
 
@@ -310,16 +501,42 @@ async function createOrganization() {
 
   await run(
     PORTAL_ACTION.create_organization,
-    async () => {
+    async generation => {
       const result =
         await api.createOrganization(payload);
 
-      storeOrganizationId(result.organization?.id);
+      if (generation !== sessionGeneration) {
+        return;
+      }
 
-      dispatch({
-        type: "organization_created",
-        organization: result.organization
-      });
+      if (!result.organization?.id) {
+        throw new Error(
+          "Organization creation could not be confirmed."
+        );
+      }
+
+      try {
+        await requestPortalLink({
+          api,
+          ownerEmail: payload.owner_email
+        });
+
+        if (generation !== sessionGeneration) {
+          return;
+        }
+
+        resetPortalSession(
+          "Organization created. Check your email to continue."
+        );
+      } catch {
+        if (generation !== sessionGeneration) {
+          return;
+        }
+
+        resetPortalSession(
+          "Organization created. Please request a portal link using your email to continue."
+        );
+      }
     }
   );
 }
@@ -329,7 +546,7 @@ async function createApplication() {
     getValue("application-integration-type");
 
   const payload = {
-    organization_id: state.organization.id,
+    organization_id: state.organization?.id,
     name: getValue("application-name"),
     integration_type: integrationType,
     allowed_origins:
@@ -342,9 +559,13 @@ async function createApplication() {
 
   await run(
     PORTAL_ACTION.create_application,
-    async () => {
+    async generation => {
       const result =
         await api.createApplication(payload);
+
+      if (generation !== sessionGeneration) {
+        return;
+      }
 
       dispatch({
         type: "application_created",
@@ -383,12 +604,16 @@ async function submitQuestionnaire() {
 
   await run(
     PORTAL_ACTION.submit_questionnaire,
-    async () => {
+    async generation => {
       const result =
         await api.submitQuestionnaire(
           organizationId,
           payload
         );
+
+      if (generation !== sessionGeneration) {
+        return;
+      }
 
       dispatch({
         type: "questionnaire_submitted",
@@ -416,7 +641,7 @@ async function submitQuestionnaire() {
 async function issuePilotCredential() {
   await run(
     PORTAL_ACTION.issue_pilot_credential,
-    async () => {
+    async generation => {
       const result =
         await api.issueCredential({
           organization_id: state.organization.id,
@@ -424,6 +649,10 @@ async function issuePilotCredential() {
           environment_id: getPilotEnvironmentId(),
           type: "secret"
         });
+
+      if (generation !== sessionGeneration) {
+        return;
+      }
 
       dispatch({
         type: "credential_issued",
@@ -437,11 +666,15 @@ async function issuePilotCredential() {
 async function startDiditKyb() {
   await run(
     PORTAL_ACTION.start_didit_kyb,
-    async () => {
+    async generation => {
       const result =
         await api.startDiditKyb({
           organization_id: state.organization.id
         });
+
+      if (generation !== sessionGeneration) {
+        return;
+      }
 
       dispatch({
         type: "kyb_started",
@@ -543,23 +776,33 @@ function toggleProfileMenu(event) {
   );
 }
 
-function signOutPortal() {
+async function signOutPortal() {
   closeSidebar({ restoreFocus: false });
   closeProfileMenu();
-  clearStoredOrganizationId();
 
-  portalNotice = "";
+  const revocation =
+    hasPortalSession()
+      ? api.revokePortalSession()
+      : Promise.resolve();
 
-  window.history.replaceState(
-    {},
-    document.title,
-    `${window.location.pathname}#onboarding`
-  );
+  resetPortalSession();
 
-  state =
-    createEmptyIntegrationPortalState();
+  const generation = sessionGeneration;
 
-  dispatchEmptyLoaded();
+  try {
+    await revocation;
+  } catch {
+    if (generation !== sessionGeneration) {
+      return;
+    }
+
+    dispatch({
+      type: "error",
+      error: new Error(
+        "Signed out locally, but server session revocation could not be confirmed."
+      )
+    });
+  }
 }
 
 function bindProfileMenu() {
@@ -1269,7 +1512,12 @@ function bind(id, handler) {
 }
 
 function bindEvents() {
-  bind("refresh-portal", loadPortal);
+  bind("refresh-portal", () => {
+    if (!state.loading) {
+      loadPortal();
+    }
+  });
+
   bind("continue-organization", continuePortalSession);
   bind("create-organization", createOrganization);
   bind("create-application", createApplication);
@@ -1305,7 +1553,7 @@ async function bootstrapPortal() {
     await verifyPortalTokenOnBootstrap();
 
   if (!handledPortalToken) {
-    loadPortal();
+    await loadPortal();
   }
 }
 
