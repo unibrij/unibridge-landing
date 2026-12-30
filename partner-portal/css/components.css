@@ -1,0 +1,420 @@
+
+/* partner-portal/css/components.css */
+
+/* --------------------------------------------------
+   Page headers — Mobile First
+-------------------------------------------------- */
+
+.portal-page-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.portal-page-header > *,
+.portal-card-header > * {
+  min-width: 0;
+}
+
+.portal-eyebrow,
+.portal-metric-label,
+.portal-field-label {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.portal-page-header h1 {
+  margin: 6px 0 7px;
+  font-size: 25px;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.portal-page-header p,
+.portal-card-header p,
+.portal-card p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.portal-page-header p {
+  font-size: 14px;
+}
+
+/* --------------------------------------------------
+   Shared card surfaces
+-------------------------------------------------- */
+
+.portal-card,
+.portal-metric-card,
+.overview-hero-card {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.portal-card {
+  padding: 16px;
+}
+
+.portal-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.portal-card h2 {
+  margin-bottom: 8px;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
+.portal-card h3 {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.portal-card-actions {
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+/* --------------------------------------------------
+   Semantic badges
+-------------------------------------------------- */
+
+.portal-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  max-width: 100%;
+  border-radius: 999px;
+  padding: 4px 8px;
+  background: #f2f4f7;
+  color: #344054;
+  font-size: 11px;
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+
+.portal-badge-success {
+  background: var(--mint-soft);
+  color: #027a63;
+}
+
+.portal-badge-warning {
+  background: var(--amber-soft);
+  color: #b45309;
+}
+
+.portal-badge-danger {
+  background: var(--danger-soft);
+  color: #b42318;
+}
+
+.portal-badge-neutral {
+  background: #f2f4f7;
+  color: #475467;
+}
+
+/* --------------------------------------------------
+   Shared actions
+-------------------------------------------------- */
+
+.portal-primary-link,
+.portal-primary-button,
+.portal-secondary-button {
+  min-height: 44px;
+  max-width: 100%;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 850;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.portal-primary-link,
+.portal-primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--navy);
+  background: var(--navy);
+  color: #fff;
+}
+
+.portal-secondary-button {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--navy);
+}
+
+/* --------------------------------------------------
+   Metric cards
+-------------------------------------------------- */
+
+.portal-metric-card {
+  min-height: 116px;
+  padding: 14px;
+}
+
+.portal-metric-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.portal-metric-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--navy-soft);
+  color: var(--navy);
+  font-weight: 900;
+}
+
+.portal-metric-card strong {
+  display: block;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.portal-metric-card strong.metric-status {
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.portal-metric-card p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.portal-metric-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.portal-metric-status-row p {
+  margin: 0;
+}
+
+/* --------------------------------------------------
+   Empty states
+-------------------------------------------------- */
+
+.portal-empty-state {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: 8px;
+  min-height: 112px;
+  border: 1px solid #edf0f5;
+  border-radius: 16px;
+  background: var(--card-soft);
+  padding: 16px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.portal-empty-state.compact {
+  min-height: 88px;
+  padding: 12px;
+}
+
+.portal-empty-state p {
+  margin-bottom: 0;
+}
+
+.portal-empty-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--navy-soft);
+  color: var(--navy);
+  font-weight: 900;
+}
+
+/* --------------------------------------------------
+   System feedback
+-------------------------------------------------- */
+
+.error-card {
+  border-color: rgba(239, 68, 68, 0.25);
+  background: #fff;
+}
+
+/* --------------------------------------------------
+   Narrow mobile
+-------------------------------------------------- */
+
+@media (max-width: 359px) {
+  .portal-page-header h1 {
+    font-size: 23px;
+  }
+
+  .portal-card,
+  .portal-metric-card {
+    padding: 12px;
+  }
+}
+
+/* --------------------------------------------------
+   Tablet enhancement
+-------------------------------------------------- */
+
+@media (min-width: 640px) {
+  .portal-page-header {
+    flex-direction: row;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .portal-page-header h1 {
+    font-size: 30px;
+    line-height: 1.1;
+  }
+
+  .portal-page-header p {
+    font-size: inherit;
+  }
+
+  .portal-eyebrow,
+  .portal-field-label {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .portal-metric-label {
+    letter-spacing: 0.08em;
+  }
+
+  .portal-card {
+    padding: 20px;
+  }
+
+  .portal-card-header {
+    flex-wrap: nowrap;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .portal-card h2 {
+    font-size: 18px;
+  }
+
+  .portal-card h3 {
+    font-size: 16px;
+  }
+
+  .portal-badge {
+    min-height: 26px;
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+
+  .portal-primary-link,
+  .portal-primary-button,
+  .portal-secondary-button {
+    font-size: 14px;
+  }
+
+  .portal-metric-card {
+    min-height: 120px;
+    padding: 16px;
+  }
+
+  .portal-metric-top {
+    flex-wrap: nowrap;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .portal-metric-card strong {
+    font-size: 28px;
+  }
+
+  .portal-metric-card strong.metric-status {
+    font-size: 18px;
+  }
+
+  .portal-metric-card p {
+    font-size: 13px;
+  }
+
+  .portal-metric-status-row {
+    gap: 10px;
+  }
+
+  .portal-empty-state {
+    min-height: 136px;
+    padding: 20px;
+    font-size: inherit;
+  }
+
+  .portal-empty-state.compact {
+    min-height: 96px;
+    padding: 16px;
+  }
+}
+
+/* --------------------------------------------------
+   Desktop enhancement
+-------------------------------------------------- */
+
+@media (min-width: 1024px) {
+  .portal-metric-card {
+    min-height: 136px;
+  }
+}
+
+/* --------------------------------------------------
+   Wide desktop enhancement
+-------------------------------------------------- */
+
+@media (min-width: 1280px) {
+  .portal-card {
+    padding: 24px;
+  }
+
+  .portal-metric-card {
+    padding: 20px;
+  }
+
+  .portal-metric-label {
+    font-size: 12px;
+  }
+}
