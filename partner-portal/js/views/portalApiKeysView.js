@@ -1,14 +1,13 @@
 // partner-portal/js/views/portalApiKeysView.js
 
 import {
-  getApprovedPilotCorridors,
-  getPilotEnvironment,
+  getApiCredentialsForEnvironment,
+  getApiKeyCapacity,
+  canRenameApiCredential,
+  canRotateApiCredential,
+  canRevokeApiCredential,
   PORTAL_ACTION
 } from "../integrationPortalState.js";
-
-import {
-  createPortalMetricSummaryView
-} from "./portalMetricSummaryView.js";
 
 export function createPortalApiKeysView({
   shared,
@@ -35,124 +34,280 @@ export function createPortalApiKeysView({
     renderTable
   } = shared;
 
-  const metricSummaryView =
-    createPortalMetricSummaryView({
-      shared,
-      getApprovedPilotCorridors,
-      getPilotEnvironment
-    });
+  function getEnvironmentType(state) {
+    return state.selected_environment_type === "production"
+      ? "production"
+      : "pilot";
+  }
 
-  function getCredentials(state) {
-    return Array.isArray(state.credentials)
-      ? state.credentials
-      : [];
+  function formatDate(value) {
+    if (!value) {
+      return "Not available";
+    }
+
+    const date = new Date(value);
+
+    return Number.isNaN(date.getTime())
+      ? "Not available"
+      : date.toISOString().slice(0, 10);
   }
 
   function renderSummary(state) {
-    return metricSummaryView.renderApiKeyMetrics(state);
+    const environment = getEnvironmentType(state);
+    const capacity = getApiKeyCapacity(state, environment);
+
+    return `
+      <div class="api-key-summary">
+        ${renderCard({
+          title: "Active API keys",
+          body: `
+            <strong class="api-key-metric">
+              ${capacity.available
+                ? `${capacity.active} / ${capacity.maximum}`
+                : "Not available"}
+            </strong>
+          `
+        })}
+
+        ${renderCard({
+          title: "Remaining capacity",
+          body: `
+            <strong class="api-key-metric">
+              ${capacity.available
+                ? capacity.remaining
+                : "Not available"}
+            </strong>
+          `
+        })}
+
+        ${renderCard({
+          title: "Environment scope",
+          body: `
+            <strong class="api-key-metric">
+              ${environment === "pilot" ? "Pilot" : "Production"}
+            </strong>
+          `
+        })}
+      </div>
+    `;
+  }
+
+  function renderEnvironmentSelector(state) {
+    const selected = getEnvironmentType(state);
+
+    return `
+      <div class="api-key-environment-selector"
+           role="group"
+           aria-label="API key environment">
+
+        ${["pilot", "production"].map(type => `
+          <button
+            type="button"
+            class="portal-secondary-button"
+            data-api-key-environment="${type}"
+            aria-pressed="${selected === type}"
+            ${state.loading ? "disabled" : ""}
+          >
+            ${type === "pilot" ? "Pilot" : "Production"}
+          </button>
+        `).join("")}
+
+      </div>
+    `;
   }
 
   function renderActions(state) {
-    return renderCard({
-      title: "Credential management",
-      description:
-        "Manage pilot API credentials without exposing secret values.",
-      className: "api-key-actions-card",
-      body: `
+    if (getEnvironmentType(state) !== "pilot") {
+      return `
+        <p class="api-key-action-note">
+          Production key creation requires production approval
+          and an authorized issuance workflow.
+        </p>
+      `;
+    }
+
+    const capacity = getApiKeyCapacity(state, "pilot");
+
+    const disabled =
+      state.loading ||
+      state.one_time_secret ||
+      capacity.at_capacity ||
+      !can(PORTAL_ACTION.issue_pilot_credential);
+
+    return `
+      <div class="api-key-create">
+        <label for="api-key-name">
+          Key name (optional)
+        </label>
+
         <div class="portal-form-actions">
+          <input
+            id="api-key-name"
+            type="text"
+            maxlength="80"
+            placeholder="e.g. Main integration"
+            ${disabled ? "disabled" : ""}
+          />
+
           <button
             id="issue-pilot-credential"
             class="portal-primary-button"
             type="button"
-            ${
-              state.loading ||
-              !can(PORTAL_ACTION.issue_pilot_credential)
-                ? "disabled"
-                : ""
-            }
+            ${disabled ? "disabled" : ""}
           >
             Create API key
           </button>
         </div>
-      `
-    });
+
+        ${capacity.at_capacity ? `
+          <p class="api-key-action-note">
+            Maximum active keys reached.
+            Revoke an existing key to create another.
+          </p>
+        ` : ""}
+      </div>
+    `;
+  }
+
+  function renderCredentialActions(state, credential) {
+    const actions = [
+      {
+        type: "rename",
+        label: "Rename",
+        allowed:
+          can(PORTAL_ACTION.rename_credential) &&
+          canRenameApiCredential(state, credential.id)
+      },
+      {
+        type: "rotate",
+        label: "Rotate",
+        allowed:
+          can(PORTAL_ACTION.rotate_credential) &&
+          canRotateApiCredential(state, credential.id)
+      },
+      {
+        type: "revoke",
+        label: "Revoke",
+        allowed:
+          can(PORTAL_ACTION.revoke_credential) &&
+          canRevokeApiCredential(state, credential.id)
+      }
+    ].filter(action => action.allowed);
+
+    if (!actions.length) {
+      return text("—");
+    }
+
+    return `
+      <div class="api-key-row-actions">
+        ${actions.map(action => `
+          <button
+            type="button"
+            class="portal-secondary-button"
+            data-credential-action="${action.type}"
+            data-credential-id="${text(credential.id)}"
+          >
+            ${action.label}
+          </button>
+        `).join("")}
+      </div>
+    `;
   }
 
   function renderCredentialTable(state) {
+    const environment = getEnvironmentType(state);
+
     const credentials =
-      getCredentials(state);
+      getApiCredentialsForEnvironment(state, environment);
 
-    const rows =
-      credentials.map(credential => [
-        text(
-          credential.key_prefix ||
-          credential.name ||
-          credential.id ||
-          "API key"
-        ),
+    const rows = credentials.map(credential => [
+      `
+        <div class="api-key-identity">
+          <strong>
+            ${text(credential.name || "Unnamed API key")}
+          </strong>
 
-        renderBadge(
-          credential.status || "active"
-        ),
+          <code>
+            ${text(credential.key_prefix || "Not available")}
+          </code>
+        </div>
+      `,
 
-        text(
-          credential.environment_id ||
-          credential.environment ||
-          "pilot"
-        ),
+      text(environment === "pilot" ? "Pilot" : "Production"),
 
-        text(
-          credential.created_at ||
-          credential.issued_at ||
-          "Not available"
-        )
-      ]);
+      renderBadge(credential.status || "unknown"),
+
+      text(formatDate(
+        credential.created_at || credential.issued_at
+      )),
+
+      renderCredentialActions(state, credential)
+    ]);
 
     return renderCard({
-      title: "Issued API keys",
+      title: "API keys",
       description:
-        "Credential secrets are intentionally never displayed again.",
+        "Manage active credentials and review credential history.",
       className: "api-key-table-card",
-      body: renderTable({
-        columns: [
-          "Key",
-          "Status",
-          "Environment",
-          "Created"
-        ],
-        rows,
-        emptyTitle: "No API keys",
-        emptyDescription:
-          "Issue your first pilot API key once onboarding requirements are complete."
-      })
+      body: `
+        ${renderEnvironmentSelector(state)}
+        ${renderActions(state)}
+
+        ${renderTable({
+          columns: [
+            "Name / Key prefix",
+            "Environment",
+            "Status",
+            "Created (UTC)",
+            "Actions"
+          ],
+          rows,
+          emptyTitle: "No API keys",
+          emptyDescription:
+            environment === "pilot"
+              ? "Create a pilot API key when onboarding requirements are complete."
+              : "No production API keys have been issued."
+        })}
+      `
     });
   }
 
   function renderSecurityCard() {
-    return renderCard({
-      title: "Security",
-      description:
-        "Credential lifecycle follows UniBridge security practices.",
-      className: "api-key-security-card",
-      body: `
+    return `
+      <details class="api-key-security-card">
+        <summary>API key security</summary>
+
         <div class="portal-detail-list">
           <div>
             <span>Secrets</span>
-            <strong>Displayed only once at creation.</strong>
+            <strong>
+              Displayed only once after creation or rotation.
+            </strong>
           </div>
 
           <div>
             <span>Rotation</span>
-            <strong>Handled through approved credential workflows.</strong>
+            <strong>
+              Replaces the existing key with a new credential.
+            </strong>
           </div>
 
           <div>
             <span>Revocation</span>
-            <strong>Handled through approved credential workflows.</strong>
+            <strong>
+              Permanently disables the selected key.
+            </strong>
+          </div>
+
+          <div>
+            <span>Capacity</span>
+            <strong>
+              Only active API keys count toward the limit.
+            </strong>
           </div>
         </div>
-      `
-    });
+      </details>
+    `;
   }
 
   function renderApiKeys(state) {
@@ -160,8 +315,8 @@ export function createPortalApiKeysView({
       return `
         <div class="portal-api-keys-page">
           ${renderPageHeader({
-            eyebrow: "API Keys",
-            title: "Credential management",
+            eyebrow: "Developer",
+            title: "API Keys",
             description:
               "Create an application before managing API credentials."
           })}
@@ -178,20 +333,15 @@ export function createPortalApiKeysView({
     return `
       <div class="portal-api-keys-page">
         ${renderPageHeader({
-          eyebrow: "API Keys",
-          title: "Credential management",
+          eyebrow: "Developer",
+          title: "API Keys",
           description:
-            "Review issued credentials and manage secure API access."
+            "Create and manage credentials for your integration."
         })}
 
         ${renderSummary(state)}
-
-        <div class="portal-two-column-grid">
-          ${renderActions(state)}
-          ${renderSecurityCard()}
-        </div>
-
         ${renderCredentialTable(state)}
+        ${renderSecurityCard()}
       </div>
     `;
   }
