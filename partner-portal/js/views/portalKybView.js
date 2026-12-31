@@ -1,4 +1,3 @@
-
 // partner-portal/js/views/portalKybView.js
 
 import {
@@ -45,7 +44,7 @@ export function createPortalKybView({
       state.kyb?.reference_id ||
       state.kyb?.id ||
       state.organization?.kyb_reference ||
-      "not_available"
+      ""
     );
   }
 
@@ -72,6 +71,20 @@ export function createPortalKybView({
       state.kyb?.reviewed_at ||
       state.organization?.kyb_reviewed_at ||
       ""
+    );
+  }
+
+  function getPilotStatus(state) {
+    return (
+      state.environments?.pilot?.status ||
+      "unknown"
+    );
+  }
+
+  function getProductionStatus(state) {
+    return (
+      state.environments?.production?.status ||
+      "unknown"
     );
   }
 
@@ -131,108 +144,172 @@ export function createPortalKybView({
           type="button"
           ${disabled ? "disabled" : ""}
         >
-          Start KYB
+          Start verification
         </button>
       </div>
     `;
   }
 
+  function renderComplianceSummary(state) {
+    const items = [
+      {
+        title: "Business verification",
+        status: getKybStatus(state)
+      },
+      {
+        title: "Pilot access",
+        status: getPilotStatus(state)
+      },
+      {
+        title: "Production access",
+        status: getProductionStatus(state)
+      }
+    ];
+
+    return `
+      <div class="compliance-summary">
+        ${items.map(item => renderCard({
+          title: item.title,
+          body: renderBadge(item.status)
+        })).join("")}
+      </div>
+    `;
+  }
+
+  function renderVerificationScope() {
+    const items = [
+      {
+        title: "Company registry",
+        description:
+          "Company registration and corporate information."
+      },
+      {
+        title: "AML screening",
+        description:
+          "Sanctions, politically exposed persons and adverse media screening."
+      },
+      {
+        title: "Company documents",
+        description:
+          "Supporting corporate documentation."
+      },
+      {
+        title: "Key people",
+        description:
+          "Verification of owners and legal representatives within the business verification workflow."
+      }
+    ];
+
+    return `
+      <div class="compliance-scope">
+        <h3>Verification scope</h3>
+
+        <div class="compliance-scope-grid">
+          ${items.map(item => `
+            <div class="compliance-scope-item">
+              <strong>${text(item.title)}</strong>
+              <p>${text(item.description)}</p>
+            </div>
+          `).join("")}
+        </div>
+
+        <p class="compliance-note">
+          Individual verification results are not
+          currently displayed in the partner portal.
+        </p>
+      </div>
+    `;
+  }
+
   function renderKybSummary(state) {
-    const status =
-      getKybStatus(state);
+    const status = getKybStatus(state);
+
+    const details = [
+      {
+        label: "Provider",
+        value: getKybProvider(state)
+      },
+      {
+        label: "Reference",
+        value: getKybReference(state)
+      },
+      {
+        label: "Submitted",
+        value: getSubmittedAt(state)
+      },
+      {
+        label: "Reviewed",
+        value: getReviewedAt(state)
+      }
+    ].filter(item => {
+      const value = normalizeStatus(item.value);
+
+      return value &&
+        value !== "not_available" &&
+        value !== "not available";
+    });
 
     return renderCard({
       title: "Business verification (KYB)",
       description:
-        "Verify your organization as part of the compliance and environment access requirements.",
+        "A unified verification workflow covering your organization and its key people.",
       className: "kyb-summary-card",
       actions: renderBadge(status),
       body: `
         <div class="kyb-summary-grid">
-          <div>
-            <span class="portal-field-label">Provider</span>
-            <strong>${text(getKybProvider(state))}</strong>
-          </div>
+          ${details.map(item => `
+            <div>
+              <span class="portal-field-label">
+                ${text(item.label)}
+              </span>
 
-          <div>
-            <span class="portal-field-label">Reference</span>
-            <strong>${text(getKybReference(state))}</strong>
-          </div>
-
-          <div>
-            <span class="portal-field-label">Submitted</span>
-            <strong>${text(getSubmittedAt(state) || "Not available")}</strong>
-          </div>
-
-          <div>
-            <span class="portal-field-label">Reviewed</span>
-            <strong>${text(getReviewedAt(state) || "Not available")}</strong>
-          </div>
+              <strong>${text(item.value)}</strong>
+            </div>
+          `).join("")}
         </div>
 
+        ${renderVerificationScope()}
         ${renderStartKybAction(state, status)}
-      `
-    });
-  }
-
-  function renderLegalRepresentativeCard() {
-    return renderCard({
-      title: "Legal representative verification (KYC)",
-      description:
-        "Identity verification of the authorized representative of your organization.",
-      className: "kyb-reference-card",
-      body: `
-        ${renderEmptyState({
-          title: "Verification status unavailable",
-          description:
-            "Legal representative verification details are not currently available in the partner portal."
-        })}
-      `
-    });
-  }
-
-  function renderComplianceReviewCard() {
-    return renderCard({
-      title: "Compliance review",
-      description:
-        "Organization-level compliance assessment, separate from business verification.",
-      className: "kyb-reference-card",
-      body: `
-        ${renderEmptyState({
-          title: "Review status unavailable",
-          description:
-            "A separate compliance review status is not currently available in the partner portal."
-        })}
+        ${renderKybTimeline(state)}
       `
     });
   }
 
   function renderProductionApprovalCard(state) {
-    const environment =
-      state.environments?.production;
-
     return renderCard({
       title: "Production approval",
       description:
-        "Production access is subject to separate compliance and go-live approval.",
+        "Production access requires separate compliance and go-live approval.",
       className: "kyb-reference-card",
+      actions: renderBadge(getProductionStatus(state)),
       body: `
         <div class="portal-detail-list">
           <div>
-            <span>Business verification</span>
+            <span>Provider verification</span>
             ${renderBadge(getKybStatus(state))}
           </div>
 
           <div>
+            <span>Internal compliance review</span>
+            <strong>Not available</strong>
+          </div>
+
+          <div>
             <span>Production environment</span>
-            ${renderBadge(environment?.status || "unknown")}
+            ${renderBadge(getProductionStatus(state))}
           </div>
         </div>
 
-        <p>
-          KYB submission alone does not grant production access.
-          Pilot access remains subject to its own eligibility,
-          corridor approvals, and operational limits.
+        <p class="compliance-note">
+          Business verification submission enables
+          eligible partners to begin pilot testing,
+          subject to corridor approvals and
+          operational limits.
+        </p>
+
+        <p class="compliance-note">
+          Pilot access does not constitute
+          production authorization.
         </p>
 
         <div class="portal-form-actions">
@@ -248,17 +325,11 @@ export function createPortalKybView({
   }
 
   function renderKybTimeline(state) {
-    const status =
-      getKybStatus(state);
+    const status = getKybStatus(state);
+    const normalized = normalizeStatus(status);
 
-    const normalized =
-      normalizeStatus(status);
-
-    const approved =
-      isApproved(status);
-
-    const rejected =
-      isRejected(status);
+    const approved = isApproved(status);
+    const rejected = isRejected(status);
 
     const submitted =
       isSubmitted(status) ||
@@ -270,17 +341,15 @@ export function createPortalKybView({
       normalized === "pending" ||
       normalized === "initialized";
 
-    return renderCard({
-      title: "Business verification timeline",
-      description:
-        "Track the available KYB verification milestones.",
-      className: "kyb-timeline-card",
-      body: `
+    return `
+      <div class="compliance-timeline">
+        <h3>Verification timeline</h3>
+
         <div class="portal-timeline">
           ${renderTimelineItem({
             title: "KYB initialized",
             description: initialized
-              ? "The KYB process has been started."
+              ? "The verification process has been started."
               : "Start business verification to continue.",
             status: initialized
               ? "completed"
@@ -314,14 +383,12 @@ export function createPortalKybView({
           })}
 
           ${renderTimelineItem({
-            title: rejected
-              ? "KYB rejected or failed"
-              : "KYB approved",
+            title: "Provider outcome",
             description: rejected
               ? "Business verification was rejected or failed."
               : approved
                 ? "Business verification has been approved."
-                : "Business verification approval has not been confirmed.",
+                : "A final verification outcome has not been confirmed.",
             status: rejected
               ? "failed"
               : approved
@@ -330,8 +397,8 @@ export function createPortalKybView({
             meta: getReviewedAt(state)
           })}
         </div>
-      `
-    });
+      </div>
+    `;
   }
 
   function renderKybReferenceCard(state) {
@@ -356,7 +423,9 @@ export function createPortalKybView({
 
           <div>
             <span>Reference</span>
-            <strong>${text(getKybReference(state))}</strong>
+            <strong>
+              ${text(getKybReference(state) || "Not available")}
+            </strong>
           </div>
 
           <div>
@@ -394,20 +463,15 @@ export function createPortalKybView({
           eyebrow: "Workspace",
           title: "Compliance",
           description:
-            "Review business verification, representative verification, compliance review, and production access requirements."
+            "Manage business verification, compliance requirements, and environment access."
         })}
 
-        <div class="kyb-top-grid">
-          ${renderKybSummary(state)}
-          ${renderLegalRepresentativeCard()}
-        </div>
+        ${renderComplianceSummary(state)}
 
-        <div class="portal-two-column-grid">
-          ${renderComplianceReviewCard()}
+        <div class="compliance-main-grid">
+          ${renderKybSummary(state)}
           ${renderProductionApprovalCard(state)}
         </div>
-
-        ${renderKybTimeline(state)}
       </div>
     `;
   }
