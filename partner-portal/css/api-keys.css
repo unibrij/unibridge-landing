@@ -139,6 +139,81 @@
   user-select: all;
 }
 
+/* Mobile credential cards */
+
+@media (max-width: 639px) {
+  .api-key-table-card .portal-table-wrap {
+    overflow: visible;
+  }
+
+  .api-key-table-card .portal-table {
+    display: block;
+    min-width: 0;
+  }
+
+  .api-key-table-card thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .api-key-table-card tbody {
+    display: grid;
+    gap: 12px;
+  }
+
+  .api-key-table-card tbody tr {
+    display: grid;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--card-soft);
+  }
+
+  .api-key-table-card tbody td {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    padding: 10px 0;
+    overflow-wrap: anywhere;
+  }
+
+  .api-key-table-card td:first-child {
+    display: block;
+    padding-top: 0;
+  }
+
+  .api-key-table-card td:nth-child(2)::before {
+    content: "Environment";
+  }
+
+  .api-key-table-card td:nth-child(3)::before {
+    content: "Status";
+  }
+
+  .api-key-table-card td:nth-child(4)::before {
+    content: "Created (UTC)";
+  }
+
+  .api-key-table-card td::before {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .api-key-table-card td:last-child {
+    display: block;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
 /* Tablet and desktop */
 
 @media (min-width: 640px) {
