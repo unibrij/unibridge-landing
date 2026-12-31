@@ -1,4 +1,3 @@
-
 // partner-portal/js/integrationPortal.js
 
 import {
@@ -27,6 +26,10 @@ import {
 import {
   createPortalControls
 } from "./portalControls.js?v=10";
+
+import {
+  bindPortalApiKeyControls
+} from "./portalApiKeyControls.js";
 
 import {
   createPortalNavigation
@@ -205,7 +208,7 @@ function render() {
 
 function bindEvents() {
   bind("refresh-portal", () => {
-    if (!state.loading) {
+    if (!state.loading && !state.one_time_secret) {
       session.loadPortal();
     }
   });
@@ -230,10 +233,14 @@ function bindEvents() {
     actions.submitQuestionnaire
   );
 
-  bind(
-    "issue-pilot-credential",
-    actions.issuePilotCredential
-  );
+  bindPortalApiKeyControls({
+    root,
+    getState,
+    actions,
+    can,
+    dispatch,
+    session
+  });
 
   bind(
     "start-didit-kyb",
