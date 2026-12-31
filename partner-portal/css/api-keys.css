@@ -1,0 +1,157 @@
+/* partner-portal/css/api-keys.css */
+
+/* API key layout — Mobile First */
+
+.portal-api-keys-page,
+.api-key-table-card {
+  min-width: 0;
+}
+
+.api-key-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.api-key-summary > * {
+  min-width: 0;
+}
+
+.api-key-summary > :last-child {
+  grid-column: 1 / -1;
+}
+
+.api-key-metric {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* Environment selector and actions */
+
+.api-key-environment-selector,
+.api-key-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.api-key-environment-selector {
+  margin-bottom: 18px;
+}
+
+.api-key-environment-selector button {
+  flex: 1;
+}
+
+.api-key-environment-selector button[aria-pressed="true"] {
+  border-color: var(--mint);
+  background: var(--card-soft);
+  box-shadow: inset 0 -2px 0 var(--mint);
+}
+
+.api-key-create {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.api-key-create label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.api-key-create .portal-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.api-key-create input {
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.api-key-action-note {
+  margin: 10px 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.api-key-identity {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.api-key-identity code {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.api-key-row-actions button {
+  font-size: 12px;
+}
+
+/* Security disclosure */
+
+.api-key-security-card {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card-soft);
+}
+
+.api-key-security-card summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.api-key-security-card .portal-detail-list {
+  margin-top: 14px;
+}
+
+/* One-time secret */
+
+#api-keys .secret-box {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 18px;
+}
+
+#api-keys .secret-code {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  user-select: all;
+}
+
+/* Tablet and desktop */
+
+@media (min-width: 640px) {
+  .api-key-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .api-key-summary > :last-child {
+    grid-column: auto;
+  }
+
+  .api-key-environment-selector button {
+    flex: 0 1 auto;
+  }
+}
