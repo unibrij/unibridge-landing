@@ -1,0 +1,67 @@
+plugins {
+    id "com.android.application"
+}
+
+def keystoreFile =
+    System.getenv("PARTNER_ANDROID_KEYSTORE_FILE")
+
+def keystorePassword =
+    System.getenv("PARTNER_ANDROID_KEYSTORE_PASSWORD")
+
+def releaseKeyPassword =
+    System.getenv("PARTNER_ANDROID_KEY_PASSWORD")
+
+def hasReleaseSigning =
+    keystoreFile &&
+    keystorePassword &&
+    releaseKeyPassword
+
+android {
+    namespace "io.unibrij.partner"
+
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "io.unibrij.partner"
+
+        minSdk 23
+        targetSdk 36
+
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        release {
+            if (hasReleaseSigning) {
+                storeFile file(
+                    keystoreFile
+                )
+
+                storePassword =
+                    keystorePassword
+
+                keyAlias =
+                    "unibridge-partner"
+
+                keyPassword =
+                    releaseKeyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (hasReleaseSigning) {
+                signingConfig =
+                    signingConfigs.release
+            }
+
+            minifyEnabled false
+        }
+    }
+}
+
+dependencies {
+    implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.7.3"
+}
