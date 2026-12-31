@@ -1,4 +1,3 @@
-
 // partner-portal/js/integrationPortalViews.js
 
 import {
@@ -186,7 +185,7 @@ export function createIntegrationPortalViews({
       corridorsView.renderCorridors(state),
 
     "api-keys": state =>
-      apiKeysView.renderApiKeys(state),
+      renderSecret(state) + apiKeysView.renderApiKeys(state),
 
     environments: state =>
       pilotAccessView.renderPilotAccess(state),
@@ -202,7 +201,22 @@ export function createIntegrationPortalViews({
     );
   }
 
-  function getActiveSection() {
+  function getActiveSection(state) {
+    if (state.one_time_secret) {
+      if (
+        typeof window !== "undefined" &&
+        window.location.hash !== "#api-keys"
+      ) {
+        window.history.replaceState(
+          window.history.state,
+          "",
+          "#api-keys"
+        );
+      }
+
+      return "api-keys";
+    }
+
     if (typeof window === "undefined") {
       return "overview";
     }
@@ -260,9 +274,9 @@ export function createIntegrationPortalViews({
     }
 
     return renderCard({
-      title: "One-time API secret",
+      title: "Your new API secret",
       description:
-        "Copy this now. It will not be shown again.",
+        "Copy and store this secret securely before selecting Done. It cannot be retrieved later.",
       className: "secret-box",
       body: `
         <code class="secret-code">${text(state.one_time_secret)}</code>
@@ -270,7 +284,7 @@ export function createIntegrationPortalViews({
         <div class="portal-form-actions">
           <button
             id="copy-secret"
-            class="portal-secondary-button"
+            class="portal-primary-button"
             type="button"
           >
             Copy
@@ -281,7 +295,7 @@ export function createIntegrationPortalViews({
             class="portal-secondary-button"
             type="button"
           >
-            Clear
+            Done
           </button>
         </div>
       `
@@ -295,7 +309,6 @@ export function createIntegrationPortalViews({
     return `
       ${renderError(state)}
       ${renderNotice(portalNotice)}
-      ${renderSecret(state)}
     `;
   }
 
@@ -344,7 +357,7 @@ export function createIntegrationPortalViews({
     portalNotice
   }) {
     const activeSection =
-      getActiveSection();
+      getActiveSection(state);
 
     return layout.renderShell({
       state,
