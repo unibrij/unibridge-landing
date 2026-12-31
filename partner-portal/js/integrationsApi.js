@@ -256,6 +256,19 @@ export function createIntegrationsApi({
       });
     },
 
+    renameCredential(
+      credentialId,
+      input = {}
+    ) {
+      return request({
+        ...options,
+        method: "PATCH",
+        path:
+          `/credentials/${encodeURIComponent(credentialId)}`,
+        body: input
+      });
+    },
+
     rotateCredential(
       credentialId,
       input = {}
