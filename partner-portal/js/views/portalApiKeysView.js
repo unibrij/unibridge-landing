@@ -106,7 +106,9 @@ export function createPortalApiKeysView({
             class="portal-secondary-button"
             data-api-key-environment="${type}"
             aria-pressed="${selected === type}"
-            ${state.loading ? "disabled" : ""}
+            ${state.loading || state.one_time_secret
+              ? "disabled"
+              : ""}
           >
             ${type === "pilot" ? "Pilot" : "Production"}
           </button>
@@ -136,28 +138,14 @@ export function createPortalApiKeysView({
 
     return `
       <div class="api-key-create">
-        <label for="api-key-name">
-          Key name (optional)
-        </label>
-
-        <div class="portal-form-actions">
-          <input
-            id="api-key-name"
-            type="text"
-            maxlength="80"
-            placeholder="e.g. Main integration"
-            ${disabled ? "disabled" : ""}
-          />
-
-          <button
-            id="issue-pilot-credential"
-            class="portal-primary-button"
-            type="button"
-            ${disabled ? "disabled" : ""}
-          >
-            Create API key
-          </button>
-        </div>
+        <button
+          id="issue-pilot-credential"
+          class="portal-primary-button"
+          type="button"
+          ${disabled ? "disabled" : ""}
+        >
+          + Create API key
+        </button>
 
         ${capacity.at_capacity ? `
           <p class="api-key-action-note">
@@ -203,7 +191,7 @@ export function createPortalApiKeysView({
         ${actions.map(action => `
           <button
             type="button"
-            class="portal-secondary-button"
+            class="portal-secondary-button api-key-action-${action.type}"
             data-credential-action="${action.type}"
             data-credential-id="${text(credential.id)}"
           >
@@ -235,7 +223,14 @@ export function createPortalApiKeysView({
 
       text(environment === "pilot" ? "Pilot" : "Production"),
 
-      renderBadge(credential.status || "unknown"),
+      renderBadge(
+        credential.status || "unknown",
+        credential.status === "compromised"
+          ? { tone: "danger" }
+          : credential.status === "rotating"
+            ? { tone: "warning" }
+            : {}
+      ),
 
       text(formatDate(
         credential.created_at || credential.issued_at
@@ -270,6 +265,62 @@ export function createPortalApiKeysView({
         })}
       `
     });
+  }
+
+  function renderCredentialDialog() {
+    return `
+      <dialog
+        id="api-key-dialog"
+        class="api-key-dialog"
+        aria-labelledby="api-key-dialog-title"
+        aria-describedby="api-key-dialog-description"
+      >
+        <form id="api-key-dialog-form">
+          <h2 id="api-key-dialog-title">
+            Manage API key
+          </h2>
+
+          <p id="api-key-dialog-description"></p>
+
+          <div id="api-key-dialog-name-field" hidden>
+            <label for="api-key-name">
+              Key name
+            </label>
+
+            <input
+              id="api-key-name"
+              type="text"
+              maxlength="80"
+              placeholder="e.g. Main integration"
+            />
+          </div>
+
+          <div
+            id="api-key-dialog-warning"
+            class="api-key-dialog-warning"
+            hidden
+          ></div>
+
+          <div class="api-key-dialog-actions">
+            <button
+              id="api-key-dialog-cancel"
+              class="portal-secondary-button"
+              type="button"
+            >
+              Cancel
+            </button>
+
+            <button
+              id="api-key-dialog-confirm"
+              class="portal-primary-button"
+              type="submit"
+            >
+              Confirm
+            </button>
+          </div>
+        </form>
+      </dialog>
+    `;
   }
 
   function renderSecurityCard() {
@@ -342,6 +393,7 @@ export function createPortalApiKeysView({
         ${renderSummary(state)}
         ${renderCredentialTable(state)}
         ${renderSecurityCard()}
+        ${renderCredentialDialog()}
       </div>
     `;
   }
