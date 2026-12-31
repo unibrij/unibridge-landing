@@ -1,4 +1,3 @@
-
 // partner-portal/js/views/portalSharedView.js
 
 export function createPortalSharedView({
@@ -46,6 +45,10 @@ export function createPortalSharedView({
   }
 
   function displayStatus(value, fallback = "Not available") {
+    if (normalizeStatusKey(value) === "production_locked") {
+      return "Not Yet Authorized";
+    }
+
     return humanize(value, fallback);
   }
 
