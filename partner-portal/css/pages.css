@@ -1,4 +1,3 @@
-
 /* partner-portal/css/pages.css */
 
 /* --------------------------------------------------
@@ -7,6 +6,7 @@
 
 .portal-two-column-grid,
 .kyb-top-grid,
+.compliance-main-grid,
 .onboarding-access-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -16,6 +16,7 @@
 
 .portal-two-column-grid > *,
 .kyb-top-grid > *,
+.compliance-main-grid > *,
 .onboarding-access-grid > * {
   min-width: 0;
 }
@@ -64,9 +65,86 @@
 }
 
 /* --------------------------------------------------
-   Pilot, corridors and API key summaries
+   Compliance
 -------------------------------------------------- */
 
+.portal-kyb-page {
+  min-width: 0;
+}
+
+.compliance-main-grid {
+  align-items: start;
+}
+
+.compliance-scope,
+.compliance-timeline {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.compliance-scope h3,
+.compliance-timeline h3 {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.compliance-scope-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 10px;
+}
+
+.compliance-scope-item {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card-soft);
+}
+
+.compliance-scope-item strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.compliance-scope-item p,
+.compliance-note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.compliance-main-grid .kyb-reference-card .portal-detail-list {
+  gap: 0;
+}
+
+.compliance-main-grid .kyb-reference-card .portal-detail-list > * {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.compliance-main-grid .portal-form-actions {
+  margin-top: 16px;
+}
+
+/* --------------------------------------------------
+   Compliance, pilot, corridors and API key summaries
+-------------------------------------------------- */
+
+.compliance-summary,
 .pilot-summary-grid,
 .corridors-summary-grid,
 .api-keys-summary-grid {
@@ -76,6 +154,7 @@
   margin-bottom: 20px;
 }
 
+.compliance-summary > *,
 .pilot-summary-grid > *,
 .corridors-summary-grid > *,
 .api-keys-summary-grid > * {
@@ -267,6 +346,7 @@
 @media (min-width: 640px) {
   .portal-two-column-grid,
   .kyb-top-grid,
+  .compliance-main-grid,
   .onboarding-access-grid {
     gap: 20px;
     margin-bottom: 20px;
@@ -277,6 +357,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .compliance-summary,
   .pilot-summary-grid,
   .corridors-summary-grid,
   .api-keys-summary-grid {
@@ -306,7 +387,8 @@
 
 @media (min-width: 1024px) {
   .portal-two-column-grid,
-  .kyb-top-grid {
+  .kyb-top-grid,
+  .compliance-main-grid {
     grid-template-columns:
       minmax(0, 1.45fr)
       minmax(260px, 0.85fr);
