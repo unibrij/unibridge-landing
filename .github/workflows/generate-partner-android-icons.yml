@@ -39,14 +39,13 @@ jobs:
             esac
 
             DIR="$RES/mipmap-$density"
-            INNER=$((SIZE * 88 / 100))
 
             mkdir -p "$DIR"
 
             convert "$SOURCE" \
               -background white \
               -alpha remove -alpha off \
-              -resize "${INNER}x${INNER}" \
+              -resize "${SIZE}x${SIZE}" \
               -gravity center \
               -extent "${SIZE}x${SIZE}" \
               -strip \
@@ -78,7 +77,7 @@ jobs:
             public/icons/social/unibridge-partner-icon-final.png \
             -background white \
             -alpha remove -alpha off \
-            -resize 450x450 \
+            -resize 512x512 \
             -gravity center \
             -extent 512x512 \
             -colorspace sRGB \
@@ -104,11 +103,11 @@ jobs:
           done
 
           git add -u -- "$RES"
-          git add public/icons/social/unibridge-partner-play-store.png
+          git add public/icons/social/unibridge-partner-play-store.png"
 
           if git diff --cached --quiet; then
             echo "No icon changes detected."
           else
-            git commit -m "Refine UniBridge Partner launcher icons"
+            git commit -m "Align UniBridge Partner icon sizing"
             git push
           fi
