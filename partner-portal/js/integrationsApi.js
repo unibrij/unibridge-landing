@@ -73,6 +73,8 @@ async function request({
       `${normalizeBaseUrl(baseUrl)}${path}`,
       {
         method,
+        credentials: "same-origin",
+        cache: "no-store",
         headers: {
           ...DEFAULT_HEADERS,
           "X-Request-Id": createRequestId(),
@@ -122,6 +124,10 @@ export function createIntegrationsApi({
       delete options.headers.Authorization;
     },
 
+    /* --------------------------------------------------
+       Portal Sessions
+    -------------------------------------------------- */
+
     startPortalSession(input) {
       return request({
         ...options,
@@ -138,7 +144,18 @@ export function createIntegrationsApi({
         headers,
         method: "POST",
         path: "/portal-sessions/verify",
-        body: input
+        body: {
+          ...input,
+          session_mode: "cookie"
+        }
+      });
+    },
+
+    restorePortalSession() {
+      return request({
+        ...options,
+        headers,
+        path: "/portal-sessions/current"
       });
     },
 
@@ -149,6 +166,10 @@ export function createIntegrationsApi({
         path: "/portal-sessions/revoke"
       });
     },
+
+    /* --------------------------------------------------
+       Organizations
+    -------------------------------------------------- */
 
     listOrganizations(organizationId = "") {
       return request({
@@ -247,6 +268,10 @@ export function createIntegrationsApi({
       });
     },
 
+    /* --------------------------------------------------
+       API Keys
+    -------------------------------------------------- */
+
     issueCredential(input) {
       return request({
         ...options,
@@ -295,6 +320,10 @@ export function createIntegrationsApi({
       });
     },
 
+    /* --------------------------------------------------
+       Webhooks
+    -------------------------------------------------- */
+
     createWebhook(input) {
       return request({
         ...options,
@@ -338,6 +367,10 @@ export function createIntegrationsApi({
           `/webhooks/${webhookId}`
       });
     },
+
+    /* --------------------------------------------------
+       Compliance
+    -------------------------------------------------- */
 
     startDiditKyb(input) {
       return request({
