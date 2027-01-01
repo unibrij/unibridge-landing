@@ -19,7 +19,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y imagemagick
 
-      - name: Generate Android icons
+      - name: Generate Partner launcher icons
         shell: bash
         run: |
           set -euo pipefail
@@ -39,63 +39,33 @@ jobs:
             esac
 
             DIR="$RES/mipmap-$density"
+            INNER=$((SIZE * 88 / 100))
+
             mkdir -p "$DIR"
 
             convert "$SOURCE" \
               -background white \
               -alpha remove -alpha off \
-              -resize "${SIZE}x${SIZE}" \
+              -resize "${INNER}x${INNER}" \
               -gravity center \
               -extent "${SIZE}x${SIZE}" \
               -strip \
               PNG32:"$DIR/ic_launcher.png"
 
-            convert "$DIR/ic_launcher.png" \
-              \( -size "${SIZE}x${SIZE}" xc:none \
-                -fill white \
-                -draw "circle $((SIZE/2)),$((SIZE/2)) $((SIZE/2)),0" \) \
-              -alpha on \
-              -compose DstIn \
-              -composite \
-              -strip \
-              PNG32:"$DIR/ic_launcher_round.png"
+            cp "$DIR/ic_launcher.png" \
+               "$DIR/ic_launcher_round.png"
           done
 
-      - name: Generate adaptive icon
+      - name: Remove previous adaptive icons
         shell: bash
         run: |
           set -euo pipefail
 
-          SOURCE="public/icons/social/unibridge-partner-icon-final.png"
           RES="unibridge-partner-android/app/src/main/res"
 
-          mkdir -p "$RES/drawable-nodpi"
-          mkdir -p "$RES/mipmap-anydpi-v26"
-
-          convert "$SOURCE" \
-            -background white \
-            -alpha remove \
-            -alpha on \
-            -fuzz 3% \
-            -transparent white \
-            -trim +repage \
-            -resize 240x240 \
-            -background none \
-            -gravity center \
-            -extent 432x432 \
-            -strip \
-            PNG32:"$RES/drawable-nodpi/ic_launcher_foreground.png"
-
-          cat > "$RES/mipmap-anydpi-v26/ic_launcher.xml" <<'EOF'
-          <?xml version="1.0" encoding="utf-8"?>
-          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-              <background android:drawable="@android:color/white" />
-              <foreground android:drawable="@drawable/ic_launcher_foreground" />
-          </adaptive-icon>
-          EOF
-
-          cp "$RES/mipmap-anydpi-v26/ic_launcher.xml" \
-             "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
+          rm -f "$RES/mipmap-anydpi-v26/ic_launcher.xml"
+          rm -f "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
+          rm -f "$RES/drawable-nodpi/ic_launcher_foreground.png"
 
       - name: Generate Google Play icon
         shell: bash
@@ -108,7 +78,7 @@ jobs:
             public/icons/social/unibridge-partner-icon-final.png \
             -background white \
             -alpha remove -alpha off \
-            -resize 512x512 \
+            -resize 450x450 \
             -gravity center \
             -extent 512x512 \
             -colorspace sRGB \
@@ -133,14 +103,12 @@ jobs:
             git add "$RES/mipmap-$density/ic_launcher_round.png"
           done
 
-          git add "$RES/drawable-nodpi/ic_launcher_foreground.png"
-          git add "$RES/mipmap-anydpi-v26/ic_launcher.xml"
-          git add "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
+          git add -u -- "$RES"
           git add public/icons/social/unibridge-partner-play-store.png
 
           if git diff --cached --quiet; then
             echo "No icon changes detected."
           else
-            git commit -m "Generate UniBridge Partner Android icons"
+            git commit -m "Refine UniBridge Partner launcher icons"
             git push
           fi
