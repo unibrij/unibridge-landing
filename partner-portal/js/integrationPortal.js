@@ -2,7 +2,7 @@
 
 import {
   createIntegrationsApi
-} from "./integrationsApi.js?v=9";
+} from "./integrationsApi.js?v=10";
 
 import {
   normalizeString
@@ -37,7 +37,7 @@ import {
 
 import {
   createPortalSession
-} from "./portalSession.js?v=10";
+} from "./portalSession.js?v=11";
 
 import {
   createPortalActions
@@ -52,8 +52,7 @@ const root =
 
 const api =
   createIntegrationsApi({
-    baseUrl:
-      "https://unibridge-v2-1066944028362.us-central1.run.app/v2/integrations"
+    baseUrl: "/v2/integrations"
   });
 
 let state =
@@ -99,6 +98,10 @@ function htmlEscape(value) {
 }
 
 function can(action) {
+  if (state.loading) {
+    return false;
+  }
+
   if (
     action !== PORTAL_ACTION.create_organization &&
     !session.hasPortalSession()
@@ -207,10 +210,20 @@ function render() {
 -------------------------------------------------- */
 
 function bindEvents() {
-  bind("refresh-portal", () => {
-    if (!state.loading && !state.one_time_secret) {
-      session.loadPortal();
+  bind("refresh-portal", async () => {
+    if (
+      state.loading ||
+      state.one_time_secret
+    ) {
+      return;
     }
+
+    if (session.hasPortalSession()) {
+      await session.loadPortal();
+      return;
+    }
+
+    await session.restorePortalSessionOnBootstrap();
   });
 
   bind(
@@ -281,9 +294,11 @@ async function bootstrapPortal() {
   const handledPortalToken =
     await session.verifyPortalTokenOnBootstrap();
 
-  if (!handledPortalToken) {
-    await session.loadPortal();
+  if (handledPortalToken) {
+    return;
   }
+
+  await session.restorePortalSessionOnBootstrap();
 }
 
 bootstrapPortal();
