@@ -31,6 +31,41 @@ export function removePortalTokenFromUrl() {
   );
 }
 
+function normalizePortalSession(result) {
+  const organization =
+    pickFirst(result?.organizations);
+
+  if (!organization?.id) {
+    throw new Error(
+      "No organization was found for this portal session."
+    );
+  }
+
+  const sessionId =
+    normalizeString(result?.session?.id);
+
+  const expiresAt =
+    normalizeString(result?.session?.expires_at);
+
+  const expiresAtMs =
+    Date.parse(expiresAt);
+
+  if (
+    !sessionId ||
+    result?.session?.verified !== true ||
+    !Number.isFinite(expiresAtMs) ||
+    expiresAtMs <= Date.now()
+  ) {
+    throw new Error("Invalid portal session.");
+  }
+
+  return {
+    organization,
+    sessionId,
+    expiresAt
+  };
+}
+
 export async function verifyPortalToken({
   api
 } = {}) {
@@ -50,37 +85,39 @@ export async function verifyPortalToken({
         portal_token: portalToken
       });
 
-    const organization =
-      pickFirst(result.organizations);
-
-    if (!organization?.id) {
-      throw new Error(
-        "No organization was found for this portal link."
-      );
-    }
-
-    const accessToken =
-      normalizeString(result.session?.access_token);
-
-    const expiresAt =
-      normalizeString(result.session?.expires_at);
-
-    if (
-      !accessToken ||
-      !Number.isFinite(Date.parse(expiresAt)) ||
-      Date.parse(expiresAt) <= Date.now()
-    ) {
-      throw new Error("Invalid portal session.");
-    }
-
     return {
       handled: true,
-      organization,
-      accessToken,
-      expiresAt
+      ...normalizePortalSession(result)
     };
   } finally {
     removePortalTokenFromUrl();
+  }
+}
+
+export async function restorePortalSession({
+  api
+} = {}) {
+  try {
+    const result =
+      await api.restorePortalSession();
+
+    return {
+      restored: true,
+      ...normalizePortalSession(result)
+    };
+  } catch (error) {
+    if (
+      error?.code === "portal_access_required" ||
+      error?.code === "portal_access_invalid" ||
+      error?.code === "portal_access_denied"
+    ) {
+      return {
+        restored: false,
+        organization: null
+      };
+    }
+
+    throw error;
   }
 }
 
@@ -97,5 +134,6 @@ export default {
   readPortalTokenFromUrl,
   removePortalTokenFromUrl,
   verifyPortalToken,
+  restorePortalSession,
   requestPortalLink
 };
