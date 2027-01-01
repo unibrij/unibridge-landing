@@ -1,0 +1,146 @@
+name: Generate Partner Android Icons
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-icons:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ImageMagick
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+
+      - name: Generate Android icons
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          SOURCE="public/icons/social/unibridge-partner-icon-final.png"
+          RES="unibridge-partner-android/app/src/main/res"
+
+          test -f "$SOURCE"
+
+          for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            case "$density" in
+              mdpi) SIZE=48 ;;
+              hdpi) SIZE=72 ;;
+              xhdpi) SIZE=96 ;;
+              xxhdpi) SIZE=144 ;;
+              xxxhdpi) SIZE=192 ;;
+            esac
+
+            DIR="$RES/mipmap-$density"
+            mkdir -p "$DIR"
+
+            convert "$SOURCE" \
+              -background white \
+              -alpha remove -alpha off \
+              -resize "${SIZE}x${SIZE}" \
+              -gravity center \
+              -extent "${SIZE}x${SIZE}" \
+              -strip \
+              PNG32:"$DIR/ic_launcher.png"
+
+            convert "$DIR/ic_launcher.png" \
+              \( -size "${SIZE}x${SIZE}" xc:none \
+                -fill white \
+                -draw "circle $((SIZE/2)),$((SIZE/2)) $((SIZE/2)),0" \) \
+              -alpha on \
+              -compose DstIn \
+              -composite \
+              -strip \
+              PNG32:"$DIR/ic_launcher_round.png"
+          done
+
+      - name: Generate adaptive icon
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          SOURCE="public/icons/social/unibridge-partner-icon-final.png"
+          RES="unibridge-partner-android/app/src/main/res"
+
+          mkdir -p "$RES/drawable-nodpi"
+          mkdir -p "$RES/mipmap-anydpi-v26"
+
+          convert "$SOURCE" \
+            -background white \
+            -alpha remove \
+            -alpha on \
+            -fuzz 3% \
+            -transparent white \
+            -trim +repage \
+            -resize 240x240 \
+            -background none \
+            -gravity center \
+            -extent 432x432 \
+            -strip \
+            PNG32:"$RES/drawable-nodpi/ic_launcher_foreground.png"
+
+          cat > "$RES/mipmap-anydpi-v26/ic_launcher.xml" <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@android:color/white" />
+              <foreground android:drawable="@drawable/ic_launcher_foreground" />
+          </adaptive-icon>
+          EOF
+
+          cp "$RES/mipmap-anydpi-v26/ic_launcher.xml" \
+             "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
+
+      - name: Generate Google Play icon
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          OUTPUT="public/icons/social/unibridge-partner-play-store.png"
+
+          convert \
+            public/icons/social/unibridge-partner-icon-final.png \
+            -background white \
+            -alpha remove -alpha off \
+            -resize 512x512 \
+            -gravity center \
+            -extent 512x512 \
+            -colorspace sRGB \
+            -strip \
+            -define png:compression-level=9 \
+            PNG32:"$OUTPUT"
+
+          test "$(stat -c%s "$OUTPUT")" -le 1048576
+
+      - name: Commit generated icons
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          RES="unibridge-partner-android/app/src/main/res"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            git add "$RES/mipmap-$density/ic_launcher.png"
+            git add "$RES/mipmap-$density/ic_launcher_round.png"
+          done
+
+          git add "$RES/drawable-nodpi/ic_launcher_foreground.png"
+          git add "$RES/mipmap-anydpi-v26/ic_launcher.xml"
+          git add "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
+          git add public/icons/social/unibridge-partner-play-store.png
+
+          if git diff --cached --quiet; then
+            echo "No icon changes detected."
+          else
+            git commit -m "Generate UniBridge Partner Android icons"
+            git push
+          fi
