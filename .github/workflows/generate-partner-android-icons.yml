@@ -92,22 +92,15 @@ jobs:
         run: |
           set -euo pipefail
 
-          RES="unibridge-partner-android/app/src/main/res"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
-            git add "$RES/mipmap-$density/ic_launcher.png"
-            git add "$RES/mipmap-$density/ic_launcher_round.png"
-          done
-
-          git add -u -- "$RES"
-          git add public/icons/social/unibridge-partner-play-store.png"
+          git add -A -- unibridge-partner-android/app/src/main/res/
+          git add -- public/icons/social/unibridge-partner-play-store.png
 
           if git diff --cached --quiet; then
-            echo "No icon changes detected."
+            echo 'No icon changes detected.'
           else
-            git commit -m "Align UniBridge Partner icon sizing"
+            git commit -m 'Align UniBridge Partner icon sizing'
             git push
           fi
