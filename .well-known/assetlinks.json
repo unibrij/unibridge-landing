@@ -11,5 +11,17 @@
         "99:05:30:14:86:4D:ED:73:9E:0D:E0:8C:6B:4D:1B:8A:E5:B0:1D:56:A3:E3:92:BE:D3:7A:47:8D:73:9A:51:2E"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.unibrij.partner",
+      "sha256_cert_fingerprints": [
+        "DF:DA:3B:EC:97:59:83:52:9A:6F:CC:29:4D:70:6E:EE:E4:7F:02:C5:F5:24:85:60:B7:40:CC:95:6E:75:60:08"
+      ]
+    }
   }
 ]
