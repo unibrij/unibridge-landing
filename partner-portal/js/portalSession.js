@@ -2,8 +2,9 @@
 
 import {
   requestPortalLink,
-  verifyPortalToken
-} from "./portalAuth.js?v=9";
+  verifyPortalToken,
+  restorePortalSession
+} from "./portalAuth.js?v=10";
 
 import {
   clearStoredOrganizationId,
@@ -19,13 +20,13 @@ import {
   loadPortalActivity
 } from "./portalActivity.js?v=9";
 
-const PORTAL_SESSION_STORAGE_KEY =
+const LEGACY_PORTAL_SESSION_STORAGE_KEY =
   "unibridge_partner_portal_session";
 
 function isValidPortalSession(session) {
   return Boolean(
-    typeof session?.accessToken === "string" &&
-    session.accessToken.trim() &&
+    typeof session?.sessionId === "string" &&
+    session.sessionId.trim() &&
     typeof session?.organizationId === "string" &&
     session.organizationId.trim() &&
     Number.isFinite(Date.parse(session.expiresAt)) &&
@@ -33,62 +34,13 @@ function isValidPortalSession(session) {
   );
 }
 
-function clearStoredPortalSession() {
+function clearLegacyStoredPortalSession() {
   try {
     sessionStorage.removeItem(
-      PORTAL_SESSION_STORAGE_KEY
+      LEGACY_PORTAL_SESSION_STORAGE_KEY
     );
   } catch {
     // Storage may be unavailable.
-  }
-}
-
-function readStoredPortalSession() {
-  try {
-    const raw =
-      sessionStorage.getItem(
-        PORTAL_SESSION_STORAGE_KEY
-      );
-
-    if (!raw) {
-      return null;
-    }
-
-    const session = JSON.parse(raw);
-
-    if (!isValidPortalSession(session)) {
-      clearStoredPortalSession();
-      return null;
-    }
-
-    return {
-      accessToken: session.accessToken,
-      expiresAt: session.expiresAt,
-      organizationId: session.organizationId
-    };
-  } catch {
-    clearStoredPortalSession();
-    return null;
-  }
-}
-
-function storePortalSession(session) {
-  if (!isValidPortalSession(session)) {
-    clearStoredPortalSession();
-    return;
-  }
-
-  try {
-    sessionStorage.setItem(
-      PORTAL_SESSION_STORAGE_KEY,
-      JSON.stringify({
-        accessToken: session.accessToken,
-        expiresAt: session.expiresAt,
-        organizationId: session.organizationId
-      })
-    );
-  } catch {
-    // Continue with the in-memory session.
   }
 }
 
@@ -101,16 +53,12 @@ export function createPortalSession({
   closeSidebar,
   closeProfileMenu
 } = {}) {
-  let portalSession =
-    readStoredPortalSession();
-
+  let portalSession = null;
   let sessionGeneration = 0;
+  let signOutInProgress = false;
 
-  if (portalSession) {
-    api.setAccessToken(
-      portalSession.accessToken
-    );
-  }
+  clearLegacyStoredPortalSession();
+  api.clearAccessToken();
 
   /* --------------------------------------------------
      Session state
@@ -126,13 +74,37 @@ export function createPortalSession({
     );
   }
 
+  function adoptPortalSession(result) {
+    const session = {
+      sessionId: result.sessionId,
+      expiresAt: result.expiresAt,
+      organizationId: result.organization?.id
+    };
+
+    if (!isValidPortalSession(session)) {
+      throw new Error("Invalid portal session.");
+    }
+
+    sessionGeneration += 1;
+
+    portalSession = session;
+
+    api.clearAccessToken();
+
+    clearLegacyStoredPortalSession();
+
+    storeOrganizationId(
+      portalSession.organizationId
+    );
+  }
+
   function clearPortalSession() {
     sessionGeneration += 1;
     portalSession = null;
 
     api.clearAccessToken();
 
-    clearStoredPortalSession();
+    clearLegacyStoredPortalSession();
     clearStoredOrganizationId();
   }
 
@@ -195,7 +167,11 @@ export function createPortalSession({
     const organizationId =
       getState().organization?.id;
 
-    if (!organizationId || !hasPortalSession()) {
+    if (
+      signOutInProgress ||
+      !organizationId ||
+      !hasPortalSession()
+    ) {
       return;
     }
 
@@ -222,6 +198,10 @@ export function createPortalSession({
   }
 
   async function loadPortal() {
+    if (signOutInProgress) {
+      return;
+    }
+
     if (!hasPortalSession()) {
       const hadOrganization =
         Boolean(
@@ -355,6 +335,10 @@ export function createPortalSession({
   -------------------------------------------------- */
 
   async function verifyPortalTokenOnBootstrap() {
+    if (signOutInProgress) {
+      return true;
+    }
+
     dispatch({ type: "loading" });
 
     const generation = sessionGeneration;
@@ -371,25 +355,9 @@ export function createPortalSession({
         return false;
       }
 
-      portalSession = {
-        accessToken: result.accessToken,
-        expiresAt: result.expiresAt,
-        organizationId: result.organization.id
-      };
+      adoptPortalSession(result);
 
-      sessionGeneration += 1;
-
-      api.setAccessToken(
-        portalSession.accessToken
-      );
-
-      storePortalSession(
-        portalSession
-      );
-
-      storeOrganizationId(
-        portalSession.organizationId
-      );
+      setPortalNotice("");
 
       await loadPortal();
 
@@ -412,8 +380,67 @@ export function createPortalSession({
     }
   }
 
+  /* --------------------------------------------------
+     Restore existing session
+  -------------------------------------------------- */
+
+  async function restorePortalSessionOnBootstrap() {
+    if (signOutInProgress) {
+      return false;
+    }
+
+    const generation = sessionGeneration;
+
+    dispatch({ type: "loading" });
+
+    try {
+      const result =
+        await restorePortalSession({ api });
+
+      if (generation !== sessionGeneration) {
+        return false;
+      }
+
+      if (!result.restored) {
+        const hadOrganization =
+          Boolean(
+            portalSession ||
+            readStoredOrganizationId()
+          );
+
+        resetPortalSession(
+          hadOrganization
+            ? "Please request a new portal link to continue."
+            : ""
+        );
+
+        return false;
+      }
+
+      adoptPortalSession(result);
+
+      setPortalNotice("");
+
+      await loadPortal();
+
+      return hasPortalSession();
+    } catch (error) {
+      if (generation === sessionGeneration) {
+        dispatch({
+          type: "error",
+          error
+        });
+      }
+
+      return false;
+    }
+  }
+
   async function continuePortalSession() {
-    if (getState().loading) {
+    if (
+      signOutInProgress ||
+      getState().loading
+    ) {
       return;
     }
 
@@ -470,21 +497,30 @@ export function createPortalSession({
   -------------------------------------------------- */
 
   async function signOutPortal() {
+    if (signOutInProgress) {
+      return;
+    }
+
+    signOutInProgress = true;
+
     closeSidebar({ restoreFocus: false });
     closeProfileMenu();
 
-    const revocation =
-      hasPortalSession()
-        ? api.revokePortalSession()
-        : Promise.resolve();
-
-    resetPortalSession();
+    sessionGeneration += 1;
 
     const generation = sessionGeneration;
 
+    dispatch({ type: "loading" });
+
     try {
-      await revocation;
-    } catch {
+      await api.revokePortalSession();
+
+      if (generation !== sessionGeneration) {
+        return;
+      }
+
+      resetPortalSession();
+    } catch (error) {
       if (generation !== sessionGeneration) {
         return;
       }
@@ -492,9 +528,11 @@ export function createPortalSession({
       dispatch({
         type: "error",
         error: new Error(
-          "Signed out locally, but server session revocation could not be confirmed."
+          "Sign out could not be completed. Please try again."
         )
       });
+    } finally {
+      signOutInProgress = false;
     }
   }
 
@@ -506,6 +544,7 @@ export function createPortalSession({
     refreshPortalActivity,
     loadPortal,
     verifyPortalTokenOnBootstrap,
+    restorePortalSessionOnBootstrap,
     continuePortalSession,
     signOutPortal
   };
