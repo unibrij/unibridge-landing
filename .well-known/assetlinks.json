@@ -20,7 +20,8 @@
       "namespace": "android_app",
       "package_name": "io.unibrij.partner",
       "sha256_cert_fingerprints": [
-        "DF:DA:3B:EC:97:59:83:52:9A:6F:CC:29:4D:70:6E:EE:E4:7F:02:C5:F5:24:85:60:B7:40:CC:95:6E:75:60:08"
+        "DF:DA:3B:EC:97:59:83:52:9A:6F:CC:29:4D:70:6E:EE:E4:7F:02:C5:F5:24:85:60:B7:40:CC:95:6E:75:60:08",
+        "22:DD:4A:48:58:96:73:8B:04:79:65:3D:05:61:2F:37:55:B2:F3:29:AC:AB:78:9A:A4:7A:F0:0E:0D:CD:08:68"
       ]
     }
   }
